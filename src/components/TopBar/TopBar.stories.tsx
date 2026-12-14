@@ -1,17 +1,25 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
 import { IconCalendar, IconHelp, IconSliders, IconUser } from "../../icons/icons";
-import { AccountPanel } from "../AccountPanel/AccountPanel";
+import type { AccountMenuProps } from "../AccountMenu/AccountMenu";
 import { PhoneTabs } from "../PhoneTabs/PhoneTabs";
 import { TopBar } from "./TopBar";
-import type { NavItem } from "./TopBar";
+import type { TopBarItem } from "./TopBar";
 
-const nav: NavItem[] = [
-  { label: "Events", href: "#events", current: true, icon: IconCalendar },
-  { label: "My profile", href: "#profile", icon: IconUser },
-  { label: "Manage", href: "#manage", icon: IconSliders },
+const items: TopBarItem[] = [
+  { key: "events", label: "Events", href: "#events" },
+  { key: "profile", label: "My profile", href: "#profile" },
+  { key: "manage", label: "Manage", href: "#manage" },
 ];
-const account = { name: "Jordan Ellis", initials: "JE" };
+const account: AccountMenuProps = {
+  name: "Jordan Ellis",
+  email: "jordan.ellis@example.org",
+  links: [
+    { href: "#profile", title: "My profile", detail: "Your details and Scout Group" },
+    { href: "#subscribe", title: "My subscribe link", detail: "Add events to your calendar" },
+  ],
+  signOutAction: "#sign-out",
+};
+const phone = { viewport: { value: "phone" } };
 
 const meta = {
   title: "Navigation/TopBar",
@@ -22,13 +30,14 @@ const meta = {
     docs: {
       description: {
         component:
-          "The navy top bar: the official logo (unedited), a thin divider and the app name, places to go as words from 768px, and the person's yellow initials, " +
-          "which open the AccountPanel. On a phone, places to go move to PhoneTabs at the bottom. A new app name beside the logo is new artwork: " +
-          "show the lockup to the National Brand Team.",
+          "The navy top bar: a skip link, the official logo (unedited), a thin divider and the app name, places to go as words from 768px, and the account menu. " +
+          "Plain links and a details disclosure, so it works with no page scripts. Under 768px the words move to PhoneTabs, the logo drops to 36px tall " +
+          "and the app name may wrap onto two lines. Give the page's main content id=\"main\" for the skip link. " +
+          "A new app name beside the logo is new artwork: show the lockup to the National Brand Team.",
       },
     },
   },
-  args: { appName: "Campfire", nav, account },
+  args: { appName: "Campfire", items, current: "events", account },
 } satisfies Meta<typeof TopBar>;
 
 export default meta;
@@ -36,37 +45,37 @@ type Story = StoryObj<typeof meta>;
 
 export const SignedIn: Story = {};
 export const SignedOut: Story = { args: { account: null, signInHref: "#sign-in" } };
+export const WithPhoto: Story = { args: { account: { ...account, photoUrl: "sample-photo.svg" } } };
+/** The photo address fails, so the initials show. */
+export const BrokenPhoto: Story = { args: { account: { ...account, photoUrl: "https://photos.invalid/jordan.jpg" } } };
+export const MenuOpen: Story = { args: { account: { ...account, defaultOpen: true } }, parameters: { docs: { story: { height: "420px" } } } };
 export const Hover: Story = { parameters: { pseudo: { hover: ["a[href='#profile']"] } } };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: true } } };
-export const OnPhone: Story = { globals: { viewport: { value: "phone" } } };
-export const OnPhoneSignedOut: Story = {
-  globals: { viewport: { value: "phone" } },
-  args: { account: null, signInHref: "#sign-in" },
-};
+export const OnPhone: Story = { globals: phone };
+export const OnPhoneSignedOut: Story = { globals: phone, args: { account: null, signInHref: "#sign-in" } };
+export const OnPhoneLongName: Story = { globals: phone, args: { appName: "Email Signature Generator" } };
+export const OnPhoneMenuOpen: Story = { globals: phone, args: { account: { ...account, defaultOpen: true } } };
 
-/** The whole shell: top bar, phone tabs under 768px, and the account panel. */
+/** The whole shell: top bar, phone tabs under 768px, and a page that clears them. */
 export const AppShell: Story = {
-  render: function Shell(args) {
-    const [open, setOpen] = useState(false);
-    return (
-      <>
-        <TopBar {...args} accountOpen={open} onAccountClick={() => setOpen(true)} />
-        <main style={{ padding: 16 }}>
-          <h1 className="sa-type-heading-1-phone" style={{ color: "var(--sa-navy)", margin: 0 }}>Events</h1>
-          <p>Tap the initials to open your account.</p>
-        </main>
-        <PhoneTabs items={[...nav, { label: "Help", href: "#help", icon: IconHelp }]} />
-        <AccountPanel
-          open={open}
-          onClose={() => setOpen(false)}
-          name="Jordan Ellis"
-          email="jordan.ellis@example.org"
-          initials="JE"
-          links={[{ label: "My profile", description: "Your details and Scout Group", href: "#profile" }]}
-          onSignOut={() => setOpen(false)}
-        />
-      </>
-    );
-  },
+  render: (args) => (
+    <div className="sa-has-phonetabs">
+      <TopBar {...args} />
+      <main id="main" style={{ padding: 16 }}>
+        <h1 className="sa-type-heading-1-phone" style={{ color: "var(--sa-navy)", margin: 0 }}>Events</h1>
+        <p>Tap your initials to open your account.</p>
+      </main>
+      <PhoneTabs
+        current="events"
+        badge={{ manage: 3 }}
+        items={[
+          { key: "events", label: "Events", href: "#events", icon: IconCalendar },
+          { key: "profile", label: "Profile", href: "#profile", icon: IconUser },
+          { key: "manage", label: "Manage", href: "#manage", icon: IconSliders },
+          { key: "help", label: "Help", href: "#help", icon: IconHelp },
+        ]}
+      />
+    </div>
+  ),
 };
-export const AppShellOnPhone: Story = { ...AppShell, globals: { viewport: { value: "phone" } } };
+export const AppShellOnPhone: Story = { ...AppShell, globals: phone };

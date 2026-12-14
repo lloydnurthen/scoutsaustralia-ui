@@ -13,7 +13,7 @@ export interface PersonChipProps {
 export function PersonChip({ name, src, onRemove }: PersonChipProps) {
   return (
     <span className={["sa-chip", onRemove && "sa-chip--removable"].filter(Boolean).join(" ")}>
-      <Avatar name={name} src={src} size="small" decorative />
+      <Avatar name={name} photoUrl={src} size={32} decorative />
       <span className="sa-chip__name">{name}</span>
       {onRemove ? (
         <button type="button" className="sa-chip__remove" aria-label={`Remove ${name}`} onClick={onRemove}>

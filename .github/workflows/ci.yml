@@ -30,6 +30,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: WCAG 2.2 AA check of every story at 360px and 1280px
         run: npm run a11y
+      - name: App shell with scripts off, at 360, 390 and 1280px
+        run: npm run no-js
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:

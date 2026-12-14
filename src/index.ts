@@ -52,11 +52,11 @@ export { tokens, cssVar } from "./tokens/tokens";
 export type { ColorToken, SpacingToken } from "./tokens/tokens";
 
 export { TopBar } from "./components/TopBar/TopBar";
-export type { TopBarProps, TopBarAccount, NavItem } from "./components/TopBar/TopBar";
+export type { TopBarProps, TopBarItem } from "./components/TopBar/TopBar";
 export { PhoneTabs } from "./components/PhoneTabs/PhoneTabs";
-export type { PhoneTabsProps } from "./components/PhoneTabs/PhoneTabs";
-export { AccountPanel } from "./components/AccountPanel/AccountPanel";
-export type { AccountPanelProps, AccountLink } from "./components/AccountPanel/AccountPanel";
+export type { PhoneTabsProps, PhoneTab } from "./components/PhoneTabs/PhoneTabs";
+export { AccountMenu } from "./components/AccountMenu/AccountMenu";
+export type { AccountMenuProps, AccountLink } from "./components/AccountMenu/AccountMenu";
 export { ManageMenu } from "./components/ManageMenu/ManageMenu";
 export type { ManageMenuProps, ManageSection, ManageArea, ManageLink } from "./components/ManageMenu/ManageMenu";
 export { ActionMenu } from "./components/ActionMenu/ActionMenu";
@@ -71,6 +71,10 @@ export type { SkeletonProps, LoadingProps } from "./components/Skeleton/Skeleton
 export { ProgressBar, StepList } from "./components/Progress/Progress";
 export type { ProgressBarProps, StepListProps, Step, StepState } from "./components/Progress/Progress";
 
+export { Tag } from "./components/Tag/Tag";
+export type { TagProps, TagTone } from "./components/Tag/Tag";
+export { SegmentedSwitch } from "./components/SegmentedSwitch/SegmentedSwitch";
+export type { SegmentedSwitchProps, SegmentedOption } from "./components/SegmentedSwitch/SegmentedSwitch";
 export { Pill } from "./components/Pill/Pill";
 export type { PillProps, PillTone } from "./components/Pill/Pill";
 export { Avatar, initialsFrom } from "./components/Avatar/Avatar";
