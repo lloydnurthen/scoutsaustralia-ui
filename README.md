@@ -11,7 +11,7 @@ One shared component package and Storybook for Scout apps: Campfire, the Nationa
 | Part | Notes |
 |---|---|
 | Tokens | Colours, spacing, corners, shadows, sizes, text sizes and type styles, generated from `tokens/tokens.json` |
-| Nunito Sans | Light, Regular, Bold and Black, under the SIL Open Font License (`src/fonts/OFL.txt`) |
+| Nunito Sans | Light, Regular, Bold, ExtraBold and Black, under the SIL Open Font License (`src/fonts/OFL.txt`). ExtraBold (800, for headings) isn't in the Design System's font list yet, so it's added by `src/fonts-extra.css` |
 | Notice | Success, error, warning and info, with an icon and a bold first line |
 | Icons | Simple inline line icons for the notices |
 

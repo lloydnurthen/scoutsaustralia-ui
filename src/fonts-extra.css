@@ -1,0 +1,6 @@
+/* Nunito Sans ExtraBold (800). Headings in tokens.json use weight 800, but
+   the Design System's font list has no 800 file, so browsers fell back to
+   Black (900). This adds the official ExtraBold from Google Fonts (same
+   version 3.101 and SIL Open Font License as the other four files). Remove it
+   once tokens.json lists the 800 file itself. */
+@font-face { font-family: "Nunito Sans"; src: url("./fonts/NunitoSans-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }

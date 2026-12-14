@@ -2,7 +2,7 @@
 // computer widths, and fails if any of these is wrong:
 //   - axe finds a WCAG 2.2 AA problem (including colour contrast)
 //   - the page scrolls sideways
-//   - Nunito Sans did not load
+//   - Nunito Sans (Regular, Bold or ExtraBold) did not load
 //
 //   npm run build-storybook && npm run a11y
 // Set CHROMIUM_PATH to use a Chromium that is already installed.
@@ -45,6 +45,7 @@ for (const width of widths) {
     await page.evaluate(async () => {
       await document.fonts.load('400 16px "Nunito Sans"');
       await document.fonts.load('700 16px "Nunito Sans"');
+      await document.fonts.load('800 16px "Nunito Sans"');
       await document.fonts.ready;
     });
     await page.addScriptTag({ content: axeSource });
@@ -63,7 +64,9 @@ for (const width of widths) {
         return {
           violations: r.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`),
           sideways: document.documentElement.scrollWidth > window.innerWidth,
-          font: document.fonts.check('700 16px "Nunito Sans"') && [...document.fonts].some((f) => f.family.includes("Nunito Sans") && f.status === "loaded"),
+          font: ["400", "700", "800"].every((w) =>
+            [...document.fonts].some((f) => f.family.includes("Nunito Sans") && f.weight === w && f.status === "loaded"),
+          ),
         };
       },
       tags,
