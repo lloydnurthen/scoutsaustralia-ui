@@ -1,1 +1,81 @@
-# scoutsaustralia-ui
+# Scouts Australia shared components
+
+One shared component package and Storybook for Scout apps: Campfire, the National Directory, the Activity Library, Formation Logo Maker, the Email Signature Generator and the apps that come after them. Every app imports this package instead of keeping its own styles, so they all look and behave the same, and a fix to one part lands in every app.
+
+- **The Scouts Design System** is the rulebook: brand, words, tokens and when to use each part.
+- **This repo** is the working code: React and TypeScript components, shown in every state in Storybook and checked against WCAG 2.2 AA.
+- **Tokens** come only from the Design System's `tokens.json`.
+
+## What's in it so far
+
+| Part | Notes |
+|---|---|
+| Tokens | Colours, spacing, corners, shadows, sizes, text sizes and type styles, generated from `tokens/tokens.json` |
+| Nunito Sans | Light, Regular, Bold and Black, under the SIL Open Font License (`src/fonts/OFL.txt`) |
+| Notice | Success, error, warning and info, with an icon and a bold first line |
+| Icons | Simple inline line icons for the notices |
+
+## Using it in an app
+
+The package has no framework dependencies beyond React 18 or later, so it works in Next.js, Vite or any other React app.
+
+```tsx
+// Once, at the top of the app (in Next.js, app/layout.tsx)
+import "@scouts-australia/ui/styles.css";
+
+import { Notice } from "@scouts-australia/ui";
+
+<Notice tone="error" title="Two things need fixing before you can submit" focusOnMount>
+  <ul>
+    <li><a href="#date-of-birth">Enter your date of birth as DD/MM/YYYY</a></li>
+  </ul>
+</Notice>
+```
+
+`styles.css` holds the fonts, every `--sa-*` token and every component's styles. If an app only wants the tokens, import `@scouts-australia/ui/tokens.css`. Class names all start with `sa-`, so they won't clash with an app's own.
+
+The package isn't published to npm yet. Until it is, an app can install it from GitHub.
+
+## Tokens
+
+`tokens/tokens.json` is an unchanged copy of the Scouts Design System's `project/tokens.json`. Never edit it here, and never add a colour or size anywhere else.
+
+When the Design System changes:
+
+1. Copy its `project/tokens.json` over `tokens/tokens.json`.
+2. Run `npm run tokens` to rebuild `src/tokens/tokens.css`, `fonts.css` and `tokens.ts`.
+3. Run `npm run check`, then open a pull request.
+
+The build fails if the generated files don't match `tokens.json`, and a test fails if a component has a hard-coded colour.
+
+Copied from the Design System version `1797215771-c614` (synced from Campfire on 3 November 2026).
+
+## Working on it
+
+```sh
+npm install
+npm run storybook        # http://localhost:6006
+npm run check            # tokens, types, tests and package build
+npm run build-storybook  # static site in storybook-static/
+npm run a11y             # WCAG 2.2 AA check of every story, in Chromium
+```
+
+Every pull request runs all of these. A merge to `main` publishes Storybook as a public static site on GitHub Pages.
+
+## Accessibility checks
+
+Each component is checked three ways:
+
+1. **Token pairs** (`tests/tokens.test.ts`): every text and background pair is at least 4.5:1, and icons and focus rings at least 3:1.
+2. **Component tests** (`*.test.tsx`): behaviour and roles, with axe run on every state.
+3. **The built Storybook** (`scripts/a11y-storybook.mjs`): axe runs on every story in a real browser at 360px and 1280px, including colour contrast. It also fails if the page scrolls sideways or Nunito Sans doesn't load.
+
+The Accessibility panel in Storybook shows the same axe results while you work.
+
+## Rules
+
+- Follow the Scouts Australia Brand Guidelines and the Scouts Design System. No invented colours or tints.
+- WCAG 2.2 AA on every component and state: 4.5:1 text, 3:1 control edges, focus rings and icons.
+- Phone first, 48px touch targets.
+- Australian English, plain language. No middle dots as separators. No emoji.
+- Made-up names in every example and test, never real people.

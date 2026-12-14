@@ -1,0 +1,43 @@
+/* Notice: a soft coloured box with an icon and a bold first line.
+   Every value comes from a token in tokens.json. */
+.sa-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sa-space-3);
+  margin: 0;
+  padding: var(--sa-space-3) var(--sa-space-4);
+  border-radius: var(--sa-radius-control);
+  font-family: var(--sa-font-sans);
+  font-size: var(--sa-text-base);
+  line-height: 1.55;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.sa-notice--success { background: var(--sa-success-bg); color: var(--sa-success-text); }
+.sa-notice--error { background: var(--sa-error-bg); color: var(--sa-error-text); }
+.sa-notice--warning { background: var(--sa-warning-bg); color: var(--sa-warning-text); }
+.sa-notice--info { background: var(--sa-info-bg); color: var(--sa-navy); }
+
+/* The icon sits on the first line of text: 24px icon, 24.8px line. */
+.sa-notice__icon { flex: none; display: block; }
+
+.sa-notice__content { flex: 1 1 auto; min-width: 0; }
+.sa-notice__title { margin: 0; font-weight: 700; }
+.sa-notice__title + .sa-notice__body { margin-top: var(--sa-space-1); }
+.sa-notice__body > :first-child { margin-top: 0; }
+.sa-notice__body > :last-child { margin-bottom: 0; }
+.sa-notice__body p { margin: 0 0 var(--sa-space-2); }
+.sa-notice__body ul,
+.sa-notice__body ol { margin: 0 0 var(--sa-space-2); padding-left: var(--sa-space-5); }
+
+/* Links take the notice's own text colour, so they keep its contrast. */
+.sa-notice a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
+.sa-notice a:hover { text-decoration-thickness: 2px; }
+.sa-notice a:focus-visible,
+.sa-notice:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+/* A notice that took focus from code shows no ring for a mouse user. */
+.sa-notice:focus:not(:focus-visible) { outline: none; }
+
+/* A list of links, such as the problems at the top of a form: each link is a
+   tap target at least 44px tall, as for any standalone link. */
+.sa-notice__body li > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
