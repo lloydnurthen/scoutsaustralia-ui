@@ -1,0 +1,90 @@
+/* Button: rounded, at least 48px tall, in Title Case.
+   Every colour comes from a token in tokens.json. States:
+   rest, hover, pressed (:active), keyboard focus, disabled and loading. */
+.sa-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sa-space-2);
+  min-height: var(--sa-touch);
+  padding: var(--sa-space-3) var(--sa-space-5);
+  border: 2px solid transparent;
+  border-radius: var(--sa-radius-pill);
+  font-family: var(--sa-font-sans);
+  font-size: var(--sa-text-base);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.sa-button:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+.sa-button--block { display: flex; width: 100%; }
+
+/* Hover and pressed apply only to a button that can be used. */
+.sa-button:not([aria-disabled="true"]):active { transform: translateY(1px); }
+
+/* Primary: the one main action. */
+.sa-button--primary { background: var(--sa-navy); color: var(--sa-on-navy); }
+.sa-button--primary:not([aria-disabled="true"]):hover { background: var(--sa-blue); }
+.sa-button--primary:not([aria-disabled="true"]):active { background: var(--sa-navy); border-color: var(--sa-blue); }
+
+/* Secondary: soft light blue. */
+.sa-button--secondary { background: var(--sa-tonal); color: var(--sa-navy); }
+.sa-button--secondary:not([aria-disabled="true"]):hover { background: var(--sa-tonal-hover); }
+.sa-button--secondary:not([aria-disabled="true"]):active { background: var(--sa-calendar-hover); }
+
+/* Blue: a strong second action. */
+.sa-button--blue { background: var(--sa-blue); color: var(--sa-on-navy); }
+.sa-button--blue:not([aria-disabled="true"]):hover { background: var(--sa-navy); }
+.sa-button--blue:not([aria-disabled="true"]):active { background: var(--sa-navy); border-color: var(--sa-blue); }
+
+/* Outline: white with a navy edge. */
+.sa-button--outline { background: var(--sa-surface); color: var(--sa-navy); border-color: var(--sa-navy); }
+.sa-button--outline:not([aria-disabled="true"]):hover { background: var(--sa-hover); }
+.sa-button--outline:not([aria-disabled="true"]):active { background: var(--sa-selected); }
+
+/* Text: no fill or edge until hovered. The words are underlined on hover. */
+.sa-button--text { background: transparent; color: var(--sa-navy); padding-inline: var(--sa-space-3); }
+.sa-button--text:not([aria-disabled="true"]):hover { background: var(--sa-hover); text-decoration: underline; text-underline-offset: 0.15em; }
+.sa-button--text:not([aria-disabled="true"]):active { background: var(--sa-selected); }
+
+/* Danger: an outlined red button for something that removes or refuses. */
+.sa-button--danger { background: var(--sa-surface); color: var(--sa-danger); border-color: var(--sa-danger); }
+.sa-button--danger:not([aria-disabled="true"]):hover { background: var(--sa-danger-bg); }
+.sa-button--danger:not([aria-disabled="true"]):active { background: var(--sa-error-bg); }
+
+/* On navy: white button, or a white outline. Focus is yellow on navy. */
+.sa-button--on-dark { background: var(--sa-surface); color: var(--sa-navy); }
+.sa-button--on-dark:not([aria-disabled="true"]):hover { background: var(--sa-tonal); }
+.sa-button--on-dark:not([aria-disabled="true"]):active { background: var(--sa-tonal-hover); }
+.sa-button--outline-on-dark { background: transparent; color: var(--sa-on-navy); border-color: var(--sa-on-navy); }
+.sa-button--outline-on-dark:not([aria-disabled="true"]):hover { background: var(--sa-on-navy); color: var(--sa-navy); }
+.sa-button--outline-on-dark:not([aria-disabled="true"]):active { background: var(--sa-lilac); border-color: var(--sa-lilac); color: var(--sa-navy); }
+.sa-button--on-dark:focus-visible,
+.sa-button--outline-on-dark:focus-visible { outline-color: var(--sa-yellow); }
+
+/* Disabled: one solid colour for every style, in place of 60% see-through.
+   The words stay readable (4.7:1) so people can tell what the button is. */
+.sa-button[aria-disabled="true"]:not([data-loading]) {
+  background: var(--sa-neutral-bg);
+  color: var(--sa-todo);
+  border-color: var(--sa-off);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/* Loading: keeps its own colours, shows a spinner and "Saving". */
+.sa-button[data-loading] { cursor: progress; }
+.sa-button__spinner { flex: none; animation: sa-spin 0.8s linear infinite; }
+@keyframes sa-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sa-button { transition: none; }
+  .sa-button:not([aria-disabled="true"]):active { transform: none; }
+  .sa-button__spinner { animation: none; }
+}
+
+/* A row of buttons. */
+.sa-button-row { display: flex; flex-wrap: wrap; gap: var(--sa-space-2); margin-top: var(--sa-space-6); }
