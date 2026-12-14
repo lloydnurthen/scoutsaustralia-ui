@@ -1,0 +1,111 @@
+name: Publish to npm
+
+# Publishes @scouts-australia/ui to npm whenever main has a version number
+# in package.json that npm doesn't have yet. To release, open a pull request
+# that raises "version" in package.json (see "Releasing" in CONTRIBUTING.md).
+#
+# Normal releases use npm trusted publishing: npm trusts this workflow file in
+# this repo, so no npm token is stored anywhere.
+#
+# The very first version is different, because npm only lets you set up
+# trusted publishing for a package that already exists. For that one time,
+# an NPM_TOKEN secret holding a stage-only token is used to send the first
+# version to npm's review queue, a maintainer approves it on npmjs.com,
+# and the token and secret are then deleted.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to tag the release and write its notes
+      id-token: write # npm trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or later, staged publishing 11.15.0.
+      - name: Use npm 12
+        run: npm install -g npm@12
+
+      - name: Work out what to do
+        id: plan
+        env:
+          HAS_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+          # Versions npm already has, leaving out the placeholder npm shows
+          # while a new package's first version waits for approval.
+          live=$(npm view "$name" versions --json 2>/dev/null | node -e '
+            let s = ""; process.stdin.on("data", d => s += d).on("end", () => {
+              let v = []; try { v = [].concat(JSON.parse(s || "[]")); } catch {}
+              v = v.filter(x => typeof x === "string" && x !== "0.0.0-stage");
+              console.log(v.join(" "));
+            });')
+
+          if [[ " $live " == *" $version "* ]]; then
+            action=skip
+            echo "::notice::$name $version is already on npm. Nothing to publish."
+          elif [[ -n "$live" ]]; then
+            action=publish
+          elif [[ "$HAS_TOKEN" == "true" && "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            action=stage
+          else
+            action=wait
+            echo "::notice::$name isn't on npm yet. The first version is sent by running this workflow by hand once the NPM_TOKEN secret is added."
+          fi
+          echo "action=$action" >> "$GITHUB_OUTPUT"
+
+      - if: steps.plan.outputs.action == 'publish' || steps.plan.outputs.action == 'stage'
+        run: npm ci
+
+      - name: Check and build the package
+        if: steps.plan.outputs.action == 'publish' || steps.plan.outputs.action == 'stage'
+        run: npm run check
+
+      - name: Publish with trusted publishing
+        if: steps.plan.outputs.action == 'publish'
+        run: npm publish --provenance
+
+      - name: Send the first version to npm's review queue
+        if: steps.plan.outputs.action == 'stage'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm stage publish
+          echo "::notice::Sent to npm for review. Approve it at https://www.npmjs.com under Staged Packages."
+
+      # Tags the commit and writes release notes from the merged pull
+      # requests. Also catches up on a version that was approved on npmjs.com
+      # after an earlier run.
+      - name: Tag the release on GitHub
+        if: steps.plan.outputs.action == 'publish' || steps.plan.outputs.action == 'skip'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.plan.outputs.version }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "$TAG is already released on GitHub."
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          fi

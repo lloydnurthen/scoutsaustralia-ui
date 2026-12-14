@@ -17,7 +17,15 @@ One shared component package and Storybook for Scout apps: Campfire, the Nationa
 
 ## Using it in an app
 
-The package has no framework dependencies beyond React 18 or later, so it works in Next.js, Vite or any other React app.
+The package is on npm as [`@scouts-australia/ui`](https://www.npmjs.com/package/@scouts-australia/ui). It has no framework dependencies beyond React 18 or later, so it works in Next.js, Vite or any other React app.
+
+Install it from the app's folder:
+
+```sh
+npm install @scouts-australia/ui
+```
+
+Then import the styles once and use the components:
 
 ```tsx
 // Once, at the top of the app (in Next.js, app/layout.tsx)
@@ -34,7 +42,15 @@ import { Notice } from "@scouts-australia/ui";
 
 `styles.css` holds the fonts, every `--sa-*` token and every component's styles. If an app only wants the tokens, import `@scouts-australia/ui/tokens.css`. Class names all start with `sa-`, so they won't clash with an app's own.
 
-The package isn't published to npm yet. Until it is, an app can install it from GitHub.
+### Getting updates
+
+Each release has a version number like `0.3.1`, and its changes are listed on the [releases page](https://github.com/lloydnurthen/scoutsaustralia-ui/releases). To move an app to the newest release:
+
+```sh
+npm install @scouts-australia/ui@latest
+```
+
+While the version starts with `0.`, a change to the middle number (`0.3.0` to `0.4.0`) can need small changes in the app, so check the release notes first. A change to the last number (`0.3.0` to `0.3.1`) is a fix and is always safe to take.
 
 ## Tokens
 
@@ -64,7 +80,7 @@ npm run build-storybook  # static site in storybook-static/
 npm run a11y             # WCAG 2.2 AA check of every story, in Chromium
 ```
 
-Every pull request runs all of these. A merge to `main` publishes Storybook as a public static site on GitHub Pages.
+Every pull request runs all of these. A merge to `main` publishes Storybook as a public static site on GitHub Pages, and publishes a new release to npm when the version number has gone up (see [Releasing](CONTRIBUTING.md#releasing)).
 
 ## Accessibility checks
 

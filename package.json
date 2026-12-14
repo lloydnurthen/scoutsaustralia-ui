@@ -1,9 +1,16 @@
 {
   "name": "@scouts-australia/ui",
   "version": "0.1.0",
-  "private": true,
   "description": "Shared components and Storybook for Scout apps, built from the Scouts Design System.",
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lloydnurthen/scoutsaustralia-ui.git"
+  },
+  "homepage": "https://lloydnurthen.github.io/scoutsaustralia-ui/",
+  "bugs": {
+    "url": "https://github.com/lloydnurthen/scoutsaustralia-ui/issues"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -25,6 +32,9 @@
   ],
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
