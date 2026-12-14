@@ -92,6 +92,27 @@ describe("TextField colour pairs meet WCAG 2.2 AA", () => {
   });
 });
 
+describe("Table and empty state colour pairs meet WCAG 2.2 AA", () => {
+  it("table headings: navy on pale blue is at least 4.5:1", () => {
+    expect(contrast(c["sa-navy"], c["sa-info-bg"])).toBeGreaterThanOrEqual(4.5);
+  });
+  it("table text and row headings are at least 4.5:1 on white", () => {
+    expect(contrast(c["sa-text"], c["sa-surface"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-surface"])).toBeGreaterThanOrEqual(4.5);
+  });
+  it("result rows: name, detail and chevron stay readable at rest, hover and pressed", () => {
+    for (const bg of ["sa-surface", "sa-hover", "sa-selected"] as const) {
+      expect(contrast(c["sa-navy"], c[bg])).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(c["sa-text"], c[bg])).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(c["sa-blue"], c[bg])).toBeGreaterThanOrEqual(3);
+    }
+    expect(contrast(c["sa-navy"], c["sa-tonal"])).toBeGreaterThanOrEqual(4.5);
+  });
+  it("the empty state icon is at least 3:1 on its tile", () => {
+    expect(contrast(c["sa-navy"], c["sa-info-bg"])).toBeGreaterThanOrEqual(3);
+  });
+});
+
 describe("components only use tokens", () => {
   const files: string[] = [];
   const walk = (dir: string) => {

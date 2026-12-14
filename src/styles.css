@@ -6,3 +6,6 @@
 @import "./components/Notice/Notice.css";
 @import "./components/Button/Button.css";
 @import "./components/TextField/TextField.css";
+@import "./components/Table/Table.css";
+@import "./components/EmptyState/EmptyState.css";
+@import "./components/ResultList/ResultList.css";

@@ -1,0 +1,57 @@
+/* Table: a white rounded box, sentence-case headings on a pale blue row.
+   Every value is a token. */
+.sa-table-box {
+  box-sizing: border-box;
+  position: relative;
+  max-width: 100%;
+  background: var(--sa-surface);
+  border: 1px solid var(--sa-border);
+  border-radius: var(--sa-radius);
+  overflow-x: auto;
+  font-family: var(--sa-font-sans);
+}
+.sa-table-box:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+
+.sa-table { width: 100%; border-collapse: collapse; font-size: var(--sa-text-base); line-height: 1.55; color: var(--sa-text); }
+.sa-table caption {
+  text-align: left;
+  padding: var(--sa-space-3) var(--sa-space-4) var(--sa-space-2);
+  font-size: var(--sa-text-md);
+  color: var(--sa-text);
+}
+.sa-table th,
+.sa-table td { padding: var(--sa-space-2) var(--sa-space-4); text-align: left; vertical-align: top; }
+
+/* Column headings: sentence case, 14px Bold, navy on pale blue. */
+.sa-table thead tr { background: var(--sa-info-bg); }
+.sa-table thead th { font-size: var(--sa-text-md); font-weight: 700; line-height: 1.5; color: var(--sa-navy); white-space: nowrap; }
+
+.sa-table tbody tr { border-top: 1px solid var(--sa-neutral-bg); }
+.sa-table tbody th { font-weight: 700; color: var(--sa-navy); }
+
+/* On a phone, each row becomes a short labelled block. */
+@media (max-width: 47.99rem) {
+  .sa-table-box--stack .sa-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sa-table-box--stack .sa-table,
+  .sa-table-box--stack .sa-table tbody,
+  .sa-table-box--stack .sa-table tr,
+  .sa-table-box--stack .sa-table th,
+  .sa-table-box--stack .sa-table td { display: block; }
+  .sa-table-box--stack .sa-table caption { display: block; }
+  .sa-table-box--stack .sa-table tbody tr { padding: var(--sa-space-3) 0; }
+  .sa-table-box--stack .sa-table tbody th { font-size: var(--sa-text-lg); }
+  .sa-table-box--stack .sa-table tbody td { padding-top: 0; padding-bottom: var(--sa-space-1); }
+  .sa-table-box--stack .sa-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--sa-navy);
+  }
+}

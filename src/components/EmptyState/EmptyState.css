@@ -1,0 +1,35 @@
+/* Empty state and error page: an 88px icon tile, heading, one sentence and
+   one action, centred. Every value is a token. */
+.sa-empty {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--sa-space-8) var(--sa-space-4);
+  font-family: var(--sa-font-sans);
+  color: var(--sa-text);
+}
+.sa-empty__tile {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: var(--sa-space-5);
+  border-radius: var(--sa-radius);
+  background: var(--sa-info-bg);
+  color: var(--sa-navy);
+}
+.sa-empty__heading {
+  margin: 0 0 var(--sa-space-3);
+  color: var(--sa-navy);
+  font-size: var(--sa-text-2xl);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.sa-empty__text { margin: 0; max-width: 36rem; font-size: var(--sa-text-base); line-height: 1.55; }
+.sa-empty__action { margin-top: var(--sa-space-6); }
+
+/* Error page: more room, and the big page heading. */
+.sa-empty--page { padding-block: var(--sa-space-12); }
+.sa-empty--page .sa-empty__heading { font-size: clamp(2.25rem, 6vw, 2.75rem); letter-spacing: -0.03em; }
