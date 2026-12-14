@@ -1,0 +1,35 @@
+# Dependabot opens a pull request when a package or GitHub Action we use has
+# a newer version, so fixes reach the library without anyone remembering to
+# look. Each pull request runs the same checks as any other, and is merged
+# only once they pass. Minor and patch updates come grouped in one pull
+# request a week, so there aren't dozens of them.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Australia/Sydney
+    open-pull-requests-limit: 5
+    labels: [foundations]
+    commit-message:
+      prefix: "Update"
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Australia/Sydney
+    labels: [foundations]
+    commit-message:
+      prefix: "Update"
+    groups:
+      actions:
+        patterns: ["*"]

@@ -47,7 +47,8 @@
     "a11y": "node scripts/a11y-storybook.mjs storybook-static",
     "a11y:dark": "node scripts/a11y-storybook.mjs storybook-static --dark",
     "no-js": "node scripts/no-js.mjs",
-    "check": "npm run tokens:check && npm run typecheck && npm test && npm run build"
+    "check": "npm run tokens:check && npm run typecheck && npm test && npm run build && npm run security",
+    "security": "node scripts/security-scan.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
