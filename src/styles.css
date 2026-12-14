@@ -45,6 +45,7 @@
 @import "./components/DetailsList/DetailsList.css";
 @import "./components/PageHeading/PageHeading.css";
 @import "./components/TextArea/TextArea.css";
+@import "./components/TimeField/TimeField.css";
 @import "./components/Avatar/Avatar.css";
 @import "./components/PersonChip/PersonChip.css";
 @import "./components/Filters/Filters.css";

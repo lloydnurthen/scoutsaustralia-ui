@@ -50,6 +50,10 @@ export interface DateFieldProps {
  * A date box: type the date as DD/MM/YYYY, or open our own calendar, which
  * looks the same on every device. On a phone the calendar slides up from the
  * bottom of the screen.
+ *
+ * The calendar needs a script, so its button appears only once React runs.
+ * With no page scripts the field is a plain text box for DD/MM/YYYY, with
+ * no button and no space kept for one.
  */
 export function DateField({
   label,
@@ -78,6 +82,10 @@ export function DateField({
   const today = startOfDay(todayProp ?? new Date());
 
   const [open, setOpen] = useState(false);
+  // The calendar button needs a script, so it only appears once React runs.
+  // Server-rendered with no scripts, the field is a plain DD/MM/YYYY box.
+  const [scripted, setScripted] = useState(false);
+  useEffect(() => setScripted(true), []);
   const [focused, setFocused] = useState<Date>(today);
   const wrapRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -191,7 +199,7 @@ export function DateField({
         <input
           id={controlId}
           name={name}
-          className="sa-field__input sa-date__input"
+          className={scripted ? "sa-field__input sa-date__input sa-date__input--with-button" : "sa-field__input sa-date__input"}
           inputMode="numeric"
           autoComplete="off"
           placeholder="DD/MM/YYYY"
@@ -202,6 +210,7 @@ export function DateField({
           required={required}
           disabled={disabled}
         />
+        {scripted ? (
         <button
           ref={buttonRef}
           type="button"
@@ -216,6 +225,7 @@ export function DateField({
         >
           <IconCalendar size={20} />
         </button>
+        ) : null}
       </div>
       {error ? <FieldError id={errorId}>{error}</FieldError> : null}
 

@@ -19,6 +19,7 @@
 //   - Filters as a form doesn't send its choices in the address
 //   - the year grid shows the wrong layout for the width, or its links fail
 //   - the copy-a-link row shows a Copy button that can't work
+//   - an open menu doesn't close on a tap outside it
 //   - a page with one place shows tabs, keeps space for them, or hides that place on a phone
 //
 //   npm run build && node scripts/no-js.mjs
@@ -369,6 +370,22 @@ for (const width of [360, 390]) {
   if ((await sideways(page)) > 0) fail("1280px parts: the page scrolls sideways");
   await page.click(".sa-year__box a[href='/m/11-13']");
   if ((await page.locator("#landed").textContent().catch(() => "")) !== "/m/11-13") fail("1280px: a year grid entry didn't go to its page");
+  await context.close();
+}
+for (const [width, summary, details] of [
+  [360, ".sa-link-menu > summary", "details.sa-link-menu"],
+  [360, "summary.sa-account-menu__button", "details.sa-account-menu"],
+  [1280, "summary:has-text('Roles')", "details.sa-topbar__drop"],
+  [1280, ".sa-link-menu > summary", "details.sa-link-menu"],
+]) {
+  const { page, context } = await open(width);
+  await page.click(summary);
+  if (!(await page.locator(details).first().evaluate((d) => d.open))) fail(`${width}px: ${details} didn't open`);
+  // The top left corner, on the logo: outside every menu panel.
+  await page.mouse.click(4, 8);
+  if (page.url() !== base + "/") { fail(`${width}px: the tap outside ${details} went to ${page.url()}`); await context.close(); continue; }
+  if (await page.locator(details).first().evaluate((d) => d.open)) fail(`${width}px: ${details} didn't close on a tap outside it`);
+  if (await page.locator("#landed").count()) fail(`${width}px: the tap outside ${details} also followed a link`);
   await context.close();
 }
 {

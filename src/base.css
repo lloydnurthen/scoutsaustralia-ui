@@ -15,3 +15,21 @@
 /* Icons inside a 52px box (the Select chevron, the search icon) share one
    centre line, 23px in from the right edge, so stacked fields line up. */
 :root { --sa-field-icon-centre: calc(var(--sa-space-4) + 7px); }
+
+/* Drop-down menus close on a tap outside with no page scripts: while one is
+   open, its summary stretches an invisible layer over the page (below the
+   panel), so a tap anywhere else lands on the summary and closes it. An
+   open menu's button skips the 1px pressed nudge, which would move that
+   layer mid-tap. */
+.sa-link-menu[open] > summary::before,
+.sa-topbar__drop[open] > summary::before,
+.sa-account-menu[open] > summary::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  cursor: default;
+}
+.sa-link-menu[open] > summary:active,
+.sa-topbar__drop[open] > summary:active,
+.sa-account-menu[open] > summary:active { transform: none; }

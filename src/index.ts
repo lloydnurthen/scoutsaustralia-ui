@@ -53,6 +53,7 @@ export {
   IconBell,
   IconPhone,
   IconDelete,
+  IconClock,
 } from "./icons/icons";
 export type { IconProps } from "./icons/icons";
 export { tokens, cssVar } from "./tokens/tokens";
@@ -139,3 +140,5 @@ export { CopyField } from "./components/CopyField/CopyField";
 export type { CopyFieldProps } from "./components/CopyField/CopyField";
 export { YearGrid } from "./components/YearGrid/YearGrid";
 export type { YearGridProps, YearGroup, YearRow, YearEntry } from "./components/YearGrid/YearGrid";
+export { TimeField } from "./components/TimeField/TimeField";
+export type { TimeFieldProps } from "./components/TimeField/TimeField";

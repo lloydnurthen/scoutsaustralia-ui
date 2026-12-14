@@ -1,0 +1,15 @@
+/* TimeField: the browser's time input in a TextField box, with our clock on
+   the shared right centre line instead of the browser's own button. */
+.sa-time { max-width: 14rem; }
+.sa-time__box { position: relative; display: block; }
+.sa-time__input { padding-right: var(--sa-space-12); font-variant-numeric: tabular-nums; }
+.sa-time__input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.sa-time__icon {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--sa-field-icon-centre) - 10px);
+  transform: translateY(-50%);
+  color: var(--sa-navy);
+  pointer-events: none;
+}
+.sa-time__input:disabled + .sa-time__icon { color: var(--sa-todo); }

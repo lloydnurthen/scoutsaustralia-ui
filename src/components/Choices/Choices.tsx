@@ -11,8 +11,8 @@ export interface Choice {
 }
 
 export interface ChoiceGroupProps {
-  /** radio: pick one. checkbox: pick any. */
-  type: "radio" | "checkbox";
+  /** radio: pick one (the default). checkbox: pick any. */
+  type?: "radio" | "checkbox";
   /** The question, in sentence case: "How do people apply?" */
   legend: ReactNode;
   hint?: ReactNode;
@@ -37,7 +37,7 @@ const asArray = (v: string | string[] | undefined) => (v === undefined ? undefin
  * for more, use Select.
  */
 export function ChoiceGroup({
-  type,
+  type = "radio",
   legend,
   hint,
   error,
