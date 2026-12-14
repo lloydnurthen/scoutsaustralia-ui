@@ -52,6 +52,10 @@ export { tokens, cssVar } from "./tokens/tokens";
 export type { ColorToken, SpacingToken } from "./tokens/tokens";
 
 export { TopBar } from "./components/TopBar/TopBar";
+export { Breadcrumbs } from "./components/Breadcrumbs/Breadcrumbs";
+export type { BreadcrumbsProps, Crumb } from "./components/Breadcrumbs/Breadcrumbs";
+export { Footer, ACKNOWLEDGEMENT, CHILD_SAFE } from "./components/Footer/Footer";
+export type { FooterProps, FooterLink } from "./components/Footer/Footer";
 export type { TopBarProps, TopBarItem } from "./components/TopBar/TopBar";
 export { PhoneTabs } from "./components/PhoneTabs/PhoneTabs";
 export type { PhoneTabsProps, PhoneTab } from "./components/PhoneTabs/PhoneTabs";

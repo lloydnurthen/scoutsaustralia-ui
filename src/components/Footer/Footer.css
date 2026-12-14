@@ -1,0 +1,39 @@
+/* Footer: navy, logo beside the words from 768px and above them on a phone. */
+.sa-footer {
+  box-sizing: border-box;
+  margin-top: var(--sa-space-12);
+  padding: var(--sa-space-10) 0 var(--sa-space-12);
+  background: var(--sa-navy);
+  color: var(--sa-on-navy);
+  font-family: var(--sa-font-sans);
+}
+.sa-footer__inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sa-space-6);
+  max-width: var(--sa-max);
+  margin: 0 auto;
+  padding: 0 var(--sa-gutter);
+}
+.sa-footer__logo { display: block; flex: none; width: 96px; height: auto; }
+.sa-footer__text { min-width: 0; }
+.sa-footer__links { display: flex; flex-wrap: wrap; column-gap: var(--sa-space-6); margin: 0; padding: 0; list-style: none; }
+.sa-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--sa-touch);
+  color: var(--sa-on-navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--sa-radius-small);
+}
+.sa-footer__links a:hover { text-decoration-thickness: 2px; }
+.sa-footer__links a:focus-visible { outline: 3px solid var(--sa-on-navy); outline-offset: 2px; }
+.sa-footer__note { margin: var(--sa-space-2) 0 var(--sa-space-4); max-width: 60ch; font-weight: 300; line-height: 1.5; }
+.sa-footer__small { margin: var(--sa-space-2) 0 0; max-width: 70ch; color: var(--sa-lilac); font-size: var(--sa-text-md); font-weight: 300; line-height: 1.5; }
+@media (min-width: 768px) {
+  .sa-footer__inner { flex-direction: row; align-items: flex-start; gap: var(--sa-space-8); }
+}
+@media print { .sa-footer { display: none; } }

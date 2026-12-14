@@ -57,7 +57,7 @@
     --sa-shadow-pop: 0 0 0 1px #3D5C93, 0 10px 30px rgba(0, 0, 0, 0.45);
     --sa-shadow-panel: 0 0 0 1px #3D5C93, -8px 0 24px rgba(0, 0, 0, 0.45);
   }
-  :root:not([data-theme="light"]) :is(.sa-topbar, .sa-avatar--account, .sa-steps__dot--started, .sb-navy, .sb-grid--navy) {
+  :root:not([data-theme="light"]) :is(.sa-topbar, .sa-footer, .sa-avatar--account, .sa-steps__dot--started, .sb-navy, .sb-grid--navy) {
     --sa-navy: #28265C;
     --sa-on-navy: #FFFFFF;
     --sa-blue: #3D5C93;
@@ -114,6 +114,7 @@
   :root:not([data-theme="light"]) .sa-dialog__backdrop { background: #000000; opacity: 0.6; }
   :root:not([data-theme="light"]) .sa-button--danger { --sa-danger-bg: #1C4270; --sa-error-bg: #1C4270; }
   :root:not([data-theme="light"]) .sa-topbar { box-shadow: inset 0 -1px 0 #3D5C93; }
+  :root:not([data-theme="light"]) .sa-footer { box-shadow: inset 0 1px 0 #3D5C93; }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -159,7 +160,7 @@
   --sa-shadow-pop: 0 0 0 1px #3D5C93, 0 10px 30px rgba(0, 0, 0, 0.45);
   --sa-shadow-panel: 0 0 0 1px #3D5C93, -8px 0 24px rgba(0, 0, 0, 0.45);
 }
-:root[data-theme="dark"] :is(.sa-topbar, .sa-avatar--account, .sa-steps__dot--started, .sb-navy, .sb-grid--navy) {
+:root[data-theme="dark"] :is(.sa-topbar, .sa-footer, .sa-avatar--account, .sa-steps__dot--started, .sb-navy, .sb-grid--navy) {
   --sa-navy: #28265C;
   --sa-on-navy: #FFFFFF;
   --sa-blue: #3D5C93;
@@ -216,3 +217,4 @@
 :root[data-theme="dark"] .sa-dialog__backdrop { background: #000000; opacity: 0.6; }
 :root[data-theme="dark"] .sa-button--danger { --sa-danger-bg: #1C4270; --sa-error-bg: #1C4270; }
 :root[data-theme="dark"] .sa-topbar { box-shadow: inset 0 -1px 0 #3D5C93; }
+:root[data-theme="dark"] .sa-footer { box-shadow: inset 0 1px 0 #3D5C93; }
