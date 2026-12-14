@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# Scouts Australia shared components
+
+These are the shared parts for Scout apps such as Campfire, the National Directory and the Activity Library. Every app imports the same package, so the apps look and behave the same, and a fix to one part lands in every app.
+
+## How it fits together
+
+- **The Scouts Design System** is the rulebook: brand, words, tokens and when to use each part.
+- **This Storybook** is the working code. Every part is shown in every state, and each one is checked against WCAG 2.2 AA.
+- **Colours, sizes and type** come only from the Design System's `tokens.json`, so the two can't drift apart.
+
+## Rules every part follows
+
+- Scouts Australia Brand Guidelines and the Scouts Design System. No invented colours or tints.
+- WCAG 2.2 AA: 4.5:1 for text, 3:1 for control edges, focus rings and icons.
+- Phone first, with tap targets at least 48px tall.
+- Australian English and plain language. Made-up names in every example.
+
+## Using it in an app
+
+```tsx
+import "@scouts-australia/ui/styles.css";
+import { Notice } from "@scouts-australia/ui";
+
+<Notice tone="success" title="Saved">
+  Your Contingent Leader can see your changes now.
+</Notice>;
+```

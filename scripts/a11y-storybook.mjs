@@ -1,0 +1,86 @@
+// Opens every story in the built Storybook in a real browser, at phone and
+// computer widths, and fails if any of these is wrong:
+//   - axe finds a WCAG 2.2 AA problem (including colour contrast)
+//   - the page scrolls sideways
+//   - Nunito Sans did not load
+//
+//   npm run build-storybook && npm run a11y
+// Set CHROMIUM_PATH to use a Chromium that is already installed.
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { extname, join, normalize } from "node:path";
+import { chromium } from "playwright";
+
+const require = createRequire(import.meta.url);
+const dir = process.argv[2] ?? "storybook-static";
+const widths = [360, 1280];
+const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".ttf": "font/ttf", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+
+const server = createServer(async (req, res) => {
+  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
+  try {
+    const body = await readFile(join(dir, path.endsWith("/") ? path + "index.html" : path));
+    res.writeHead(200, { "content-type": types[extname(path)] ?? "application/octet-stream" });
+    res.end(body);
+  } catch {
+    res.writeHead(404).end();
+  }
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const base = `http://127.0.0.1:${server.address().port}`;
+
+const index = await (await fetch(`${base}/index.json`)).json();
+const stories = Object.values(index.entries).filter((e) => e.type === "story");
+const axeSource = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
+
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+const problems = [];
+for (const width of widths) {
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  for (const story of stories) {
+    await page.goto(`${base}/iframe.html?id=${story.id}&viewMode=story`);
+    await page.waitForSelector("#storybook-root > *", { timeout: 15000 });
+    await page.evaluate(async () => {
+      await document.fonts.load('400 16px "Nunito Sans"');
+      await document.fonts.load('700 16px "Nunito Sans"');
+      await document.fonts.ready;
+    });
+    await page.addScriptTag({ content: axeSource });
+    const result = await page.evaluate(
+      async (tags) => {
+        // Storybook's a11y panel may be running its own axe check: wait for it.
+        let r;
+        for (let i = 0; i < 50 && !r; i++) {
+          try {
+            r = await window.axe.run(document.querySelector("#storybook-root"), { runOnly: { type: "tag", values: tags } });
+          } catch (e) {
+            if (!String(e).includes("already running")) throw e;
+            await new Promise((ok) => setTimeout(ok, 200));
+          }
+        }
+        return {
+          violations: r.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`),
+          sideways: document.documentElement.scrollWidth > window.innerWidth,
+          font: document.fonts.check('700 16px "Nunito Sans"') && [...document.fonts].some((f) => f.family.includes("Nunito Sans") && f.status === "loaded"),
+        };
+      },
+      tags,
+    );
+    const where = `${story.id} at ${width}px`;
+    for (const v of result.violations) problems.push(`${where}: ${v}`);
+    if (result.sideways) problems.push(`${where}: the page scrolls sideways`);
+    if (!result.font) problems.push(`${where}: Nunito Sans did not load`);
+  }
+  await page.close();
+}
+await browser.close();
+server.close();
+
+const checked = stories.length * widths.length;
+if (problems.length) {
+  console.error(`a11y: ${problems.length} problem(s) in ${checked} checks\n` + problems.join("\n"));
+  process.exit(1);
+}
+console.log(`a11y: ${stories.length} stories at ${widths.join(" and ")}px, ${checked} checks, no problems`);
