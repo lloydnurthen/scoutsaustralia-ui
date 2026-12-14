@@ -1,0 +1,67 @@
+/* NotificationSettings: sections of topics, each a row with Push and Email
+   boxes; a daily summary; devices with Remove. Phone first, one column. */
+.sa-notify { display: flex; flex-direction: column; gap: var(--sa-space-8); max-width: 48rem; font-family: var(--sa-font-sans); color: var(--sa-text); }
+.sa-notify__form { display: flex; flex-direction: column; gap: var(--sa-space-8); }
+.sa-notify__section { display: flex; flex-direction: column; gap: var(--sa-space-4); }
+.sa-notify__heading { margin: 0; color: var(--sa-navy); font-size: var(--sa-text-xl); font-weight: 800; line-height: 1.3; }
+.sa-notify__intro { margin: 0; font-size: var(--sa-text-md); }
+
+.sa-notify__topics { display: flex; flex-direction: column; border-top: 1px solid var(--sa-border); }
+.sa-notify__topic {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sa-space-1) var(--sa-space-4);
+  min-width: 0;
+  margin: 0;
+  padding: var(--sa-space-4) 0;
+  border: 0;
+  border-bottom: 1px solid var(--sa-border);
+}
+/* A legend can't sit in a grid cell, so it floats to join the first row. */
+.sa-notify__label { float: left; padding: 0; color: var(--sa-navy); font-size: var(--sa-text-base); font-weight: 700; line-height: 1.5; }
+.sa-notify__hint { margin: 0; font-size: var(--sa-text-md); line-height: 1.5; }
+.sa-notify__channels { display: flex; gap: var(--sa-space-2); margin-top: var(--sa-space-2); }
+.sa-notify__channel {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sa-space-2);
+  min-height: var(--sa-touch);
+  min-width: 7.5rem;
+  padding: 0 var(--sa-space-4);
+  border: 1px solid var(--sa-control-border);
+  border-radius: var(--sa-radius-control);
+  background: var(--sa-surface);
+  color: var(--sa-navy);
+  font-size: var(--sa-text-md);
+  font-weight: 700;
+  cursor: pointer;
+}
+.sa-notify__channel input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--sa-blue); cursor: pointer; }
+.sa-notify__channel input:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+.sa-notify__channel:hover:not(:has(input:disabled)) { border-color: var(--sa-navy); }
+.sa-notify__channel:has(input:checked) { border-color: var(--sa-blue); box-shadow: inset 0 0 0 1px var(--sa-blue); background: var(--sa-info-bg); }
+.sa-notify__channel:has(input:disabled) { background: var(--sa-neutral-bg); border-color: var(--sa-off); color: var(--sa-todo); cursor: not-allowed; box-shadow: none; }
+.sa-notify__channel input:disabled { cursor: not-allowed; }
+.sa-notify__channels > * { flex: 1 1 0; }
+
+@media (min-width: 768px) {
+  .sa-notify__topic { grid-template-columns: 1fr auto; align-items: center; }
+  .sa-notify__hint { grid-column: 1; }
+  .sa-notify__channels { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  .sa-notify__channels > * { flex: none; }
+}
+
+.sa-notify__save { display: flex; }
+.sa-notify__save .sa-button { flex: 1 1 auto; }
+@media (min-width: 768px) { .sa-notify__save .sa-button { flex: none; } }
+
+.sa-devices { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--sa-border); }
+.sa-devices__item { display: flex; align-items: center; gap: var(--sa-space-3); padding: var(--sa-space-3) 0; border-bottom: 1px solid var(--sa-border); }
+.sa-devices__icon { flex: none; color: var(--sa-navy); }
+.sa-devices__text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.sa-devices__name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sa-space-2); color: var(--sa-navy); font-weight: 700; }
+.sa-devices__detail { font-size: var(--sa-text-md); }
+.sa-devices__remove { flex: none; margin: 0; }
+.sa-notify__always { font-weight: 700; }

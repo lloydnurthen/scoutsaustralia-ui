@@ -47,6 +47,12 @@ export {
   IconSliders,
   IconMore,
   IconDownload,
+  IconShareApple,
+  IconAddSquare,
+  IconMoreVertical,
+  IconBell,
+  IconPhone,
+  IconDelete,
 } from "./icons/icons";
 export type { IconProps } from "./icons/icons";
 export { tokens, cssVar } from "./tokens/tokens";
@@ -54,7 +60,7 @@ export type { ColorToken, SpacingToken } from "./tokens/tokens";
 
 export { TopBar } from "./components/TopBar/TopBar";
 export { isCurrentPlace } from "./components/TopBar/TopBar";
-export type { TopBarProps, TopBarItem, TopBarPage } from "./components/TopBar/TopBar";
+export type { TopBarProps, TopBarItem, TopBarPage, TopBarNotifications } from "./components/TopBar/TopBar";
 export { Breadcrumbs } from "./components/Breadcrumbs/Breadcrumbs";
 export type { BreadcrumbsProps, Crumb } from "./components/Breadcrumbs/Breadcrumbs";
 export { Footer, ACKNOWLEDGEMENT, CHILD_SAFE } from "./components/Footer/Footer";
@@ -110,3 +116,16 @@ export { IconButton } from "./components/IconButton/IconButton";
 export type { IconButtonProps } from "./components/IconButton/IconButton";
 export { SectionHeading } from "./components/IconButton/SectionHeading";
 export type { SectionHeadingProps } from "./components/IconButton/SectionHeading";
+export { HomeScreenCard } from "./components/HomeScreenCard/HomeScreenCard";
+export type { HomeScreenCardProps } from "./components/HomeScreenCard/HomeScreenCard";
+export { NotificationSettings, PushStatus, DeviceList } from "./components/NotificationSettings/NotificationSettings";
+export type {
+  NotificationSettingsProps,
+  NotificationTopic,
+  NotificationDevice,
+  PushState,
+  PushStatusProps,
+  DeviceListProps,
+} from "./components/NotificationSettings/NotificationSettings";
+export { NotificationList } from "./components/NotificationList/NotificationList";
+export type { NotificationListProps, NotificationItem, NotificationAction } from "./components/NotificationList/NotificationList";

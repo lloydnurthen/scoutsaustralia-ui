@@ -11,6 +11,10 @@
 //   - a TopBar drop-down doesn't open, or its links are wrong
 //   - the Download LinkMenu doesn't open, or goes off screen at 360px
 //   - the Toolbar makes the page scroll sideways
+//   - Filters doesn't open on a phone, or doesn't show its fields on a computer
+//   - the home screen card's steps don't open, or Not Now doesn't post
+//   - the bell doesn't go to the notifications page
+//   - notification settings don't post, or a device's Remove doesn't
 //
 //   npm run build && node scripts/no-js.mjs
 // Set CHROMIUM_PATH to use a Chromium that is already installed.
@@ -20,7 +24,20 @@ import { extname, join, normalize } from "node:path";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { chromium } from "playwright";
-import { Breadcrumbs, Footer, LinkMenu, PhoneTabs, SegmentedSwitch, Tag, Toolbar, TopBar } from "../dist/index.js";
+import {
+  Breadcrumbs,
+  Filters,
+  Footer,
+  HomeScreenCard,
+  LinkMenu,
+  NotificationSettings,
+  PhoneTabs,
+  SegmentedSwitch,
+  Select,
+  Tag,
+  Toolbar,
+  TopBar,
+} from "../dist/index.js";
 
 const items = [
   { key: "events", label: "Events", href: "/events" },
@@ -54,15 +71,29 @@ function shell(signedIn) {
         current: "events",
         account: signedIn ? account : null,
         signInHref: "/sign-in",
+        notifications: { href: "/notifications", count: 3 },
       }),
       h(
         "main",
         { id: "main", style: { padding: 16 } },
         h(Breadcrumbs, { items: [{ label: "Home", href: "/" }, { label: "Wattle Creek Jamboree", href: "/jamboree" }] }),
+        h(HomeScreenCard, { appName: "Campfire", dismissAction: "/home-screen/not-now" }),
         h("h1", null, "Events"),
         h(
           Toolbar,
           {
+            filters: h(
+              Filters,
+              { label: "Filter events" },
+              h(Select, {
+                label: "Branch",
+                name: "branch",
+                options: [
+                  { value: "nsw", label: "New South Wales" },
+                  { value: "vic", label: "Victoria" },
+                ],
+              }),
+            ),
             views: h(SegmentedSwitch, {
               label: "Events to show",
               current: "upcoming",
@@ -93,12 +124,32 @@ function shell(signedIn) {
 <body class="sa-has-phonetabs" style="margin:0">${body}</body></html>`;
 }
 
-const pages = { "/": shell(true), "/signed-out": shell(false) };
+function settings() {
+  const body = renderToStaticMarkup(
+    h(NotificationSettings, {
+      appName: "Campfire",
+      action: "/settings/notifications",
+      removeDeviceAction: "/devices/remove",
+      topics: [
+        { key: "approvals", label: "Appointments waiting for you", push: true },
+        { key: "safety", label: "Safety notices", emailAlways: true },
+      ],
+      devices: [{ id: "d1", name: "iPhone, Safari", thisDevice: true }],
+    }),
+  );
+  return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Settings</title>
+<link rel="stylesheet" href="/styles.css"></head><body style="margin:0;padding:16px"><main>${body}</main></body></html>`;
+}
+
+const pages = { "/": shell(true), "/signed-out": shell(false), "/settings": settings() };
 const types = { ".css": "text/css", ".ttf": "font/ttf", ".png": "image/png" };
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://x");
   if (req.method === "POST") {
-    res.writeHead(200, { "content-type": "text/html" }).end(`<p id="posted">${req.method} ${url.pathname}</p>`);
+    let data = "";
+    for await (const chunk of req) data += chunk;
+    res.writeHead(200, { "content-type": "text/html" }).end(`<p id="posted">${req.method} ${url.pathname}</p><p id="data">${data}</p>`);
     return;
   }
   if (pages[url.pathname]) {
@@ -189,6 +240,45 @@ for (const width of [360, 390]) {
   await context.close();
 }
 {
+  const { page, context } = await open(360);
+  if (await page.locator(".sa-filters__fields").isVisible()) fail("360px: the filter fields show before Filters is pressed");
+  await page.click("summary.sa-filters__toggle");
+  if (!(await page.locator(".sa-filters__fields").isVisible())) fail("360px: Filters didn't open");
+  if ((await sideways(page)) > 0) fail("360px: the open Filters make the page scroll sideways");
+  await page.click(".sa-homescreen summary");
+  if (!(await page.locator(".sa-homescreen__steps").isVisible())) fail("360px: the home screen steps didn't open");
+  await page.click("text=Not Now");
+  if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /home-screen/not-now") fail("Not Now didn't post");
+  await context.close();
+}
+{
+  const { page, context } = await open(360);
+  await page.click(".sa-topbar__bell");
+  if ((await page.locator("#landed").textContent().catch(() => "")) !== "/notifications") fail("The bell didn't go to the notifications page");
+  await context.close();
+}
+{
+  const { page, context } = await open(360, "/settings");
+  if ((await sideways(page)) > 0) fail("360px: notification settings scroll sideways");
+  await page.click("text=Save Settings");
+  const data = await page.locator("#data").textContent().catch(() => "");
+  if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /settings/notifications" || !data.includes("push=approvals") || !data.includes("summary=each"))
+    fail(`Notification settings didn't post their choices (${data})`);
+  await context.close();
+}
+{
+  const { page, context } = await open(360, "/settings");
+  await page.click("text=Remove");
+  if ((await page.locator("#data").textContent().catch(() => "")) !== "device=d1") fail("A device's Remove didn't post its id");
+  await context.close();
+}
+{
+  const { page, context } = await open(1280);
+  if (!(await page.locator(".sa-filters__fields").isVisible())) fail("1280px: the filter fields don't show on a computer");
+  if (await page.locator(".sa-homescreen").isVisible()) fail("1280px: the home screen card shows on a computer");
+  await context.close();
+}
+{
   const { page, context } = await open(360, "/signed-out");
   if ((await sideways(page)) > 0) fail("360px signed out: the page scrolls sideways");
   await page.click("text=Sign In");
@@ -199,7 +289,7 @@ for (const width of [360, 390]) {
   const { page, context } = await open(1280);
   if (await page.locator(".sa-phonetabs").isVisible()) fail("1280px: PhoneTabs shows on a computer");
   const order = [];
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 8; i++) {
     await page.keyboard.press("Tab");
     order.push(
       await page.evaluate(() => {
@@ -208,7 +298,7 @@ for (const width of [360, 390]) {
       }),
     );
   }
-  const want = ["Skip to content", "Email Signature Generator, Scouts Australia, home", "Events", "Roles", "Manage", "Help", "Your account, Jordan Ellis, JE"];
+  const want = ["Skip to content", "Email Signature Generator, Scouts Australia, home", "Events", "Roles", "Manage", "Help", "Notifications, 3 new", "Your account, Jordan Ellis, JE"];
   if (order.join("|") !== want.join("|")) fail(`1280px: tab order is ${order.join(", ")}`);
   await page.click("summary.sa-account-menu__button");
   if ((await sideways(page)) > 0) fail("1280px: the open account menu makes the page scroll sideways");
@@ -221,4 +311,4 @@ if (problems.length) {
   console.error(problems.map((p) => `- ${p}`).join("\n"));
   process.exit(1);
 }
-console.log("No-scripts check passed: menu opens, Sign Out posts, links work, no sideways scroll at 360 and 390px, tab order right, PhoneTabs floating, drop-down and Download menu open.");
+console.log("No-scripts check passed: menu opens, Sign Out posts, links work, no sideways scroll at 360 and 390px, tab order right, PhoneTabs floating, drop-down, Download menu and Filters open, home screen card and notification settings post.");

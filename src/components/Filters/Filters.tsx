@@ -1,52 +1,82 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 import type { ReactNode } from "react";
-import { IconSliders } from "../../icons/icons";
+import { IconChevronDown, IconSliders } from "../../icons/icons";
 
 export interface FiltersProps {
   /** Names the group: "Filter applications". */
   label: string;
   /** The filter fields: Select, SearchField, ChoiceGroup and so on. */
   children: ReactNode;
-  /** How many filters are set, shown on the phone button: "Filters (2)". */
+  /** How many filters are set, shown on the phone button: "Filters (2 set)". */
   activeCount?: number;
   /** Shows Clear Filters when anything is set. */
   onClear?: () => void;
   /** How many results match, read out politely when it changes: "18 applications". */
   resultText?: string;
+  /** Starts with the fields showing on a phone. Phones start closed unless filters are set. */
+  defaultOpen?: boolean;
 }
+
+const COMPUTER = "(min-width: 768px)";
 
 /**
  * Filters above a list or table. On a computer the fields sit in a row on
  * the soft grey panel. Under 768px they fold into one Filters button that
  * opens them, so the list stays near the top of the screen.
+ *
+ * Built on details and summary, so the button opens with no page scripts.
+ * On computers the fields always show: browsers that can style a details'
+ * contents show them with CSS alone, and with React the details is opened.
+ * Older browsers with no scripts keep the Filters button on computers too.
+ *
+ * ```html
+ * <section class="sa-filters" aria-labelledby="f-label">
+ *   <h2 id="f-label" class="sa-visually-hidden">Filter applications</h2>
+ *   <details class="sa-filters__drop">
+ *     <summary class="sa-button sa-button--secondary sa-filters__toggle"><svg>...</svg> Filters <span class="sa-filters__count">(2 set)</span> <svg>...</svg></summary>
+ *     <div class="sa-filters__fields">...fields...</div>
+ *   </details>
+ *   <p class="sa-filters__result" role="status">18 applications</p>
+ * </section>
+ * ```
  */
-export function Filters({ label, children, activeCount = 0, onClear, resultText }: FiltersProps) {
+export function Filters({ label, children, activeCount = 0, onClear, resultText, defaultOpen }: FiltersProps) {
   const id = useId().replace(/:/g, "");
-  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const details = ref.current;
+    if (!details || typeof window.matchMedia !== "function") return;
+    const query = window.matchMedia(COMPUTER);
+    const sync = () => {
+      if (query.matches) details.open = true;
+    };
+    sync();
+    query.addEventListener?.("change", sync);
+    return () => query.removeEventListener?.("change", sync);
+  }, []);
+
   return (
     <section className="sa-filters" aria-labelledby={`${id}-label`}>
       <h2 id={`${id}-label`} className="sa-visually-hidden">
         {label}
       </h2>
-      <button
-        type="button"
-        className="sa-button sa-button--secondary sa-filters__toggle"
-        aria-expanded={open}
-        aria-controls={`${id}-fields`}
-        onClick={() => setOpen(!open)}
-      >
-        <IconSliders size={20} />
-        Filters
-        {activeCount ? <span className="sa-filters__count">({activeCount} set)</span> : null}
-      </button>
-      <div id={`${id}-fields`} className={["sa-filters__fields", open && "sa-filters__fields--open"].filter(Boolean).join(" ")}>
-        {children}
-        {onClear && activeCount ? (
-          <button type="button" className="sa-button sa-button--text sa-filters__clear" onClick={onClear}>
-            Clear Filters
-          </button>
-        ) : null}
-      </div>
+      <details ref={ref} className="sa-filters__drop" open={defaultOpen || undefined}>
+        <summary className="sa-button sa-button--secondary sa-filters__toggle">
+          <IconSliders size={20} />
+          Filters
+          {activeCount ? <span className="sa-filters__count">({activeCount} set)</span> : null}
+          <IconChevronDown className="sa-filters__chevron" size={20} />
+        </summary>
+        <div className="sa-filters__fields">
+          {children}
+          {onClear && activeCount ? (
+            <button type="button" className="sa-button sa-button--text sa-filters__clear" onClick={onClear}>
+              Clear Filters
+            </button>
+          ) : null}
+        </div>
+      </details>
       {resultText !== undefined ? (
         <p className="sa-filters__result" role="status">
           {resultText}

@@ -37,6 +37,9 @@
 @import "./components/LinkMenu/LinkMenu.css";
 @import "./components/IconButton/IconButton.css";
 @import "./components/Toolbar/Toolbar.css";
+@import "./components/HomeScreenCard/HomeScreenCard.css";
+@import "./components/NotificationSettings/NotificationSettings.css";
+@import "./components/NotificationList/NotificationList.css";
 @import "./components/Avatar/Avatar.css";
 @import "./components/PersonChip/PersonChip.css";
 @import "./components/Filters/Filters.css";

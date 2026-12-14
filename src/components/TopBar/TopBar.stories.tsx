@@ -87,6 +87,10 @@ export const DropDownKeyboardFocus: Story = {
 };
 /** No places to go: the account menu still sits at the right. */
 export const NoPlaces: Story = { args: { appName: "National Calendar", items: [] } };
+export const WithNotifications: Story = { name: "With the notifications bell", args: { notifications: { href: "#notifications", count: 3 } } };
+export const NotificationsOver99: Story = { name: "Bell with 100 or more", args: { notifications: { href: "#notifications", count: 140 } } };
+export const OnNotificationsPage: Story = { name: "On the notifications page", args: { notifications: { href: "#notifications", current: true } } };
+export const OnPhoneWithNotifications: Story = { globals: phone, args: { appName: "National Directory", notifications: { href: "#notifications", count: 3 } } };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: true } } };
 export const OnPhone: Story = { globals: phone };
 export const OnPhoneSignedOut: Story = { globals: phone, args: { account: null, signInHref: "#sign-in" } };

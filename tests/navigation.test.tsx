@@ -75,9 +75,9 @@ describe("LinkMenu", () => {
 
 describe("Toolbar", () => {
   it("puts two buttons a row on a phone, and one when there's only one", () => {
-    const { container, rerender } = render(<Toolbar filters={<div />}><a href="#x">X</a></Toolbar>);
+    const { container, rerender } = render(<Toolbar><a href="#x">X</a><a href="#y">Y</a></Toolbar>);
     expect(container.querySelector<HTMLElement>(".sa-toolbar")!.style.getPropertyValue("--sa-toolbar-cols")).toBe("2");
-    rerender(<Toolbar><a href="#x">X</a></Toolbar>);
+    rerender(<Toolbar filters={<div />}><a href="#x">X</a></Toolbar>);
     expect(container.querySelector<HTMLElement>(".sa-toolbar")!.style.getPropertyValue("--sa-toolbar-cols")).toBe("1");
   });
 });

@@ -183,3 +183,36 @@
   .sa-topbar__nav ~ .sa-topbar__end { margin-left: 0; }
   .sa-topbar__signin { padding-left: var(--sa-space-6); padding-right: var(--sa-space-6); }
 }
+
+/* The bell: a 48px round link beside the photo, with a yellow count. */
+.sa-topbar__bell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--sa-touch);
+  height: var(--sa-touch);
+  margin-right: var(--sa-space-1);
+  border-radius: var(--sa-radius-pill);
+  color: var(--sa-on-navy);
+}
+.sa-topbar__bell:hover { background: var(--sa-blue); }
+.sa-topbar__bell[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--sa-yellow); }
+.sa-topbar__bell:focus-visible { outline: 3px solid var(--sa-on-navy); outline-offset: 2px; }
+.sa-topbar__bell-count {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  box-sizing: border-box;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid var(--sa-navy);
+  border-radius: var(--sa-radius-pill);
+  background: var(--sa-yellow);
+  color: var(--sa-navy);
+  font-size: var(--sa-text-xs);
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}

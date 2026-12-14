@@ -1,25 +1,40 @@
-/* Filters: a row of fields on the soft grey panel; one button on a phone. */
+/* Filters: a row of fields on the soft grey panel; one button on a phone.
+   A details disclosure, so it opens with no page scripts. */
 .sa-filters { display: flex; flex-direction: column; gap: var(--sa-space-3); font-family: var(--sa-font-sans); }
-.sa-filters__toggle { align-self: flex-start; gap: var(--sa-space-2); }
+.sa-filters__drop { display: flex; flex-direction: column; gap: var(--sa-space-3); }
+.sa-filters__toggle { align-self: flex-start; gap: var(--sa-space-2); list-style: none; cursor: pointer; }
+.sa-filters__toggle::-webkit-details-marker { display: none; }
+.sa-filters__toggle::marker { content: ""; }
+.sa-filters__chevron { flex: none; transition: transform 0.15s; }
+.sa-filters__drop[open] .sa-filters__chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .sa-filters__chevron { transition: none; } }
 .sa-filters__count { font-weight: 700; }
 .sa-filters__fields {
   box-sizing: border-box;
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: var(--sa-space-4);
+  margin-top: var(--sa-space-3);
   padding: var(--sa-space-5);
   background: var(--sa-panel);
   border-radius: var(--sa-radius);
 }
-.sa-filters__fields--open { display: flex; }
 .sa-filters__clear { align-self: flex-start; }
 .sa-filters__result { margin: 0; font-size: var(--sa-text-md); font-weight: 700; color: var(--sa-text); }
 @media (min-width: 768px) {
-  .sa-filters__toggle { display: none; }
   .sa-filters__fields {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
     align-items: end;
     gap: var(--sa-space-4);
+  }
+}
+/* On computers the fields always show, where the browser lets CSS open a
+   details. Elsewhere the Filters button stays, so nothing is lost. */
+@supports selector(::details-content) {
+  @media (min-width: 768px) {
+    .sa-filters__drop::details-content { content-visibility: visible; display: contents; }
+    .sa-filters__toggle { display: none; }
+    .sa-filters__fields { margin-top: 0; }
   }
 }

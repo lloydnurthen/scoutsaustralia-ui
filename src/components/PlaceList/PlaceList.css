@@ -38,3 +38,15 @@
   text-align: center;
 }
 .sa-places__chevron { flex: none; }
+.sa-places__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--sa-radius-pill);
+  background: var(--sa-tonal);
+  color: var(--sa-navy);
+}
+.sa-places__value { flex: 0 1 auto; min-width: 0; font-size: var(--sa-text-md); color: var(--sa-text); text-align: right; overflow-wrap: anywhere; }
