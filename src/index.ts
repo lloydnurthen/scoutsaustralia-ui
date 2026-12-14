@@ -53,6 +53,7 @@ export {
   IconBell,
   IconPhone,
   IconDelete,
+  IconClock,
 } from "./icons/icons";
 export type { IconProps } from "./icons/icons";
 export { tokens, cssVar } from "./tokens/tokens";
@@ -76,8 +77,8 @@ export type { ActionMenuProps, ActionMenuItem } from "./components/ActionMenu/Ac
 
 export { Dialog } from "./components/Dialog/Dialog";
 export type { DialogProps } from "./components/Dialog/Dialog";
-export { ToastProvider, useToast } from "./components/Toast/Toast";
-export type { ToastOptions, ToastTone } from "./components/Toast/Toast";
+export { ToastProvider, useToast, StaticToast } from "./components/Toast/Toast";
+export type { ToastOptions, ToastTone, StaticToastProps } from "./components/Toast/Toast";
 export { Skeleton, Loading, SkeletonRows, SkeletonCard } from "./components/Skeleton/Skeleton";
 export type { SkeletonProps, LoadingProps } from "./components/Skeleton/Skeleton";
 export { ProgressBar, StepList } from "./components/Progress/Progress";
@@ -129,3 +130,15 @@ export type {
 } from "./components/NotificationSettings/NotificationSettings";
 export { NotificationList } from "./components/NotificationList/NotificationList";
 export type { NotificationListProps, NotificationItem, NotificationAction } from "./components/NotificationList/NotificationList";
+export { TextArea } from "./components/TextArea/TextArea";
+export type { TextAreaProps } from "./components/TextArea/TextArea";
+export { PageHeading } from "./components/PageHeading/PageHeading";
+export type { PageHeadingProps } from "./components/PageHeading/PageHeading";
+export { DetailsList } from "./components/DetailsList/DetailsList";
+export type { DetailsListProps, DetailsItem } from "./components/DetailsList/DetailsList";
+export { CopyField } from "./components/CopyField/CopyField";
+export type { CopyFieldProps } from "./components/CopyField/CopyField";
+export { YearGrid } from "./components/YearGrid/YearGrid";
+export type { YearGridProps, YearGroup, YearRow, YearEntry } from "./components/YearGrid/YearGrid";
+export { TimeField } from "./components/TimeField/TimeField";
+export type { TimeFieldProps } from "./components/TimeField/TimeField";

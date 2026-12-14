@@ -23,8 +23,8 @@ export function FormSection({ title, description, children }: { title: ReactNode
 }
 
 export interface FormError {
-  /** The id of the field to jump to. */
-  fieldId: string;
+  /** The id of the field to jump to. Without one, the message shows as words with no link. */
+  fieldId?: string;
   /** What to fix, in the same words as the field's own error. */
   message: ReactNode;
 }
@@ -40,7 +40,8 @@ const countWords = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven",
 /**
  * The list of problems at the top of a form after a failed submit. It takes
  * focus so keyboard and screen reader users land on it, and each link moves
- * to its field.
+ * to its field. It's an alert, so it's announced when the page loads with
+ * it, even with no page scripts.
  */
 export function ErrorSummary({ errors, title }: ErrorSummaryProps) {
   if (errors.length === 0) return null;
@@ -58,13 +59,17 @@ export function ErrorSummary({ errors, title }: ErrorSummaryProps) {
   };
 
   return (
-    <Notice tone="error" focusOnMount title={heading} className="sa-error-summary">
+    <Notice tone="error" focusOnMount title={heading} className="sa-error-summary" role="alert">
       <ul>
-        {errors.map((err) => (
-          <li key={err.fieldId}>
-            <a href={`#${err.fieldId}`} onClick={jump(err.fieldId)}>
-              {err.message}
-            </a>
+        {errors.map((err, i) => (
+          <li key={err.fieldId ?? `error-${i}`}>
+            {err.fieldId ? (
+              <a href={`#${err.fieldId}`} onClick={jump(err.fieldId)}>
+                {err.message}
+              </a>
+            ) : (
+              err.message
+            )}
           </li>
         ))}
       </ul>

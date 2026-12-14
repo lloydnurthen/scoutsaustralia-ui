@@ -15,6 +15,12 @@
 //   - the home screen card's steps don't open, or Not Now doesn't post
 //   - the bell doesn't go to the notifications page
 //   - notification settings don't post, or a device's Remove doesn't
+//   - a server toast sits on the phone tabs, or its Close link doesn't work
+//   - Filters as a form doesn't send its choices in the address
+//   - the year grid shows the wrong layout for the width, or its links fail
+//   - the copy-a-link row shows a Copy button that can't work
+//   - an open menu doesn't close on a tap outside it
+//   - a page with one place shows tabs, keeps space for them, or hides that place on a phone
 //
 //   npm run build && node scripts/no-js.mjs
 // Set CHROMIUM_PATH to use a Chromium that is already installed.
@@ -26,17 +32,23 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { chromium } from "playwright";
 import {
   Breadcrumbs,
+  CopyField,
+  DetailsList,
   Filters,
   Footer,
   HomeScreenCard,
   LinkMenu,
   NotificationSettings,
+  PageHeading,
   PhoneTabs,
   SegmentedSwitch,
   Select,
+  StaticToast,
   Tag,
+  TextArea,
   Toolbar,
   TopBar,
+  YearGrid,
 } from "../dist/index.js";
 
 const items = [
@@ -142,7 +154,53 @@ function settings() {
 <link rel="stylesheet" href="/styles.css"></head><body style="margin:0;padding:16px"><main>${body}</main></body></html>`;
 }
 
-const pages = { "/": shell(true), "/signed-out": shell(false), "/settings": settings() };
+function parts() {
+  const entry = (month, d, extra = {}) => ({ key: `${month}-${d}`, month, text: `${d} Sat`, label: `Program Committee, ${d}/${month}/2027`, href: `/m/${month}-${d}`, ...extra });
+  const body = renderToStaticMarkup(
+    h(
+      "div",
+      null,
+      h(TopBar, { appName: "National Calendar", items, current: "events", account }),
+      h(
+        "main",
+        { id: "main", style: { padding: 16 } },
+        h(PageHeading, { title: "2027 at a glance", intro: "Sydney times.", crumbs: [{ label: "Calendar", href: "/" }] }),
+        h(
+          Filters,
+          { label: "Filter meetings", action: "/year/2027", clearHref: "/year/2027" },
+          h(Select, { label: "Group", name: "group", options: [{ value: "committees", label: "National committees" }], placeholder: null }),
+        ),
+        h(YearGrid, {
+          year: 2027,
+          label: "2027 meetings",
+          rowHeading: "Committee or team",
+          groups: [{ label: "Committees", rows: [{ key: "pc", label: "Program Committee", entries: [entry(3, 13), entry(6, 5, { note: "Location TBC" }), entry(11, 13)] }] }],
+        }),
+        h(DetailsList, { items: [{ label: "When", value: "Saturday 13 March 2027" }, { label: "Where", value: "Online" }] }),
+        h(CopyField, { label: "All meetings", value: "https://calendar.example.org/feeds/abc/all.ics", action: { href: "webcal://calendar.example.org/feeds/abc/all.ics", label: "Subscribe" } }),
+        h("form", { method: "post", action: "/notes" }, h(TextArea, { label: "Notes", name: "notes", defaultValue: "Bring the budget." }), h("button", { type: "submit" }, "Save Notes")),
+        h("div", { style: { height: 600 } }),
+      ),
+      h(StaticToast, { message: "Meeting saved.", closeHref: "/closed" }),
+      h(PhoneTabs, { items, current: "events" }),
+    ),
+  );
+  return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Parts</title>
+<link rel="stylesheet" href="/styles.css"></head><body class="sa-has-phonetabs" style="margin:0">${body}</body></html>`;
+}
+
+function onePlace() {
+  const help = [{ key: "help", label: "Help", href: "/help" }];
+  const body = renderToStaticMarkup(
+    h("div", null, h(TopBar, { appName: "Email Signature Generator", items: help, account }), h("main", { id: "main" }, h("h1", null, "Your signature")), h(PhoneTabs, { items: help })),
+  );
+  return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>One place</title>
+<link rel="stylesheet" href="/styles.css"></head><body class="sa-has-phonetabs" style="margin:0">${body}</body></html>`;
+}
+
+const pages = { "/": shell(true), "/signed-out": shell(false), "/settings": settings(), "/parts": parts(), "/one-place": onePlace() };
 const types = { ".css": "text/css", ".ttf": "font/ttf", ".png": "image/png" };
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://x");
@@ -279,6 +337,68 @@ for (const width of [360, 390]) {
   await context.close();
 }
 {
+  const { page, context } = await open(360, "/parts");
+  if ((await sideways(page)) > 0) fail("360px parts: the page scrolls sideways");
+  const toast = await page.locator(".sa-toast").boundingBox();
+  const tabs = await page.locator(".sa-phonetabs").boundingBox();
+  if (!toast || !tabs || toast.y + toast.height > tabs.y) fail(`360px: the server toast overlaps the phone tabs (toast ends ${toast?.y + toast?.height}, tabs start ${tabs?.y})`);
+  if (await page.locator(".sa-year__box").isVisible()) fail("360px: the year table shows on a phone");
+  if (!(await page.locator(".sa-year__cards").isVisible())) fail("360px: the year cards don't show on a phone");
+  if (await page.locator(".sa-copy button").count()) fail("The copy-a-link row shows a Copy button with no scripts");
+  if ((await page.locator(".sa-copy__input").getAttribute("readonly")) === null) fail("The copy-a-link box isn't read-only");
+  await page.click("summary.sa-filters__toggle");
+  await page.click("text=Show Results");
+  if ((await page.locator("#landed").textContent().catch(() => "")) !== "/year/2027?group=committees") fail("Filters as a form didn't send its choice in the address");
+  await context.close();
+}
+{
+  const { page, context } = await open(360, "/parts");
+  await page.click(".sa-toast__close");
+  if ((await page.locator("#landed").textContent().catch(() => "")) !== "/closed") fail("The server toast's Close link didn't go to its page");
+  await context.close();
+}
+{
+  const { page, context } = await open(360, "/parts");
+  await page.click(".sa-year__cards a[href='/m/3-13']");
+  if ((await page.locator("#landed").textContent().catch(() => "")) !== "/m/3-13") fail("360px: a year card entry didn't go to its page");
+  await context.close();
+}
+{
+  const { page, context } = await open(1280, "/parts");
+  if (!(await page.locator(".sa-year__box").isVisible())) fail("1280px: the year table doesn't show on a computer");
+  if (await page.locator(".sa-year__cards").isVisible()) fail("1280px: the year cards show on a computer");
+  if ((await sideways(page)) > 0) fail("1280px parts: the page scrolls sideways");
+  await page.click(".sa-year__box a[href='/m/11-13']");
+  if ((await page.locator("#landed").textContent().catch(() => "")) !== "/m/11-13") fail("1280px: a year grid entry didn't go to its page");
+  await context.close();
+}
+for (const [width, summary, details] of [
+  [360, ".sa-link-menu > summary", "details.sa-link-menu"],
+  [360, "summary.sa-account-menu__button", "details.sa-account-menu"],
+  [1280, "summary:has-text('Roles')", "details.sa-topbar__drop"],
+  [1280, ".sa-link-menu > summary", "details.sa-link-menu"],
+]) {
+  const { page, context } = await open(width);
+  await page.click(summary);
+  if (!(await page.locator(details).first().evaluate((d) => d.open))) fail(`${width}px: ${details} didn't open`);
+  // The top left corner, on the logo: outside every menu panel.
+  await page.mouse.click(4, 8);
+  if (page.url() !== base + "/") { fail(`${width}px: the tap outside ${details} went to ${page.url()}`); await context.close(); continue; }
+  if (await page.locator(details).first().evaluate((d) => d.open)) fail(`${width}px: ${details} didn't close on a tap outside it`);
+  if (await page.locator("#landed").count()) fail(`${width}px: the tap outside ${details} also followed a link`);
+  await context.close();
+}
+{
+  const { page, context } = await open(360, "/one-place");
+  if (await page.locator(".sa-phonetabs").count()) fail("360px: a page with one place shows PhoneTabs");
+  if ((await page.evaluate(() => getComputedStyle(document.body).paddingBottom)) !== "0px") fail("360px: a page with one place keeps space for tabs");
+  if ((await sideways(page)) > 0) fail("360px: a page with one place scrolls sideways");
+  if (!(await page.locator(".sa-topbar__nav a[href='/help']").isVisible())) fail("360px: the one place (Help) isn't in the top bar on a phone");
+  await page.click(".sa-topbar__nav a[href='/help']");
+  if ((await page.locator("#landed").textContent().catch(() => "")) !== "/help") fail("360px: the one place's link didn't go to its page");
+  await context.close();
+}
+{
   const { page, context } = await open(360, "/signed-out");
   if ((await sideways(page)) > 0) fail("360px signed out: the page scrolls sideways");
   await page.click("text=Sign In");
@@ -311,4 +431,4 @@ if (problems.length) {
   console.error(problems.map((p) => `- ${p}`).join("\n"));
   process.exit(1);
 }
-console.log("No-scripts check passed: menu opens, Sign Out posts, links work, no sideways scroll at 360 and 390px, tab order right, PhoneTabs floating, drop-down, Download menu and Filters open, home screen card and notification settings post.");
+console.log("No-scripts check passed: menu opens, Sign Out posts, links work, no sideways scroll at 360 and 390px, tab order right, PhoneTabs floating, drop-down, Download menu and Filters open, home screen card and notification settings post, server toast clear of the tabs, Filters form, year grid and copy-a-link row work, one place shows no tabs.");

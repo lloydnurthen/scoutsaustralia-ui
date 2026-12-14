@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 import type { ReactNode } from "react";
 import { IconChevronDown, IconSliders } from "../../icons/icons";
+import { safeAction, safeHref } from "../../hooks/safeUrl";
 
 export interface FiltersProps {
   /** Names the group: "Filter applications". */
@@ -15,6 +16,16 @@ export interface FiltersProps {
   resultText?: string;
   /** Starts with the fields showing on a phone. Phones start closed unless filters are set. */
   defaultOpen?: boolean;
+  /**
+   * For apps with no page scripts: the fields become a GET form to this
+   * address, with a Show Results button, so the filters go in the page's
+   * address and the server does the filtering.
+   */
+  action?: string;
+  /** The form's button. Defaults to "Show Results". */
+  submitLabel?: string;
+  /** Clear Filters as a link, such as the page with no filters in its address. Used with action. */
+  clearHref?: string;
 }
 
 const COMPUTER = "(min-width: 768px)";
@@ -29,6 +40,9 @@ const COMPUTER = "(min-width: 768px)";
  * contents show them with CSS alone, and with React the details is opened.
  * Older browsers with no scripts keep the Filters button on computers too.
  *
+ * With `action`, the fields are a GET form with a Show Results button, for
+ * apps whose server does the filtering and that run no page scripts.
+ *
  * ```html
  * <section class="sa-filters" aria-labelledby="f-label">
  *   <h2 id="f-label" class="sa-visually-hidden">Filter applications</h2>
@@ -40,7 +54,17 @@ const COMPUTER = "(min-width: 768px)";
  * </section>
  * ```
  */
-export function Filters({ label, children, activeCount = 0, onClear, resultText, defaultOpen }: FiltersProps) {
+export function Filters({
+  label,
+  children,
+  activeCount = 0,
+  onClear,
+  resultText,
+  defaultOpen,
+  action,
+  submitLabel = "Show Results",
+  clearHref,
+}: FiltersProps) {
   const id = useId().replace(/:/g, "");
   const ref = useRef<HTMLDetailsElement>(null);
 
@@ -68,14 +92,30 @@ export function Filters({ label, children, activeCount = 0, onClear, resultText,
           {activeCount ? <span className="sa-filters__count">({activeCount} set)</span> : null}
           <IconChevronDown className="sa-filters__chevron" size={20} />
         </summary>
-        <div className="sa-filters__fields">
-          {children}
-          {onClear && activeCount ? (
-            <button type="button" className="sa-button sa-button--text sa-filters__clear" onClick={onClear}>
-              Clear Filters
-            </button>
-          ) : null}
-        </div>
+        {action ? (
+          <form className="sa-filters__fields" method="get" action={safeAction(action)}>
+            {children}
+            <div className="sa-filters__go">
+              <button type="submit" className="sa-button sa-button--primary">
+                {submitLabel}
+              </button>
+              {clearHref && activeCount ? (
+                <a className="sa-button sa-button--text sa-filters__clear" href={safeHref(clearHref)}>
+                  Clear Filters
+                </a>
+              ) : null}
+            </div>
+          </form>
+        ) : (
+          <div className="sa-filters__fields">
+            {children}
+            {onClear && activeCount ? (
+              <button type="button" className="sa-button sa-button--text sa-filters__clear" onClick={onClear}>
+                Clear Filters
+              </button>
+            ) : null}
+          </div>
+        )}
       </details>
       {resultText !== undefined ? (
         <p className="sa-filters__result" role="status">

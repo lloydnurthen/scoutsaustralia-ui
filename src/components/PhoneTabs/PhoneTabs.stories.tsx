@@ -25,6 +25,7 @@ const meta = {
           "Under 768px, places to go become two to five tabs fixed to the bottom of the screen, clear of the phone's home bar. With six or more places, " +
           "the fifth tab becomes More, linking to its own page that lists them all (never the profile page). A TopBar drop-down is one tab, current on any of its pages. " +
           "Tabs are places, never you: My profile lives behind the photo. The current tab sits on a soft blue pill. Hidden from 768px, where the TopBar shows them as words. " +
+          "With fewer than two places there is no tab bar: PhoneTabs renders nothing, the TopBar keeps the one word on phones, and the page keeps no space for tabs. " +
           "Pages need viewport-fit=cover in the viewport meta tag and the sa-has-phonetabs class on the body, so the footer clears the tabs. " +
           "View these stories at phone width.",
       },
@@ -46,6 +47,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** One place isn't worth a tab bar: nothing renders, and the TopBar keeps that word on phones. */
+export const OnePlaceNoTabs: Story = { name: "One place: no tabs", args: { items: all.slice(0, 1) } };
 export const TwoTabs: Story = { args: { items: all.slice(0, 2) } };
 export const ThreeTabs: Story = {};
 export const FourTabs: Story = { args: { items: all.slice(0, 4) } };

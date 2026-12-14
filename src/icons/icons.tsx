@@ -25,6 +25,7 @@ import MoreVerticalIcon from "@hugeicons/core-free-icons/MoreVerticalIcon";
 import Notification01Icon from "@hugeicons/core-free-icons/Notification01Icon";
 import SmartPhone01Icon from "@hugeicons/core-free-icons/SmartPhone01Icon";
 import Delete02Icon from "@hugeicons/core-free-icons/Delete02Icon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
 
 /**
  * Line icons from the Hugeicons free set (MIT licence), chosen by Lloyd on
@@ -179,3 +180,6 @@ export const IconPhone = makeIcon("IconPhone", draw(SmartPhone01Icon));
 
 /** A bin: remove. */
 export const IconDelete = makeIcon("IconDelete", draw(Delete02Icon));
+
+/** A clock face: a time. */
+export const IconClock = makeIcon("IconClock", draw(Clock01Icon));

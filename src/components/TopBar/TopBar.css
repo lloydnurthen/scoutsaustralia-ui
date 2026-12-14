@@ -65,8 +65,11 @@
   overflow: hidden;
 }
 
-/* Places to go: words from 768px; PhoneTabs below that. */
+/* Places to go: words from 768px; PhoneTabs below that. With only one place
+   there are no tabs, so its word stays in the bar on phones too. */
 .sa-topbar__nav { display: none; }
+.sa-topbar__nav--single { display: block; margin-left: auto; margin-right: var(--sa-space-3); }
+.sa-topbar__nav--single ~ .sa-topbar__end { margin-left: 0; }
 .sa-topbar__nav ul { display: flex; gap: var(--sa-space-6); margin: 0; padding: 0; list-style: none; }
 .sa-topbar__nav a {
   position: relative;

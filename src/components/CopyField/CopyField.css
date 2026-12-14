@@ -1,0 +1,5 @@
+/* CopyField: a read-only link with Copy Link (React) and an optional action. */
+.sa-copy__row { display: flex; flex-wrap: wrap; gap: var(--sa-space-2); align-items: center; }
+.sa-field__input.sa-copy__input { flex: 1 1 18rem; width: auto; min-width: 0; font-size: var(--sa-text-md); text-overflow: ellipsis; background: var(--sa-panel); }
+.sa-copy__button { flex: 1 1 auto; }
+@media (min-width: 480px) { .sa-copy__button { flex: none; } }

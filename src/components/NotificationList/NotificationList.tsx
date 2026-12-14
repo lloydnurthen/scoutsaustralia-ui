@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import type { IconProps } from "../../icons/icons";
 import { Avatar } from "../Avatar/Avatar";
+import { safeAction, safeHref } from "../../hooks/safeUrl";
 
 export interface NotificationAction {
   /** Title Case, two or three words: "Approve", "Not Now". */
@@ -81,7 +82,7 @@ export function NotificationList({ items, hiddenFields, emptyText = "Nothing new
           <div className="sa-inbox__body">
             <p className="sa-inbox__title">
               {n.unread ? <span className="sa-visually-hidden">New: </span> : null}
-              {n.href ? <a href={n.href}>{n.title}</a> : n.title}
+              {n.href ? <a href={safeHref(n.href)}>{n.title}</a> : n.title}
             </p>
             <p className="sa-inbox__detail">
               {n.detail ? <>{n.detail} </> : null}
@@ -93,13 +94,13 @@ export function NotificationList({ items, hiddenFields, emptyText = "Nothing new
                   const className = `sa-button ${a.primary ? "sa-button--primary" : "sa-button--secondary"}`;
                   if (a.href) {
                     return (
-                      <a key={a.label} className={className} href={a.href}>
+                      <a key={a.label} className={className} href={safeHref(a.href)}>
                         {a.label}
                       </a>
                     );
                   }
                   return (
-                    <form key={a.label} method="post" action={a.action}>
+                    <form key={a.label} method="post" action={safeAction(a.action)}>
                       {hiddenFields}
                       <input type="hidden" name="notification" value={n.id} />
                       <button type="submit" className={className}>

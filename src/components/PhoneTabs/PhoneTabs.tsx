@@ -36,11 +36,18 @@ export interface PhoneTabsProps {
  * Plain links in a nav, so they work with no page scripts. Hidden from
  * 768px, where the TopBar shows the same places as words.
  *
+ * Tabs only appear for two or more places. With one place, often just
+ * Help, PhoneTabs renders nothing, the TopBar keeps that word on phones, and
+ * the page keeps no space for tabs. So in an app where most people have
+ * only Help and admins have more, only admins get tabs.
+ *
  * The page needs `viewport-fit=cover` in its viewport meta tag and
  * `.sa-has-phonetabs` on the body (or the same bottom padding), so the end
  * of the page clears the tabs and the phone's safe area.
  */
 export function PhoneTabs({ items, current, badge = {}, moreHref = "/more" }: PhoneTabsProps) {
+  // One place isn't worth a tab bar: it stays in the TopBar instead.
+  if (items.length < 2) return null;
   const tooMany = items.length > 5;
   const shown = tooMany ? items.slice(0, 4) : items;
   const inMore = tooMany ? items.slice(4) : [];

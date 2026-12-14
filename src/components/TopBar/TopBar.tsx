@@ -6,6 +6,7 @@ import { IconBell, IconChevronDown } from "../../icons/icons";
 import type { IconProps } from "../../icons/icons";
 import { AccountMenu } from "../AccountMenu/AccountMenu";
 import type { AccountMenuProps } from "../AccountMenu/AccountMenu";
+import { safeHref } from "../../hooks/safeUrl";
 
 /** A page inside a drop-down. */
 export interface TopBarPage {
@@ -108,6 +109,9 @@ export interface TopBarNotifications {
  * your notifications page and shows how many are new; notification settings
  * live in the account menu, not behind the bell.
  *
+ * With only one place (often just Help), it stays in the top bar on phones
+ * too, and the page has no PhoneTabs.
+ *
  * The rule for every Scout App: the words and tabs are places; the photo is
  * you. My profile, sign-in and email settings live only in the account menu.
  *
@@ -151,7 +155,7 @@ export function TopBar({
           <span className="sa-topbar__name">{appName}</span>
         </a>
         {items?.length ? (
-          <nav className="sa-topbar__nav" aria-label="Main">
+          <nav className={items.length === 1 ? "sa-topbar__nav sa-topbar__nav--single" : "sa-topbar__nav"} aria-label="Main">
             <ul>
               {items.map((item) => {
                 const pages = item.pages ?? [];
@@ -194,7 +198,7 @@ function Bell({ href, count = 0, current }: TopBarNotifications) {
   const shown = count > 99 ? "99+" : String(count);
   const label = count > 0 ? `Notifications, ${shown} new` : "Notifications";
   return (
-    <a className="sa-topbar__bell" href={href} aria-label={label} title="Notifications" aria-current={current ? "page" : undefined}>
+    <a className="sa-topbar__bell" href={safeHref(href)} aria-label={label} title="Notifications" aria-current={current ? "page" : undefined}>
       <IconBell size={24} />
       {count > 0 ? (
         <span className="sa-topbar__bell-count" aria-hidden="true">

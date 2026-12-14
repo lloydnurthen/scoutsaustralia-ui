@@ -1,0 +1,9 @@
+/* DetailsList: label and value rows with a line between each. */
+.sa-details { margin: 0; font-family: var(--sa-font-sans); color: var(--sa-text); border-top: 1px solid var(--sa-border); }
+.sa-details__row { display: grid; grid-template-columns: 1fr; gap: 2px var(--sa-space-5); padding: var(--sa-space-3) 0; border-bottom: 1px solid var(--sa-border); }
+.sa-details dt { color: var(--sa-navy); font-size: var(--sa-text-md); font-weight: 800; line-height: 1.5; }
+.sa-details dd { margin: 0; min-width: 0; font-size: var(--sa-text-base); line-height: 1.55; overflow-wrap: anywhere; }
+@media (min-width: 480px) {
+  .sa-details:not(.sa-details--stacked) .sa-details__row { grid-template-columns: minmax(6rem, 10rem) 1fr; }
+  .sa-details:not(.sa-details--stacked) dt { font-size: var(--sa-text-base); line-height: 1.55; }
+}

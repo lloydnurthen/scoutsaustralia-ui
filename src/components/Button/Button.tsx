@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
 import { IconSpinner } from "../../icons/icons";
+import { safeHref } from "../../hooks/safeUrl";
 
 export type ButtonVariant =
   | "primary"
@@ -43,7 +44,12 @@ export type ButtonLinkProps = Omit<CommonProps, "loading" | "loadingLabel"> &
 const classesFor = (variant: ButtonVariant, block: boolean, extra?: string) =>
   ["sa-button", `sa-button--${variant}`, block && "sa-button--block", extra].filter(Boolean).join(" ");
 
-/** A rounded button, at least 48px tall, with hover, pressed, focus, disabled and loading states. */
+/**
+ * A rounded button, at least 48px tall, with hover, pressed, focus, disabled
+ * and loading states. For going somewhere, use ButtonLink, which renders a
+ * link styled the same. Given an href anyway, Button renders that link
+ * rather than a button with an href.
+ */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
     variant = "secondary",
@@ -59,6 +65,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   },
   ref,
 ) {
+  const { href } = rest as { href?: string };
+  if (typeof href === "string") {
+    const { href: _href, ...linkRest } = rest as typeof rest & { href?: string };
+    return (
+      <ButtonLink variant={variant} block={block} disabled={disabled} className={className} href={href} {...(linkRest as object)}>
+        {children}
+      </ButtonLink>
+    );
+  }
   const inactive = disabled || loading;
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     // aria-disabled keeps the button focusable, so stop the click (and any
@@ -104,7 +119,7 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(functio
       className={classesFor(variant, block, className)}
       // A disabled link has no href, so it goes nowhere. It keeps the link
       // role and is marked disabled.
-      href={disabled ? undefined : href}
+      href={disabled ? undefined : safeHref(href)}
       role={disabled ? "link" : undefined}
       aria-disabled={disabled || undefined}
       {...rest}

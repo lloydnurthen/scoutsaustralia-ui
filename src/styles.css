@@ -40,6 +40,12 @@
 @import "./components/HomeScreenCard/HomeScreenCard.css";
 @import "./components/NotificationSettings/NotificationSettings.css";
 @import "./components/NotificationList/NotificationList.css";
+@import "./components/YearGrid/YearGrid.css";
+@import "./components/CopyField/CopyField.css";
+@import "./components/DetailsList/DetailsList.css";
+@import "./components/PageHeading/PageHeading.css";
+@import "./components/TextArea/TextArea.css";
+@import "./components/TimeField/TimeField.css";
 @import "./components/Avatar/Avatar.css";
 @import "./components/PersonChip/PersonChip.css";
 @import "./components/Filters/Filters.css";
