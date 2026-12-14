@@ -85,11 +85,11 @@ for (const width of widths) {
           }),
           // Icons inside 52px boxes share one centre line, 23px in from the right.
           icons: [
-            ...[...document.querySelectorAll("#storybook-root .sa-select-wrap")].map((w) => {
+            ...[...document.querySelectorAll("#storybook-root .sa-select-wrap")].filter((w) => w.getClientRects().length).map((w) => {
               const a = getComputedStyle(w, "::after");
               return { what: "drop-down chevron", centre: parseFloat(a.right) + parseFloat(a.width) / 2 };
             }),
-            ...[...document.querySelectorAll("#storybook-root .sa-search")].map((w) => {
+            ...[...document.querySelectorAll("#storybook-root .sa-search")].filter((w) => w.getClientRects().length).map((w) => {
               const box = w.getBoundingClientRect();
               const i = w.querySelector(".sa-search__icon").getBoundingClientRect();
               return { what: "search icon", centre: box.right - (i.left + i.width / 2) };

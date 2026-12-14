@@ -26,3 +26,10 @@
 @import "./components/Toast/Toast.css";
 @import "./components/Skeleton/Skeleton.css";
 @import "./components/Progress/Progress.css";
+@import "./components/Pill/Pill.css";
+@import "./components/Avatar/Avatar.css";
+@import "./components/PersonChip/PersonChip.css";
+@import "./components/Filters/Filters.css";
+@import "./components/Pagination/Pagination.css";
+@import "./components/Tabs/Tabs.css";
+@import "./components/Card/Card.css";

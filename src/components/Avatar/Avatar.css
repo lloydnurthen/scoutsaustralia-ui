@@ -1,0 +1,18 @@
+/* Avatar: a round photo, or initials on sa-tonal. */
+.sa-avatar {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--sa-tonal);
+  color: var(--sa-navy);
+  font-family: var(--sa-font-sans);
+  font-weight: 900;
+  line-height: 1;
+  object-fit: cover;
+  overflow: hidden;
+}
+.sa-avatar--small { width: 32px; height: 32px; font-size: var(--sa-text-xs); }
+.sa-avatar--medium { width: var(--sa-touch); height: var(--sa-touch); font-size: var(--sa-text-md); }
+.sa-avatar--large { width: 72px; height: 72px; font-size: var(--sa-text-xl); }

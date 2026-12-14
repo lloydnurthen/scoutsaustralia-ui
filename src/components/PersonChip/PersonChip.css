@@ -1,0 +1,36 @@
+/* PersonChip: 48px tall, fully rounded, white with a thin edge. */
+.sa-chips { display: flex; flex-wrap: wrap; gap: var(--sa-space-2); margin: 0; padding: 0; list-style: none; }
+.sa-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sa-space-2);
+  max-width: 100%;
+  min-height: var(--sa-touch);
+  padding: 0 var(--sa-space-4) 0 var(--sa-space-2);
+  border: 1px solid var(--sa-control-border);
+  border-radius: var(--sa-radius-pill);
+  background: var(--sa-surface);
+  color: var(--sa-navy);
+  font-family: var(--sa-font-sans);
+  font-size: var(--sa-text-base);
+  font-weight: 700;
+}
+.sa-chip--removable { padding-right: 0; }
+.sa-chip__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-chip__remove {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--sa-touch);
+  height: var(--sa-touch);
+  margin: -1px -1px -1px calc(var(--sa-space-1) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sa-navy);
+  cursor: pointer;
+}
+.sa-chip__remove:hover { background: var(--sa-hover); }
+.sa-chip__remove:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; }

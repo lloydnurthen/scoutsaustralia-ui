@@ -1,0 +1,56 @@
+/* Tabs: words on a thin line; the open tab is navy, Black weight, with a 3px
+   blue line under it. On a phone the row scrolls inside itself. */
+.sa-tabs { font-family: var(--sa-font-sans); }
+.sa-tabs__scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--sa-border);
+}
+/* A soft fade on the side with more tabs past it. */
+.sa-tabs__scroll[data-more-end] { mask-image: linear-gradient(to right, black calc(100% - 48px), transparent); }
+.sa-tabs__scroll[data-more-start] { mask-image: linear-gradient(to left, black calc(100% - 48px), transparent); }
+.sa-tabs__scroll[data-more-start][data-more-end] {
+  mask-image: linear-gradient(to right, transparent, black 48px, black calc(100% - 48px), transparent);
+}
+.sa-tabs__list { display: flex; gap: var(--sa-space-2); width: max-content; min-width: 100%; }
+.sa-tabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sa-space-2);
+  min-height: var(--sa-touch);
+  padding: 0 var(--sa-space-3);
+  border: 0;
+  background: transparent;
+  color: var(--sa-text);
+  font: inherit;
+  font-size: var(--sa-text-base);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sa-tabs__tab:hover { color: var(--sa-navy); background: var(--sa-hover); border-radius: var(--sa-radius-control) var(--sa-radius-control) 0 0; }
+.sa-tabs__tab[aria-selected="true"] { color: var(--sa-navy); font-weight: 900; }
+.sa-tabs__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: var(--sa-space-2);
+  right: var(--sa-space-2);
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--sa-blue);
+}
+.sa-tabs__tab:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; border-radius: var(--sa-radius-control) var(--sa-radius-control) 0 0; }
+.sa-tabs__count {
+  min-width: 1.5rem;
+  padding: 1px var(--sa-space-2);
+  border-radius: var(--sa-radius-pill);
+  background: var(--sa-neutral-bg);
+  color: var(--sa-text);
+  font-size: var(--sa-text-sm);
+  font-weight: 700;
+  text-align: center;
+}
+.sa-tabs__panel { padding-top: var(--sa-space-5); }
+.sa-tabs__panel:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; border-radius: var(--sa-radius-control); }

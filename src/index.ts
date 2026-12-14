@@ -70,3 +70,18 @@ export { Skeleton, Loading, SkeletonRows, SkeletonCard } from "./components/Skel
 export type { SkeletonProps, LoadingProps } from "./components/Skeleton/Skeleton";
 export { ProgressBar, StepList } from "./components/Progress/Progress";
 export type { ProgressBarProps, StepListProps, Step, StepState } from "./components/Progress/Progress";
+
+export { Pill } from "./components/Pill/Pill";
+export type { PillProps, PillTone } from "./components/Pill/Pill";
+export { Avatar, initialsFrom } from "./components/Avatar/Avatar";
+export type { AvatarProps } from "./components/Avatar/Avatar";
+export { PersonChip, PersonChipList } from "./components/PersonChip/PersonChip";
+export type { PersonChipProps, PersonChipListProps } from "./components/PersonChip/PersonChip";
+export { Filters } from "./components/Filters/Filters";
+export type { FiltersProps } from "./components/Filters/Filters";
+export { Pagination } from "./components/Pagination/Pagination";
+export type { PaginationProps } from "./components/Pagination/Pagination";
+export { Tabs } from "./components/Tabs/Tabs";
+export type { TabsProps, TabItem } from "./components/Tabs/Tabs";
+export { Card, CardGrid } from "./components/Card/Card";
+export type { CardProps } from "./components/Card/Card";

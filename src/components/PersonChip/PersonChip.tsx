@@ -1,0 +1,45 @@
+import { IconClose } from "../../icons/icons";
+import { Avatar } from "../Avatar/Avatar";
+
+export interface PersonChipProps {
+  name: string;
+  /** Optional photo. */
+  src?: string;
+  /** Shows a remove button named "Remove {name}". Leave out for a chip that can't be removed. */
+  onRemove?: () => void;
+}
+
+/** A chosen person: initials or photo, their name, and a remove button. */
+export function PersonChip({ name, src, onRemove }: PersonChipProps) {
+  return (
+    <span className={["sa-chip", onRemove && "sa-chip--removable"].filter(Boolean).join(" ")}>
+      <Avatar name={name} src={src} size="small" decorative />
+      <span className="sa-chip__name">{name}</span>
+      {onRemove ? (
+        <button type="button" className="sa-chip__remove" aria-label={`Remove ${name}`} onClick={onRemove}>
+          <IconClose size={18} />
+        </button>
+      ) : null}
+    </span>
+  );
+}
+
+export interface PersonChipListProps {
+  /** Names the list: "Leaders chosen". */
+  label: string;
+  people: { id: string; name: string; src?: string }[];
+  onRemove?: (id: string) => void;
+}
+
+/** A labelled list of chips that wraps onto new lines on a phone. */
+export function PersonChipList({ label, people, onRemove }: PersonChipListProps) {
+  return (
+    <ul className="sa-chips" aria-label={label}>
+      {people.map((p) => (
+        <li key={p.id}>
+          <PersonChip name={p.name} src={p.src} onRemove={onRemove ? () => onRemove(p.id) : undefined} />
+        </li>
+      ))}
+    </ul>
+  );
+}

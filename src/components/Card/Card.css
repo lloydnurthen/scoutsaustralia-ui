@@ -1,0 +1,33 @@
+/* Card: sa-panel, no outline, no shadow, sa-radius corners. */
+.sa-card {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sa-space-3);
+  padding: var(--sa-space-6);
+  background: var(--sa-panel);
+  border-radius: var(--sa-radius);
+  box-shadow: var(--sa-shadow-card);
+  color: var(--sa-text);
+  font-family: var(--sa-font-sans);
+  font-size: var(--sa-text-base);
+  line-height: 1.55;
+}
+@media (min-width: 768px) { .sa-card { padding: var(--sa-space-8); } }
+.sa-card__top { display: flex; flex-wrap: wrap; gap: var(--sa-space-2); }
+.sa-card__title { margin: 0; font-size: var(--sa-text-xl); font-weight: 800; line-height: 1.25; color: var(--sa-navy); }
+.sa-card__body > :first-child { margin-top: 0; }
+.sa-card__body > :last-child { margin-bottom: 0; }
+
+/* A linked card: the heading's link stretches over the whole card. */
+.sa-card--link .sa-card__title a { color: inherit; text-decoration: none; }
+.sa-card--link .sa-card__title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--sa-radius); }
+.sa-card--link:hover { background: var(--sa-tonal); }
+.sa-card--link:hover .sa-card__title a { text-decoration: underline; text-underline-offset: 3px; }
+.sa-card--link .sa-card__title a:focus-visible { outline: none; }
+.sa-card--link .sa-card__title a:focus-visible::after { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+
+.sa-card-grid { display: grid; grid-template-columns: 1fr; gap: var(--sa-space-4); }
+@media (min-width: 768px) { .sa-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .sa-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

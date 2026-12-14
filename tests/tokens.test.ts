@@ -174,6 +174,39 @@ describe("Feedback colour pairs meet WCAG 2.2 AA", () => {
   });
 });
 
+describe("List and people colour pairs meet WCAG 2.2 AA", () => {
+  it("pills: every word on its colour, on the page and in a card", () => {
+    const pairs = [
+      ["sa-success-text", "sa-success-bg"],
+      ["sa-amber-text", "sa-amber-bg"],
+      ["sa-text", "sa-neutral-bg"],
+      ["sa-error-text", "sa-error-bg"],
+      ["sa-navy", "sa-info-bg"],
+    ] as const;
+    for (const [text, bg] of pairs) expect(contrast(c[text], c[bg])).toBeGreaterThanOrEqual(4.5);
+  });
+  it("avatars and chips: initials on sa-tonal, names on white, chip edges on page and panel", () => {
+    expect(contrast(c["sa-navy"], c["sa-tonal"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-surface"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-hover"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-control-border"], c["sa-page"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-control-border"], c["sa-panel"])).toBeGreaterThanOrEqual(3);
+  });
+  it("pagination and tabs: current page, tab words, counts and the blue line", () => {
+    expect(contrast(c["sa-on-navy"], c["sa-navy"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-page"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-text"], c["sa-page"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-text"], c["sa-neutral-bg"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-blue"], c["sa-page"])).toBeGreaterThanOrEqual(3);
+  });
+  it("cards: text on the panel and on the linked card's hover", () => {
+    expect(contrast(c["sa-text"], c["sa-panel"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-text"], c["sa-tonal"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-tonal"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-blue"], c["sa-page"])).toBeGreaterThanOrEqual(3);
+  });
+});
+
 describe("Table and empty state colour pairs meet WCAG 2.2 AA", () => {
   it("table headings: navy on pale blue is at least 4.5:1", () => {
     expect(contrast(c["sa-navy"], c["sa-info-bg"])).toBeGreaterThanOrEqual(4.5);
