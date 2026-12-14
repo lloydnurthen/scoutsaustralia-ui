@@ -1,0 +1,60 @@
+/* TextField: label, hint, a 52px white box and an error line.
+   States: rest, hover, focus, error and disabled. Every value is a token. */
+.sa-field { display: flex; flex-direction: column; gap: var(--sa-space-2); font-family: var(--sa-font-sans); }
+.sa-field__label { font-size: var(--sa-text-base); font-weight: 700; line-height: 1.55; color: var(--sa-navy); }
+.sa-field__hint { margin: 0; font-size: var(--sa-text-md); font-weight: 300; line-height: 1.5; color: var(--sa-text); }
+
+.sa-field__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--sa-control-height);
+  padding: var(--sa-space-3) var(--sa-space-4);
+  border: 1px solid var(--sa-control-border);
+  border-radius: var(--sa-radius-control);
+  background: var(--sa-input-bg);
+  color: var(--sa-input-text);
+  font: inherit;
+  font-size: var(--sa-text-base); /* 16px stops phones zooming in */
+  line-height: 1.55;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.sa-field__input::placeholder { color: var(--sa-text); opacity: 1; }
+
+/* Hover: the edge darkens to navy. */
+.sa-field__input:hover:not(:disabled) { border-color: var(--sa-navy); }
+/* Focus: the edge turns blue, with the 3px focus ring outside it. A 1px inner
+   line in the same blue makes the edge read as 2px, so focus is clear even
+   without the ring. */
+.sa-field__input:focus-visible,
+.sa-field__input:focus {
+  border-color: var(--sa-blue);
+  box-shadow: inset 0 0 0 1px var(--sa-blue);
+  outline: 3px solid var(--sa-blue);
+  outline-offset: 2px;
+}
+
+/* Error: red edge, and an icon before the message. */
+.sa-field__input[aria-invalid="true"] { border-color: var(--sa-danger); box-shadow: inset 0 0 0 1px var(--sa-danger); }
+.sa-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sa-space-2);
+  margin: 0;
+  font-size: var(--sa-text-md);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--sa-danger);
+}
+.sa-field__error-icon { flex: none; margin-top: 1px; }
+
+/* Disabled: solid grey, like a disabled button. Say why nearby. */
+.sa-field__input:disabled {
+  background: var(--sa-neutral-bg);
+  border-color: var(--sa-off);
+  color: var(--sa-todo);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sa-field__input { transition: none; }
+}

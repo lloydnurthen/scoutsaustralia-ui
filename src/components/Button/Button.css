@@ -2,6 +2,7 @@
    Every colour comes from a token in tokens.json. States:
    rest, hover, pressed (:active), keyboard focus, disabled and loading. */
 .sa-button {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -74,6 +74,24 @@ describe("Button colour pairs meet WCAG 2.2 AA", () => {
   });
 });
 
+describe("TextField colour pairs meet WCAG 2.2 AA", () => {
+  it("typed text and label are at least 4.5:1", () => {
+    expect(contrast(c["sa-input-text"], c["sa-input-bg"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-panel"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-text"], c["sa-panel"])).toBeGreaterThanOrEqual(4.5);
+  });
+  it("box edges are at least 3:1 at rest, hover, focus and error, on the page and in a card", () => {
+    for (const edge of ["sa-control-border", "sa-navy", "sa-blue", "sa-danger"] as const) {
+      expect(contrast(c[edge], c["sa-page"])).toBeGreaterThanOrEqual(3);
+      expect(contrast(c[edge], c["sa-panel"])).toBeGreaterThanOrEqual(3);
+    }
+  });
+  it("the error line and its icon are at least 4.5:1 on the page and in a card", () => {
+    expect(contrast(c["sa-danger"], c["sa-page"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-danger"], c["sa-panel"])).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
 describe("components only use tokens", () => {
   const files: string[] = [];
   const walk = (dir: string) => {
