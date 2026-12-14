@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { IconCalendar, IconHelp, IconSliders } from "../../icons/icons";
 import type { AccountMenuProps } from "../AccountMenu/AccountMenu";
+import { Breadcrumbs } from "../Breadcrumbs/Breadcrumbs";
+import { Footer } from "../Footer/Footer";
 import { PhoneTabs } from "../PhoneTabs/PhoneTabs";
 import { TopBar } from "./TopBar";
 import type { TopBarItem } from "./TopBar";
@@ -97,9 +99,11 @@ export const AppShell: Story = {
     <div className="sa-has-phonetabs">
       <TopBar {...args} />
       <main id="main" style={{ padding: 16 }}>
+        <Breadcrumbs items={[{ label: "Home", href: "#home" }]} />
         <h1 className="sa-type-heading-1-phone" style={{ color: "var(--sa-navy)", margin: 0 }}>Events</h1>
         <p>Tap your initials to open your account.</p>
       </main>
+      <Footer links={[{ label: "Privacy", href: "#privacy" }, { label: "Contact us", href: "#contact" }]} />
       <PhoneTabs
         current="events"
         badge={{ manage: 3 }}

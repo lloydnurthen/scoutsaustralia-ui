@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { AccountMenu } from "../src/components/AccountMenu/AccountMenu";
+import { Breadcrumbs } from "../src/components/Breadcrumbs/Breadcrumbs";
+import { Footer } from "../src/components/Footer/Footer";
 import { ActionMenu } from "../src/components/ActionMenu/ActionMenu";
 import { ManageMenu } from "../src/components/ManageMenu/ManageMenu";
 import { PhoneTabs } from "../src/components/PhoneTabs/PhoneTabs";
@@ -219,5 +221,39 @@ describe("ActionMenu", () => {
     fireEvent.click(button);
     fireEvent.pointerDown(document.body);
     expect(screen.queryByRole("menu")).toBeNull();
+  });
+});
+
+describe("Breadcrumbs", () => {
+  it("is a labelled nav of the pages above, with a back link to the one just above", async () => {
+    const { container } = render(
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Wattle Creek Jamboree", href: "/jamboree" },
+        ]}
+      />,
+    );
+    const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(within(nav).getAllByRole("listitem")).toHaveLength(2);
+    expect(container.querySelector(".sa-crumbs__back")).toHaveAttribute("href", "/jamboree");
+    expect(container.querySelector(".sa-crumbs__back")).toHaveTextContent("Back to Wattle Creek Jamboree");
+    expect(await axeViolations(container)).toEqual([]);
+  });
+  it("renders nothing with no pages above", () => {
+    const { container } = render(<Breadcrumbs items={[]} />);
+    expect(container.firstChild).toBeNull();
+  });
+});
+
+describe("Footer", () => {
+  it("has the logo, links, Acknowledgement of Country and child safe line", async () => {
+    const { container } = render(<Footer links={[{ label: "Privacy", href: "/privacy" }]} note="Campfire is our events platform." />);
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Scouts Australia" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
+    expect(screen.getByText(/Traditional Custodians/)).toBeInTheDocument();
+    expect(screen.getByText(/child safe organisation/)).toBeInTheDocument();
+    expect(await axeViolations(container)).toEqual([]);
   });
 });

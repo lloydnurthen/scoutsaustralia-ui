@@ -1,0 +1,23 @@
+/* Breadcrumbs: the pages above this one. On a phone, only the page just
+   above, as a back link. Links are 48px tall for touch. */
+.sa-crumbs { font-family: var(--sa-font-sans); font-size: var(--sa-text-md); }
+.sa-crumbs__trail { display: none; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; }
+.sa-crumbs__trail li { display: inline-flex; align-items: center; }
+.sa-crumbs__sep { flex: none; margin: 0 var(--sa-space-2); color: var(--sa-text); }
+.sa-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sa-space-1);
+  min-height: var(--sa-touch);
+  color: var(--sa-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--sa-radius-small);
+}
+.sa-crumbs a:hover { color: var(--sa-navy); }
+.sa-crumbs a:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+@media (min-width: 768px) {
+  .sa-crumbs__trail { display: flex; }
+  .sa-crumbs .sa-crumbs__back { display: none; }
+}

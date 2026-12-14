@@ -19,6 +19,8 @@
 @import "./components/FileUpload/FileUpload.css";
 @import "./components/Form/Form.css";
 @import "./components/TopBar/TopBar.css";
+@import "./components/Breadcrumbs/Breadcrumbs.css";
+@import "./components/Footer/Footer.css";
 @import "./components/PhoneTabs/PhoneTabs.css";
 @import "./components/AccountMenu/AccountMenu.css";
 @import "./components/ManageMenu/ManageMenu.css";
