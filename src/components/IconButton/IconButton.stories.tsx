@@ -1,0 +1,45 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { IconChevronLeft, IconPeople, IconSliders } from "../../icons/icons";
+import { IconButton } from "./IconButton";
+import { SectionHeading } from "./SectionHeading";
+
+const meta = {
+  title: "Actions/IconButton",
+  component: IconButton,
+  tags: ["autodocs"],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "A round 48px button with one icon and no words, for a small action beside a heading, such as Sort or Add Person. Its label is read out " +
+          "and shown as a tooltip. Use a Button with words for anything people might not recognise from the icon. SectionHeading puts them beside a heading.",
+      },
+    },
+  },
+  args: { label: "Add Person", icon: IconPeople, href: "#add" },
+} satisfies Meta<typeof IconButton>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Secondary: Story = {};
+export const Outline: Story = { args: { variant: "outline" } };
+export const Hover: Story = { parameters: { pseudo: { hover: true } } };
+export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: true } } };
+export const InASectionHeading: Story = {
+  render: () => (
+    <SectionHeading title="Members">
+      <IconButton label="Sort Members" icon={IconSliders} onClick={() => {}} />
+      <IconButton label="Add Person" icon={IconPeople} href="#add" />
+    </SectionHeading>
+  ),
+};
+export const BackBesideAPageHeading: Story = {
+  render: () => (
+    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <IconButton label="Back to Settings" icon={IconChevronLeft} href="#settings" variant="outline" />
+      <h1 className="sa-type-heading-1-phone" style={{ margin: 0, color: "var(--sa-navy)" }}>Email settings</h1>
+    </div>
+  ),
+};
+export const OnPhone: Story = { ...InASectionHeading, globals: { viewport: { value: "phone" } } };

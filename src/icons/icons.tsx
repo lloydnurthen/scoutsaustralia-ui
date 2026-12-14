@@ -19,6 +19,7 @@ import UserIcon from "@hugeicons/core-free-icons/UserIcon";
 import HelpCircleIcon from "@hugeicons/core-free-icons/HelpCircleIcon";
 import SlidersHorizontalIcon from "@hugeicons/core-free-icons/SlidersHorizontalIcon";
 import MoreHorizontalIcon from "@hugeicons/core-free-icons/MoreHorizontalIcon";
+import Download04Icon from "@hugeicons/core-free-icons/Download04Icon";
 
 /**
  * Line icons from the Hugeicons free set (MIT licence), chosen by Lloyd on
@@ -146,3 +147,5 @@ export const IconSliders = makeIcon("IconSliders", draw(SlidersHorizontalIcon));
 /** Three dots in a row: more actions. */
 export const IconMore = makeIcon("IconMore", draw(MoreHorizontalIcon));
 
+/** An arrow down into a tray: download a file. */
+export const IconDownload = makeIcon("IconDownload", draw(Download04Icon));

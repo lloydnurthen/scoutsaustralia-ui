@@ -1,21 +1,24 @@
-/* PhoneTabs: fixed (not sticky) to the bottom under 768px, clear of the
-   phone's home bar. Each tab is at least 56px tall; the current one has a
-   3px blue bar on top, navy text and Black weight. */
+/* PhoneTabs: a rounded bar floating 12px above the bottom under 768px,
+   clear of the phone's home bar. Each tab is at least 56px tall; the current one has a
+   soft blue pill behind it, navy text and Black weight. */
 .sa-phonetabs {
   box-sizing: border-box;
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: var(--sa-space-3);
+  right: var(--sa-space-3);
+  bottom: calc(var(--sa-space-3) + env(safe-area-inset-bottom, 0px));
   z-index: 20;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding: var(--sa-space-1);
   background: var(--sa-surface);
-  border-top: 1px solid var(--sa-border);
+  border: 1px solid var(--sa-border);
+  border-radius: var(--sa-radius-pill);
+  box-shadow: var(--sa-shadow-pop);
   font-family: var(--sa-font-sans);
 }
 /* Put on the body (or copy the padding) so the end of the page clears the
-   tabs: 56px tabs plus their 1px top line, plus the phone's safe area. */
-.sa-has-phonetabs { padding-bottom: calc(57px + env(safe-area-inset-bottom, 0px)); }
+   floating bar: 56px tabs, 4px inside and 1px edge each side, 12px under it
+   and 12px of space above it, plus the phone's safe area. */
+.sa-has-phonetabs { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
 
 .sa-phonetabs ul { display: grid; margin: 0; padding: 0; list-style: none; }
 .sa-phonetabs a {
@@ -58,16 +61,18 @@
 }
 .sa-phonetabs a:hover { color: var(--sa-navy); background: var(--sa-hover); }
 .sa-phonetabs a[aria-current="page"] { color: var(--sa-navy); font-weight: 900; }
+/* The current tab sits on a soft blue pill behind its icon and word. */
+.sa-phonetabs a { isolation: isolate; }
 .sa-phonetabs a[aria-current="page"]::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 20%;
-  right: 20%;
-  height: 3px;
-  border-radius: 0 0 2px 2px;
-  background: var(--sa-blue);
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--sa-radius-pill);
+  background: var(--sa-tonal);
 }
+.sa-phonetabs a[aria-current="page"]:hover::before { background: var(--sa-tonal-hover); }
+.sa-phonetabs a { border-radius: var(--sa-radius-pill); }
 .sa-phonetabs a:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; }
 @media (min-width: 768px) {
   .sa-phonetabs { display: none; }

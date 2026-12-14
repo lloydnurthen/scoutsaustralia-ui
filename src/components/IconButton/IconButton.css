@@ -1,0 +1,29 @@
+/* IconButton: a 48px circle holding one 24px icon. */
+.sa-icon-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--sa-touch);
+  height: var(--sa-touch);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  color: var(--sa-navy);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.sa-icon-button--secondary { background: var(--sa-tonal); }
+.sa-icon-button--secondary:hover { background: var(--sa-tonal-hover); }
+.sa-icon-button--secondary:active { background: var(--sa-calendar-hover); }
+.sa-icon-button--outline { background: var(--sa-surface); border-color: var(--sa-navy); }
+.sa-icon-button--outline:hover { background: var(--sa-hover); }
+.sa-icon-button--outline:active { background: var(--sa-selected); }
+.sa-icon-button:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sa-icon-button { transition: none; } }
+
+/* SectionHeading: a heading with round icon buttons on the right. */
+.sa-section-heading { display: flex; align-items: center; gap: var(--sa-space-3); margin: var(--sa-space-6) 0 var(--sa-space-4); }
+.sa-section-heading > :first-child { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--sa-navy); }
+.sa-section-heading__actions { display: flex; flex: none; gap: var(--sa-space-2); }
