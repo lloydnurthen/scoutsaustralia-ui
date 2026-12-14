@@ -31,6 +31,10 @@
 @import "./components/Tag/Tag.css";
 @import "./components/SectionBadge/SectionBadge.css";
 @import "./components/SegmentedSwitch/SegmentedSwitch.css";
+@import "./components/PlaceList/PlaceList.css";
+@import "./components/LinkMenu/LinkMenu.css";
+@import "./components/IconButton/IconButton.css";
+@import "./components/Toolbar/Toolbar.css";
 @import "./components/Avatar/Avatar.css";
 @import "./components/PersonChip/PersonChip.css";
 @import "./components/Filters/Filters.css";

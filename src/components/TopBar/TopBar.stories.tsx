@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { IconCalendar, IconHelp, IconSliders, IconUser } from "../../icons/icons";
+import { IconCalendar, IconHelp, IconSliders } from "../../icons/icons";
 import type { AccountMenuProps } from "../AccountMenu/AccountMenu";
 import { PhoneTabs } from "../PhoneTabs/PhoneTabs";
 import { TopBar } from "./TopBar";
@@ -7,9 +7,29 @@ import type { TopBarItem } from "./TopBar";
 
 const items: TopBarItem[] = [
   { key: "events", label: "Events", href: "#events" },
-  { key: "profile", label: "My profile", href: "#profile" },
+  { key: "help", label: "Help", href: "#help" },
   { key: "manage", label: "Manage", href: "#manage" },
 ];
+/** A drop-down: two or more related pages under one word. */
+const withDropDown: TopBarItem[] = [
+  { key: "directory", label: "Directory", href: "#directory" },
+  { key: "teams", label: "Teams", href: "#teams" },
+  {
+    key: "roles",
+    label: "Roles",
+    href: "#roles",
+    pages: [
+      { key: "approvals", label: "Approvals", href: "#approvals" },
+      { key: "terms", label: "Terms", href: "#terms" },
+      { key: "register", label: "Register", href: "#register" },
+    ],
+  },
+  { key: "admin", label: "Admin", href: "#admin" },
+];
+const openDropDown = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  const drop = canvasElement.querySelector<HTMLDetailsElement>("details.sa-topbar__drop");
+  if (drop) drop.open = true;
+};
 const account: AccountMenuProps = {
   name: "Jordan Ellis",
   email: "jordan.ellis@example.org",
@@ -33,7 +53,9 @@ const meta = {
           "The navy top bar: a skip link, the official logo (unedited), a thin divider and the app name, places to go as words from 768px, and the account menu. " +
           "Plain links and a details disclosure, so it works with no page scripts. Under 768px the words move to PhoneTabs, the logo drops to 36px tall " +
           "and the app name may wrap onto two lines. Give the page's main content id=\"main\" for the skip link. " +
-          "A new app name beside the logo is new artwork: show the lockup to the National Brand Team.",
+          "A new app name beside the logo is new artwork: show the lockup to the National Brand Team. " +
+          "Words are places, never you: My profile lives in the account menu. Two or more related pages can share one word that opens a drop-down " +
+          "(a details disclosure, one level deep); on a phone it's one tab going to a page that lists them. See Foundations/Navigation rule.",
       },
     },
   },
@@ -49,7 +71,20 @@ export const WithPhoto: Story = { args: { account: { ...account, photoUrl: "samp
 /** The photo address fails, so the initials show. */
 export const BrokenPhoto: Story = { args: { account: { ...account, photoUrl: "https://photos.invalid/jordan.jpg" } } };
 export const MenuOpen: Story = { args: { account: { ...account, defaultOpen: true } }, parameters: { docs: { story: { height: "420px" } } } };
-export const Hover: Story = { parameters: { pseudo: { hover: ["a[href='#profile']"] } } };
+export const Hover: Story = { parameters: { pseudo: { hover: ["a[href='#help']"] } } };
+/** You're on one of the drop-down's pages, so its word has the yellow bar. */
+export const WithDropDown: Story = { args: { appName: "National Directory", items: withDropDown, current: "approvals" } };
+export const DropDownOpen: Story = {
+  args: { appName: "National Directory", items: withDropDown, current: "approvals" },
+  play: openDropDown,
+  parameters: { docs: { story: { height: "320px" } } },
+};
+export const DropDownKeyboardFocus: Story = {
+  args: { appName: "National Directory", items: withDropDown, current: "teams" },
+  parameters: { pseudo: { focusVisible: ["details.sa-topbar__drop > summary"] } },
+};
+/** No places to go: the account menu still sits at the right. */
+export const NoPlaces: Story = { args: { appName: "National Calendar", items: [] } };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: true } } };
 export const OnPhone: Story = { globals: phone };
 export const OnPhoneSignedOut: Story = { globals: phone, args: { account: null, signInHref: "#sign-in" } };
@@ -70,7 +105,6 @@ export const AppShell: Story = {
         badge={{ manage: 3 }}
         items={[
           { key: "events", label: "Events", href: "#events", icon: IconCalendar },
-          { key: "profile", label: "Profile", href: "#profile", icon: IconUser },
           { key: "manage", label: "Manage", href: "#manage", icon: IconSliders },
           { key: "help", label: "Help", href: "#help", icon: IconHelp },
         ]}

@@ -10,21 +10,29 @@ export interface PhoneTab {
   label: string;
   /** An optional 24px line icon above the word. */
   icon?: ComponentType<IconProps>;
+  /**
+   * The pages a TopBar drop-down holds. On a phone the drop-down is this one
+   * tab, going to `href` (a page listing them), and it's the current tab on
+   * any of them. Pass the same items to TopBar and PhoneTabs.
+   */
+  pages?: { key: string }[];
 }
 
 export interface PhoneTabsProps {
-  /** Two to five places. With six or more, the fifth tab becomes More. */
+  /** Two to five places. With six or more, the fifth tab becomes More. A drop-down counts as one place. */
   items: PhoneTab[];
   /** The key of the page you're on. */
   current?: string;
   /** Counts to show on tabs, by key: { inbox: 3 }. */
   badge?: Record<string, number>;
-  /** Where More goes: a page that lists every place. Needed with six or more items. */
+  /** Where More goes: its own page that lists every place. Never the profile or account page. Needed with six or more items. */
   moreHref?: string;
 }
 
 /**
  * On a phone, places to go become tabs fixed to the bottom of the screen.
+ * Tabs are places, never you: My profile lives behind the photo in the
+ * TopBar. The current tab sits on a soft blue pill.
  * Plain links in a nav, so they work with no page scripts. Hidden from
  * 768px, where the TopBar shows the same places as words.
  *
@@ -37,16 +45,19 @@ export function PhoneTabs({ items, current, badge = {}, moreHref = "/more" }: Ph
   const shown = tooMany ? items.slice(0, 4) : items;
   const inMore = tooMany ? items.slice(4) : [];
   const tabs: PhoneTab[] = tooMany ? [...shown, { key: "more", href: moreHref, label: "More", icon: IconMore }] : shown;
-  const moreCurrent = inMore.some((item) => item.key === current) || current === "more";
-  const moreCount = inMore.reduce((sum, item) => sum + (badge[item.key] ?? 0), 0);
+  const here = (item: PhoneTab) => !!current && (item.key === current || !!item.pages?.some((p) => p.key === current));
+  const countOf = (item: PhoneTab) => (badge[item.key] ?? 0) + (item.pages ?? []).reduce((sum, p) => sum + (badge[p.key] ?? 0), 0);
+  const moreCurrent = inMore.some(here) || current === "more";
+  const moreCount = inMore.reduce((sum, item) => sum + countOf(item), 0);
 
   return (
     <nav className="sa-phonetabs" aria-label="Main">
       <ul style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
-        {tabs.map(({ key, href, label, icon: Icon }) => {
+        {tabs.map((tab) => {
+          const { key, href, label, icon: Icon } = tab;
           const isMore = tooMany && key === "more";
-          const isCurrent = isMore ? moreCurrent : key === current;
-          const count = isMore ? moreCount : (badge[key] ?? 0);
+          const isCurrent = isMore ? moreCurrent : here(tab);
+          const count = isMore ? moreCount : countOf(tab);
           return (
             <li key={key}>
               <a href={href} aria-current={isCurrent ? "page" : undefined}>

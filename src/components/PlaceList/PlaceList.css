@@ -1,0 +1,40 @@
+/* PlaceList: full-width rows of places, 64px tall, a line between each. */
+.sa-places { font-family: var(--sa-font-sans); }
+.sa-places__group + .sa-places__group { margin-top: var(--sa-space-6); }
+.sa-places__label {
+  margin: 0 0 var(--sa-space-2);
+  font-size: var(--sa-text-md);
+  font-weight: 800;
+  color: var(--sa-text);
+}
+.sa-places ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--sa-border); }
+.sa-places li { border-bottom: 1px solid var(--sa-border); }
+.sa-places a {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--sa-space-3);
+  min-height: 64px;
+  padding: var(--sa-space-2) var(--sa-space-3);
+  color: var(--sa-navy);
+  text-decoration: none;
+}
+.sa-places a:hover { background: var(--sa-hover); }
+.sa-places a[aria-current="page"] { background: var(--sa-selected); box-shadow: inset 4px 0 0 var(--sa-yellow); }
+.sa-places a:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; }
+.sa-places__text { display: flex; flex: 1 1 auto; flex-direction: column; gap: 2px; min-width: 0; }
+.sa-places__title { font-size: var(--sa-text-base); font-weight: 800; overflow-wrap: anywhere; }
+.sa-places__detail { font-size: var(--sa-text-md); color: var(--sa-text); }
+.sa-places__count {
+  flex: none;
+  min-width: 24px;
+  padding: 2px var(--sa-space-2);
+  box-sizing: border-box;
+  border-radius: var(--sa-radius-pill);
+  background: var(--sa-danger);
+  color: var(--sa-on-navy);
+  font-size: var(--sa-text-sm);
+  font-weight: 900;
+  text-align: center;
+}
+.sa-places__chevron { flex: none; }

@@ -1,0 +1,42 @@
+/* LinkMenu: a Button that opens a white card of links. The card is at
+   least as wide as the button and never wider than the screen. */
+.sa-link-menu { position: relative; font-family: var(--sa-font-sans); }
+.sa-link-menu > summary { list-style: none; }
+.sa-link-menu > summary::-webkit-details-marker { display: none; }
+.sa-link-menu > summary::marker { content: ""; }
+.sa-link-menu > summary > svg { flex: none; }
+.sa-link-menu__chevron { flex: none; transition: transform 120ms ease; }
+.sa-link-menu[open] .sa-link-menu__chevron { transform: rotate(180deg); }
+.sa-link-menu__panel {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + var(--sa-space-2));
+  left: 0;
+  z-index: 40;
+  min-width: 100%;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--sa-gutter));
+  margin: 0;
+  padding: var(--sa-space-2) 0;
+  list-style: none;
+  background: var(--sa-surface);
+  border-radius: var(--sa-radius);
+  box-shadow: var(--sa-shadow-panel);
+}
+.sa-link-menu--end .sa-link-menu__panel { left: auto; right: 0; }
+.sa-link-menu__panel a {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--sa-touch);
+  padding: var(--sa-space-2) var(--sa-space-5);
+  color: var(--sa-navy);
+  text-decoration: none;
+}
+.sa-link-menu__panel a:hover { background: var(--sa-hover); }
+.sa-link-menu__panel a:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; }
+.sa-link-menu__title { font-size: var(--sa-text-base); font-weight: 700; }
+.sa-link-menu__detail { font-size: var(--sa-text-md); color: var(--sa-text); }
+@media (prefers-reduced-motion: reduce) { .sa-link-menu__chevron { transition: none; } }

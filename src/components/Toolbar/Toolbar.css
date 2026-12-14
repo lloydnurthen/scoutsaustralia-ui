@@ -1,0 +1,36 @@
+/* Toolbar: one grid on a phone, so the Filters button and the actions line
+   up at equal widths with 12px between every row and column. */
+.sa-toolbar {
+  display: grid;
+  grid-template-columns: repeat(var(--sa-toolbar-cols, 2), minmax(0, 1fr));
+  gap: var(--sa-space-3);
+  margin: 0 0 var(--sa-space-5);
+  font-family: var(--sa-font-sans);
+}
+.sa-toolbar__views { grid-column: 1 / -1; order: -2; }
+.sa-toolbar__actions,
+.sa-toolbar__filters,
+.sa-toolbar__filters > .sa-filters { display: contents; }
+.sa-toolbar__filters .sa-filters__toggle { order: -1; }
+.sa-toolbar__filters .sa-filters__fields,
+.sa-toolbar__filters .sa-filters__result { grid-column: 1 / -1; order: 1; }
+.sa-toolbar__actions > .sa-button,
+.sa-toolbar__filters .sa-filters__toggle,
+.sa-toolbar__actions > .sa-link-menu > summary { box-sizing: border-box; width: 100%; }
+/* A menu's list lines up with the edge of the screen it's nearest: the
+   right, except a phone's left-hand column. */
+.sa-toolbar__actions > .sa-link-menu .sa-link-menu__panel { left: auto; right: 0; }
+@media (max-width: 767.98px) {
+  .sa-toolbar:not(:has(.sa-toolbar__filters)) .sa-toolbar__actions > .sa-link-menu:nth-child(odd) .sa-link-menu__panel,
+  .sa-toolbar:has(.sa-toolbar__filters) .sa-toolbar__actions > .sa-link-menu:nth-child(even) .sa-link-menu__panel { left: 0; right: auto; }
+}
+
+@media (min-width: 768px) {
+  .sa-toolbar { display: flex; flex-wrap: wrap; align-items: center; }
+  .sa-toolbar__views { order: 0; }
+  .sa-toolbar__actions { display: flex; flex-wrap: wrap; gap: var(--sa-space-3); margin-left: auto; }
+  .sa-toolbar__actions > .sa-button,
+  .sa-toolbar__actions > .sa-link-menu > summary { width: auto; }
+  .sa-toolbar__filters { display: block; flex: 1 0 100%; }
+  .sa-toolbar__filters > .sa-filters { display: flex; }
+}

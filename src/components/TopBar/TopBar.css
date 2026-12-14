@@ -94,6 +94,77 @@
 .sa-topbar__nav a:hover::after { background: var(--sa-on-navy); opacity: 0.45; }
 .sa-topbar__nav a[aria-current="page"]::after { background: var(--sa-yellow); opacity: 1; }
 
+/* Drop-down: a details disclosure, one level deep. The word looks like the
+   other places, with our own chevron; the yellow bar marks it when you're on
+   one of its pages. The panel is a white card of 48px links. */
+.sa-topbar__drop { position: relative; }
+.sa-topbar__drop > summary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sa-space-1);
+  min-height: var(--sa-touch);
+  color: var(--sa-on-navy);
+  font-weight: 800;
+  font-size: var(--sa-text-base);
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--sa-radius-small);
+}
+.sa-topbar__drop > summary::-webkit-details-marker { display: none; }
+.sa-topbar__drop > summary::marker { content: ""; }
+.sa-topbar__drop > summary::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 20px;
+  bottom: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: transparent;
+}
+.sa-topbar__drop > summary:hover::after { background: var(--sa-on-navy); opacity: 0.45; }
+.sa-topbar__drop--current > summary::after { background: var(--sa-yellow); opacity: 1; }
+.sa-topbar__drop--current > summary:hover::after { background: var(--sa-yellow); opacity: 1; }
+.sa-topbar__drop > summary:focus-visible { outline: 3px solid var(--sa-on-navy); outline-offset: 2px; }
+.sa-topbar__chevron { flex: none; transition: transform 120ms ease; }
+.sa-topbar__drop[open] .sa-topbar__chevron { transform: rotate(180deg); }
+.sa-topbar__nav .sa-topbar__panel {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + var(--sa-space-2));
+  left: calc(-1 * var(--sa-space-4));
+  z-index: 40;
+  display: block;
+  min-width: 240px;
+  margin: 0;
+  padding: var(--sa-space-2) 0;
+  list-style: none;
+  background: var(--sa-surface);
+  border-radius: var(--sa-radius);
+  box-shadow: var(--sa-shadow-panel);
+  overflow: hidden;
+}
+.sa-topbar__nav .sa-topbar__panel a {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  padding: 0 var(--sa-space-5);
+  color: var(--sa-navy);
+  font-weight: 700;
+  border-radius: 0;
+}
+.sa-topbar__nav .sa-topbar__panel a::after { display: none; }
+.sa-topbar__nav .sa-topbar__panel a:hover { background: var(--sa-hover); }
+.sa-topbar__nav .sa-topbar__panel a[aria-current="page"] {
+  background: var(--sa-selected);
+  font-weight: 900;
+  box-shadow: inset 4px 0 0 var(--sa-yellow);
+}
+.sa-topbar__nav .sa-topbar__panel a:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .sa-topbar__chevron { transition: none; } }
+
 .sa-topbar__end { display: flex; align-items: center; margin-left: auto; flex: none; }
 .sa-topbar__signin { padding-left: var(--sa-space-4); padding-right: var(--sa-space-4); }
 
@@ -109,6 +180,6 @@
   .sa-topbar__logo { height: 42px; }
   .sa-topbar__divider { height: 42px; }
   .sa-topbar__name { font-size: var(--sa-text-xl); display: block; white-space: nowrap; text-overflow: ellipsis; }
-  .sa-topbar__end { margin-left: 0; }
+  .sa-topbar__nav ~ .sa-topbar__end { margin-left: 0; }
   .sa-topbar__signin { padding-left: var(--sa-space-6); padding-right: var(--sa-space-6); }
 }
