@@ -2,3 +2,11 @@
 body { font-family: var(--sa-font-sans); color: var(--sa-text); background: var(--sa-page); }
 .sb-stack { display: flex; flex-direction: column; gap: var(--sa-space-4); max-width: 40rem; }
 .sb-panel { background: var(--sa-panel); border-radius: var(--sa-radius); padding: var(--sa-space-6); }
+.sb-scroll { padding: var(--sa-space-4); overflow-x: auto; }
+.sb-grid { border-collapse: separate; border-spacing: var(--sa-space-3); margin-bottom: var(--sa-space-6); }
+.sb-grid .sa-button { white-space: nowrap; }
+.sb-grid th { text-align: left; font-size: var(--sa-text-md); color: var(--sa-navy); white-space: nowrap; }
+.sb-grid--navy { background: var(--sa-navy); border-radius: var(--sa-radius); }
+.sb-grid--navy th { color: var(--sa-on-navy); }
+.sb-navy { background: var(--sa-navy); border-radius: var(--sa-radius); padding: var(--sa-space-6); }
+.sb-navy .sa-button-row { margin-top: 0; }

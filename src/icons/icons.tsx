@@ -81,3 +81,16 @@ export const IconInfo = makeIcon(
     <path d="M12 7.5h.01" />
   </>,
 );
+
+/**
+ * A spinning ring for a button that is busy. It turns only when the person
+ * hasn't asked for reduced motion; the words beside it ("Saving") always say
+ * what is happening.
+ */
+export const IconSpinner = makeIcon(
+  "IconSpinner",
+  <>
+    <circle cx="12" cy="12" r="9" opacity="0.35" />
+    <path d="M21 12a9 9 0 0 0-9-9" />
+  </>,
+);

@@ -29,6 +29,51 @@ describe("Notice colour pairs meet WCAG 2.2 AA", () => {
   }
 });
 
+describe("Button colour pairs meet WCAG 2.2 AA", () => {
+  // [style, state, text, fill, edge or null]. The edge is the 2px border,
+  // checked against the page or navy behind it.
+  const rows: [string, string, string, string, string | null, string][] = [
+    ["primary", "rest", c["sa-on-navy"], c["sa-navy"], null, c["sa-page"]],
+    ["primary", "hover", c["sa-on-navy"], c["sa-blue"], null, c["sa-page"]],
+    ["primary", "pressed", c["sa-on-navy"], c["sa-navy"], null, c["sa-page"]],
+    ["secondary", "rest", c["sa-navy"], c["sa-tonal"], null, c["sa-page"]],
+    ["secondary", "hover", c["sa-navy"], c["sa-tonal-hover"], null, c["sa-page"]],
+    ["secondary", "pressed", c["sa-navy"], c["sa-calendar-hover"], null, c["sa-page"]],
+    ["blue", "rest", c["sa-on-navy"], c["sa-blue"], null, c["sa-page"]],
+    ["blue", "hover", c["sa-on-navy"], c["sa-navy"], null, c["sa-page"]],
+    ["outline", "rest", c["sa-navy"], c["sa-surface"], c["sa-navy"], c["sa-panel"]],
+    ["outline", "hover", c["sa-navy"], c["sa-hover"], c["sa-navy"], c["sa-panel"]],
+    ["outline", "pressed", c["sa-navy"], c["sa-selected"], c["sa-navy"], c["sa-panel"]],
+    ["text", "rest", c["sa-navy"], c["sa-panel"], null, c["sa-panel"]],
+    ["text", "hover", c["sa-navy"], c["sa-hover"], null, c["sa-page"]],
+    ["text", "pressed", c["sa-navy"], c["sa-selected"], null, c["sa-page"]],
+    ["danger", "rest", c["sa-danger"], c["sa-surface"], c["sa-danger"], c["sa-panel"]],
+    ["danger", "hover", c["sa-danger"], c["sa-danger-bg"], c["sa-danger"], c["sa-panel"]],
+    ["danger", "pressed", c["sa-danger"], c["sa-error-bg"], c["sa-danger"], c["sa-panel"]],
+    ["on-dark", "rest", c["sa-navy"], c["sa-surface"], null, c["sa-navy"]],
+    ["on-dark", "hover", c["sa-navy"], c["sa-tonal"], null, c["sa-navy"]],
+    ["on-dark", "pressed", c["sa-navy"], c["sa-tonal-hover"], null, c["sa-navy"]],
+    ["outline-on-dark", "rest", c["sa-on-navy"], c["sa-navy"], c["sa-on-navy"], c["sa-navy"]],
+    ["outline-on-dark", "hover", c["sa-navy"], c["sa-on-navy"], c["sa-on-navy"], c["sa-navy"]],
+    ["outline-on-dark", "pressed", c["sa-navy"], c["sa-lilac"], c["sa-lilac"], c["sa-navy"]],
+  ];
+
+  it.each(rows)("%s %s: text at least 4.5:1, edge at least 3:1", (_v, _s, text, fill, edge, behind) => {
+    expect(contrast(text, fill)).toBeGreaterThanOrEqual(4.5);
+    if (edge) expect(contrast(edge, behind)).toBeGreaterThanOrEqual(3);
+  });
+
+  it("focus rings are at least 3:1: sa-blue on the page and card, sa-yellow on navy", () => {
+    expect(contrast(c["sa-blue"], c["sa-page"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-blue"], c["sa-panel"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-yellow"], c["sa-navy"])).toBeGreaterThanOrEqual(3);
+  });
+
+  it("disabled words stay readable (WCAG doesn't require it, but we do)", () => {
+    expect(contrast(c["sa-todo"], c["sa-neutral-bg"])).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
 describe("components only use tokens", () => {
   const files: string[] = [];
   const walk = (dir: string) => {
