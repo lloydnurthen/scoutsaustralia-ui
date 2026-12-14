@@ -22,3 +22,7 @@
 @import "./components/AccountPanel/AccountPanel.css";
 @import "./components/ManageMenu/ManageMenu.css";
 @import "./components/ActionMenu/ActionMenu.css";
+@import "./components/Dialog/Dialog.css";
+@import "./components/Toast/Toast.css";
+@import "./components/Skeleton/Skeleton.css";
+@import "./components/Progress/Progress.css";
