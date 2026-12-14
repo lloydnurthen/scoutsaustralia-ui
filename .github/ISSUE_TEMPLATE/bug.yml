@@ -1,0 +1,61 @@
+name: Something looks or works wrong
+description: Report a bug in a shared component or its Storybook story.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for raising this. Use made-up names in any example or screenshot, never a real member's details.
+  - type: input
+    id: component
+    attributes:
+      label: Which component?
+      description: For example Button, Select or DateField. Add the Storybook link if you have it.
+      placeholder: Select, https://lloydnurthen.github.io/scoutsaustralia-ui/?path=/story/forms-select--default
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Which app did you see it in?
+      description: Leave blank if you saw it in Storybook.
+      placeholder: Campfire, National Directory, Activity Library, Formation Logo Maker, Email Signature Generator
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: screen
+    attributes:
+      label: Screen size
+      multiple: true
+      options:
+        - Phone
+        - Tablet
+        - Computer
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 15, Safari
+  - type: checkboxes
+    id: kind
+    attributes:
+      label: Does it affect any of these?
+      description: Tick any that apply. They help us put the right labels on it.
+      options:
+        - label: Accessibility (contrast, keyboard, screen reader, focus ring, touch target smaller than 48px)
+        - label: Phone width (crowded, cut off or scrolling sideways at 360px)
+        - label: Drop-down arrow or icon spacing (browser arrow showing, or an icon off the shared right-hand line)
+        - label: Colours, fonts or wording that don't match the Scouts Design System
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here. Blur any real names or details.
