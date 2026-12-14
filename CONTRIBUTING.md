@@ -29,3 +29,18 @@ Before raising a new component, check [Storybook](https://lloydnurthen.github.io
 ## Pull requests
 
 Each pull request closes its issue: write `Closes #12` in the description. The template lists the checks every component must pass: tokens only, a story for every state, WCAG 2.2 AA, phone width and desktop, and plain Australian English. See the README for how to run Storybook and the checks.
+
+## Releasing
+
+Merging to `main` doesn't release anything to npm by itself. A release happens when a pull request raises `version` in `package.json`, and that pull request is merged. The [Publish to npm](.github/workflows/publish.yml) workflow then checks and builds the package, publishes it to npm with trusted publishing (no npm token is kept anywhere), and tags the release on GitHub with notes made from the pull requests merged since the last one.
+
+To release:
+
+1. Open a pull request that changes only `version` in `package.json` and `package-lock.json` (run `npm version patch --no-git-tag-version`, or `minor`).
+2. Pick the number by what changed since the last release:
+   - **Last number** (`0.3.0` to `0.3.1`): fixes only, nothing an app needs to change.
+   - **Middle number** (`0.3.0` to `0.4.0`): new parts, or a change an app may need to adjust for. While we're on `0.x` this covers breaking changes too.
+   - **First number** (`1.0.0`): once the apps rely on it day to day, we move to `1.0.0` and from then on only the first number means a breaking change.
+3. Merge it once the checks pass. The release is on npm a few minutes later.
+
+npm only trusts `.github/workflows/publish.yml` in this repo. If the file is renamed or the repo moves to a Scouts Australia GitHub organisation, update the trusted publisher in the package's settings on npmjs.com first, or publishing will fail.
