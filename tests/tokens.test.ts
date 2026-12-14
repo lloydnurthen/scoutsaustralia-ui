@@ -116,6 +116,37 @@ describe("Form part colour pairs meet WCAG 2.2 AA", () => {
   });
 });
 
+describe("Menu colour pairs meet WCAG 2.2 AA", () => {
+  it("top bar: white words, yellow current line and white focus ring on navy", () => {
+    expect(contrast(c["sa-on-navy"], c["sa-navy"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-yellow"], c["sa-navy"])).toBeGreaterThanOrEqual(3);
+  });
+  it("top bar initials: navy on yellow, and the yellow circle against navy", () => {
+    expect(contrast(c["sa-navy"], c["sa-yellow"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-on-navy"])).toBeGreaterThanOrEqual(4.5);
+  });
+  it("phone tabs: words on white and on hover, and the blue current line", () => {
+    expect(contrast(c["sa-text"], c["sa-surface"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-hover"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-blue"], c["sa-surface"])).toBeGreaterThanOrEqual(3);
+  });
+  it("manage menu: group labels, rows, counts, ticks and the yellow bar's row", () => {
+    expect(contrast(c["sa-text"], c["sa-panel"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-panel"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-surface"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-on-navy"], c["sa-danger"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-done"], c["sa-panel"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-blue"], c["sa-surface"])).toBeGreaterThanOrEqual(3);
+  });
+  it("action menu: items on white and on hover, red items, and the three-dot button", () => {
+    expect(contrast(c["sa-navy"], c["sa-hover"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-danger"], c["sa-surface"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-danger"], c["sa-hover"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-tonal"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-calendar-hover"])).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
 describe("Table and empty state colour pairs meet WCAG 2.2 AA", () => {
   it("table headings: navy on pale blue is at least 4.5:1", () => {
     expect(contrast(c["sa-navy"], c["sa-info-bg"])).toBeGreaterThanOrEqual(4.5);

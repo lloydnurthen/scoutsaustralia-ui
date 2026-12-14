@@ -1,0 +1,50 @@
+/* PhoneTabs: fixed to the bottom under 768px. Each tab is at least 56px tall;
+   the current one has a 3px blue line on top, navy text and Black weight. */
+.sa-phonetabs-spacer { height: calc(56px + env(safe-area-inset-bottom, 0px)); }
+.sa-phonetabs {
+  box-sizing: border-box;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--sa-surface);
+  border-top: 1px solid var(--sa-border);
+  font-family: var(--sa-font-sans);
+}
+.sa-phonetabs ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.sa-phonetabs a {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: var(--sa-space-1) var(--sa-space-1) var(--sa-space-2);
+  color: var(--sa-text);
+  font-size: var(--sa-text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+.sa-phonetabs a:hover { color: var(--sa-navy); background: var(--sa-hover); }
+.sa-phonetabs a[aria-current="page"] { color: var(--sa-navy); font-weight: 900; }
+.sa-phonetabs a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  border-radius: 0 0 2px 2px;
+  background: var(--sa-blue);
+}
+.sa-phonetabs a:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; }
+@media (min-width: 768px) {
+  .sa-phonetabs,
+  .sa-phonetabs-spacer { display: none; }
+}

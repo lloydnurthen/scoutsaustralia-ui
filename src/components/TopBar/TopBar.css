@@ -1,0 +1,106 @@
+/* TopBar: navy, 86px, logo + divider + app name, words from 768px, and the
+   yellow initials. Every value is a token. */
+.sa-topbar {
+  box-sizing: border-box;
+  background: var(--sa-navy);
+  color: var(--sa-on-navy);
+  font-family: var(--sa-font-sans);
+}
+.sa-topbar__inner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--sa-space-6);
+  max-width: var(--sa-max);
+  min-height: var(--sa-header-height);
+  margin: 0 auto;
+  padding: 0 var(--sa-gutter);
+}
+.sa-topbar__home {
+  display: flex;
+  align-items: center;
+  gap: var(--sa-space-6);
+  min-height: var(--sa-touch);
+  min-width: 0;
+  color: var(--sa-on-navy);
+  text-decoration: none;
+  border-radius: var(--sa-radius-small);
+}
+.sa-topbar__logo { display: block; flex: none; width: 123px; height: 42px; }
+.sa-topbar__divider { flex: none; width: 1px; height: 42px; background: var(--sa-on-navy); opacity: 0.4; }
+.sa-topbar__name {
+  font-size: var(--sa-text-lg);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Places to go: words from 768px; PhoneTabs below that. */
+.sa-topbar__nav { display: none; }
+.sa-topbar__nav ul { display: flex; gap: var(--sa-space-6); margin: 0; padding: 0; list-style: none; }
+.sa-topbar__nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--sa-touch);
+  color: var(--sa-on-navy);
+  font-weight: 800;
+  font-size: var(--sa-text-base);
+  text-decoration: none;
+  border-radius: var(--sa-radius-small);
+}
+/* A 3px yellow line 8px below the word marks the page you're on. */
+.sa-topbar__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 3px;
+  border-radius: 2px;
+  background: transparent;
+}
+.sa-topbar__nav a:hover::after { background: var(--sa-yellow); opacity: 0.6; }
+.sa-topbar__nav a[aria-current="page"] { font-weight: 900; }
+.sa-topbar__nav a[aria-current="page"]::after { background: var(--sa-yellow); opacity: 1; }
+
+.sa-topbar__end { display: flex; align-items: center; margin-left: auto; flex: none; }
+.sa-topbar__account {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: var(--sa-touch);
+  height: var(--sa-touch);
+  padding: 0;
+  border: 2px solid var(--sa-on-navy);
+  border-radius: 50%;
+  background: var(--sa-yellow);
+  color: var(--sa-navy);
+  font: inherit;
+  font-size: var(--sa-text-md);
+  font-weight: 900;
+  cursor: pointer;
+}
+.sa-topbar__account:hover { background: var(--sa-on-navy); }
+
+/* Focus on navy is white. */
+.sa-topbar a:focus-visible,
+.sa-topbar button:focus-visible { outline: 3px solid var(--sa-on-navy); outline-offset: 2px; }
+
+@media (min-width: 768px) {
+  .sa-topbar__nav { display: block; }
+  .sa-topbar__inner { gap: var(--sa-space-10); }
+  .sa-topbar__home { gap: 44px; }
+  .sa-topbar__name { font-size: var(--sa-text-xl); }
+  .sa-topbar__nav { margin-left: auto; }
+  .sa-topbar__end { margin-left: 0; }
+}
+/* Under 400px: tighter, so logo, name and Sign In fit on one row at 360px. */
+@media (max-width: 399.98px) {
+  .sa-topbar__inner { gap: var(--sa-space-2); }
+  .sa-topbar__home { gap: var(--sa-space-4); }
+  .sa-topbar__signin { padding-left: var(--sa-space-3); padding-right: var(--sa-space-3); }
+}

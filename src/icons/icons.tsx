@@ -214,8 +214,8 @@ export const IconSliders = makeIcon(
 export const IconMore = makeIcon(
   "IconMore",
   <>
-    <path d="M5 12h.01" />
-    <path d="M12 12h.01" />
-    <path d="M19 12h.01" />
+    <circle cx="5" cy="12" r="2" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+    <circle cx="19" cy="12" r="2" fill="currentColor" stroke="none" />
   </>,
 );
