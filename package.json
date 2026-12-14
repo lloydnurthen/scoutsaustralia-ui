@@ -1,6 +1,6 @@
 {
   "name": "@scoutsaustralia/ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shared components and Storybook for Scout apps, built from the Scouts Design System.",
   "license": "UNLICENSED",
   "repository": {
