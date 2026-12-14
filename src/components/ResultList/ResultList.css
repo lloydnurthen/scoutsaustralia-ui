@@ -1,0 +1,53 @@
+/* Results as rows: one white card, thin lines between rows, photo or
+   initials, a bold name, one line of detail and a chevron. Every value is a token. */
+.sa-results {
+  box-sizing: border-box;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--sa-surface);
+  border: 1px solid var(--sa-border);
+  border-radius: var(--sa-radius);
+  overflow: hidden;
+  font-family: var(--sa-font-sans);
+}
+.sa-results__item + .sa-results__item { border-top: 1px solid var(--sa-neutral-bg); }
+
+.sa-results__row {
+  display: flex;
+  align-items: center;
+  gap: var(--sa-space-3);
+  min-height: var(--sa-touch);
+  padding: var(--sa-space-3) var(--sa-space-4);
+  color: var(--sa-text);
+  text-decoration: none;
+}
+.sa-results__row:hover { background: var(--sa-hover); }
+.sa-results__row:hover .sa-results__title { text-decoration: underline; text-underline-offset: 0.15em; }
+.sa-results__row:active { background: var(--sa-selected); }
+/* The card clips its corners, so the focus ring sits just inside the row. */
+.sa-results__row:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; }
+.sa-results__item:first-child .sa-results__row:focus-visible { border-radius: var(--sa-radius) var(--sa-radius) 0 0; }
+.sa-results__item:last-child .sa-results__row:focus-visible { border-radius: 0 0 var(--sa-radius) var(--sa-radius); }
+
+.sa-results__avatar {
+  flex: none;
+  width: var(--sa-touch);
+  height: var(--sa-touch);
+  border-radius: var(--sa-radius-pill);
+  object-fit: cover;
+}
+.sa-results__avatar--initials {
+  display: grid;
+  place-items: center;
+  background: var(--sa-tonal);
+  color: var(--sa-navy);
+  font-size: var(--sa-text-base);
+  font-weight: 900;
+}
+
+.sa-results__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.sa-results__title { color: var(--sa-navy); font-size: var(--sa-text-base); font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.sa-results__detail { font-size: var(--sa-text-md); line-height: 1.5; }
+.sa-results__aside { flex: none; font-size: var(--sa-text-md); }
+.sa-results__chevron { flex: none; color: var(--sa-navy); }

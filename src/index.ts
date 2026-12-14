@@ -4,6 +4,12 @@ export { Button, ButtonLink, ButtonRow } from "./components/Button/Button";
 export type { ButtonProps, ButtonLinkProps, ButtonVariant } from "./components/Button/Button";
 export { TextField } from "./components/TextField/TextField";
 export type { TextFieldProps } from "./components/TextField/TextField";
+export { Table } from "./components/Table/Table";
+export type { TableProps, TableColumn } from "./components/Table/Table";
+export { EmptyState, ErrorPage } from "./components/EmptyState/EmptyState";
+export type { EmptyStateProps, ErrorPageProps } from "./components/EmptyState/EmptyState";
+export { ResultList, ResultRow } from "./components/ResultList/ResultList";
+export type { ResultListProps, ResultRowProps } from "./components/ResultList/ResultList";
 export {
   IconSuccess,
   IconError,
