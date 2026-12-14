@@ -1,0 +1,27 @@
+/* Select: a TextField box with our own navy chevron, 16px in from the edge
+   and centred top to bottom, so it looks the same in every browser. The
+   chevron is a mask filled with the sa-navy token. */
+.sa-select-wrap { position: relative; display: block; }
+.sa-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: var(--sa-space-12);
+  cursor: pointer;
+  text-overflow: ellipsis;
+  color: var(--sa-navy);
+}
+.sa-select-wrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(var(--sa-field-icon-centre) - 7px);
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+  background: var(--sa-navy);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 4.5 7 10l5.5-5.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 4.5 7 10l5.5-5.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.sa-select-wrap:has(.sa-select:disabled)::after { background: var(--sa-todo); }
+.sa-select:disabled { cursor: not-allowed; }

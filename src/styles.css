@@ -10,3 +10,10 @@
 @import "./components/Table/Table.css";
 @import "./components/EmptyState/EmptyState.css";
 @import "./components/ResultList/ResultList.css";
+@import "./components/Select/Select.css";
+@import "./components/SearchField/SearchField.css";
+@import "./components/Choices/Choices.css";
+@import "./components/Toggle/Toggle.css";
+@import "./components/DateField/DateField.css";
+@import "./components/FileUpload/FileUpload.css";
+@import "./components/Form/Form.css";

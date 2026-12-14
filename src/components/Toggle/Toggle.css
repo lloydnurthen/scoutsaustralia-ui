@@ -1,0 +1,61 @@
+/* Toggle: a switch with the word On or Off beside it. Every value is a token. */
+.sa-toggle { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--sa-space-4); font-family: var(--sa-font-sans); }
+.sa-toggle__text { display: flex; flex-direction: column; min-width: 0; }
+.sa-toggle__label { font-size: var(--sa-text-base); font-weight: 700; line-height: 1.55; color: var(--sa-navy); }
+.sa-toggle__hint { font-size: var(--sa-text-md); font-weight: 300; line-height: 1.5; color: var(--sa-text); }
+
+.sa-toggle__switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sa-space-2);
+  min-height: var(--sa-touch);
+  padding: 0 var(--sa-space-1);
+  border: 0;
+  border-radius: var(--sa-radius-pill);
+  background: transparent;
+  color: var(--sa-navy);
+  font: inherit;
+  font-size: var(--sa-text-md);
+  font-weight: 700;
+  cursor: pointer;
+}
+.sa-toggle__switch:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+.sa-toggle__word { min-width: 2em; text-align: right; }
+
+/* Off: white track with a grey edge and a grey knob on the left. */
+.sa-toggle__track {
+  position: relative;
+  box-sizing: border-box;
+  width: 52px;
+  height: 32px;
+  border: 2px solid var(--sa-control-border);
+  border-radius: var(--sa-radius-pill);
+  background: var(--sa-surface);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.sa-toggle__knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--sa-radius-pill);
+  background: var(--sa-todo);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+.sa-toggle__switch:hover:not([aria-disabled="true"]) .sa-toggle__track { border-color: var(--sa-navy); }
+
+/* On: blue track, white knob on the right. */
+.sa-toggle__switch[aria-checked="true"] .sa-toggle__track { background: var(--sa-blue); border-color: var(--sa-blue); }
+.sa-toggle__switch[aria-checked="true"] .sa-toggle__knob { transform: translateX(20px); background: var(--sa-on-navy); }
+.sa-toggle__switch[aria-checked="true"]:hover:not([aria-disabled="true"]) .sa-toggle__track { background: var(--sa-navy); border-color: var(--sa-navy); }
+
+/* Disabled: grey, like other disabled parts. */
+.sa-toggle__switch[aria-disabled="true"] { cursor: not-allowed; color: var(--sa-todo); }
+.sa-toggle__switch[aria-disabled="true"] .sa-toggle__track { background: var(--sa-neutral-bg); border-color: var(--sa-off); }
+.sa-toggle__switch[aria-disabled="true"] .sa-toggle__knob { background: var(--sa-off); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sa-toggle__track, .sa-toggle__knob { transition: none; }
+}

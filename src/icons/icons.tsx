@@ -136,3 +136,86 @@ export const IconOffline = makeIcon(
 
 /** A chevron pointing right: this row opens something. */
 export const IconChevronRight = makeIcon("IconChevronRight", <path d="M9 6l6 6-6 6" />);
+
+/** A calendar page: pick a date. */
+export const IconCalendar = makeIcon(
+  "IconCalendar",
+  <>
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M3 10h18" />
+    <path d="M8 3v4" />
+    <path d="M16 3v4" />
+  </>,
+);
+
+/** A chevron pointing left. */
+export const IconChevronLeft = makeIcon("IconChevronLeft", <path d="M15 6l-6 6 6 6" />);
+
+/** A chevron pointing down: something opens below. */
+export const IconChevronDown = makeIcon("IconChevronDown", <path d="M6 9l6 6 6-6" />);
+
+/** A tick. */
+export const IconTick = makeIcon("IconTick", <path d="M5 12.5l4.5 4.5L19 7.5" />);
+
+/** A cross: close or remove. */
+export const IconClose = makeIcon(
+  "IconClose",
+  <>
+    <path d="M6 6l12 12" />
+    <path d="M18 6L6 18" />
+  </>,
+);
+
+/** A page with an arrow up: upload a file. */
+export const IconUpload = makeIcon(
+  "IconUpload",
+  <>
+    <path d="M12 15V4" />
+    <path d="M7.5 8.5L12 4l4.5 4.5" />
+    <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+  </>,
+);
+
+/** A person: a profile. */
+export const IconUser = makeIcon(
+  "IconUser",
+  <>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+  </>,
+);
+
+/** A question mark in a circle: help. */
+export const IconHelp = makeIcon(
+  "IconHelp",
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" />
+    <path d="M12 17h.01" />
+  </>,
+);
+
+/** Three sliders: settings or Manage. */
+export const IconSliders = makeIcon(
+  "IconSliders",
+  <>
+    <path d="M4 6h10" />
+    <path d="M18 6h2" />
+    <circle cx="16" cy="6" r="2" />
+    <path d="M4 12h2" />
+    <path d="M10 12h10" />
+    <circle cx="8" cy="12" r="2" />
+    <path d="M4 18h12" />
+    <circle cx="18" cy="18" r="2" />
+  </>,
+);
+
+/** Three dots in a row: more actions. */
+export const IconMore = makeIcon(
+  "IconMore",
+  <>
+    <path d="M5 12h.01" />
+    <path d="M12 12h.01" />
+    <path d="M19 12h.01" />
+  </>,
+);

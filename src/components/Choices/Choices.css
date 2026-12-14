@@ -1,0 +1,36 @@
+/* Choice boxes: radio buttons and tick boxes as white boxes you can tap
+   anywhere on. Every value is a token. */
+.sa-choices { box-sizing: border-box; margin: 0; padding: 0; border: 0; min-width: 0; font-family: var(--sa-font-sans); display: flex; flex-direction: column; gap: var(--sa-space-2); }
+.sa-choices__legend { padding: 0; margin-bottom: var(--sa-space-2); font-size: var(--sa-text-base); font-weight: 700; line-height: 1.55; color: var(--sa-navy); }
+.sa-choices__list { display: flex; flex-direction: column; gap: var(--sa-space-2); }
+
+.sa-choice {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--sa-space-3);
+  min-height: var(--sa-touch);
+  padding: var(--sa-space-2) var(--sa-space-3);
+  border: 1px solid var(--sa-control-border);
+  border-radius: var(--sa-radius-control);
+  background: var(--sa-input-bg);
+  color: var(--sa-input-text);
+  font-size: var(--sa-text-base);
+  line-height: 1.4;
+  cursor: pointer;
+}
+.sa-choice:hover:not(:has(.sa-choice__input:disabled)) { border-color: var(--sa-navy); }
+.sa-choice__input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--sa-blue); cursor: pointer; }
+.sa-choice__input:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+.sa-choice__text { display: flex; flex-direction: column; min-width: 0; }
+.sa-choice__hint { font-size: var(--sa-text-md); font-weight: 300; color: var(--sa-text); }
+
+/* Chosen: blue edge and pale blue fill, plus the tick or dot itself. */
+.sa-choice:has(.sa-choice__input:checked) { border-color: var(--sa-blue); box-shadow: inset 0 0 0 1px var(--sa-blue); background: var(--sa-info-bg); }
+
+/* Error: red edges on every box. */
+.sa-choices--error .sa-choice { border-color: var(--sa-danger); }
+
+/* Disabled: solid grey, like a disabled button. */
+.sa-choice:has(.sa-choice__input:disabled) { background: var(--sa-neutral-bg); border-color: var(--sa-off); color: var(--sa-todo); cursor: not-allowed; }
+.sa-choice__input:disabled { cursor: not-allowed; }
