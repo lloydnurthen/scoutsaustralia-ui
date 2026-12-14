@@ -15,7 +15,7 @@ const imports = [...entry.matchAll(/@import\s+"\.\/([^"]+)";/g)].map((m) => m[1]
 if (!imports.length) throw new Error("No @imports found in src/styles.css");
 
 const read = (rel) => readFileSync(join(src, rel), "utf8").replaceAll('url("../fonts/', 'url("./fonts/');
-const banner = "/* @scouts-australia/ui: built from src/styles.css. Do not edit. */\n";
+const banner = "/* @scoutsaustralia/ui: built from src/styles.css. Do not edit. */\n";
 writeFileSync(join(dist, "styles.css"), banner + imports.map(read).join("\n"));
 writeFileSync(join(dist, "tokens.css"), read("tokens/tokens.css"));
 cpSync(join(src, "fonts"), join(dist, "fonts"), { recursive: true });

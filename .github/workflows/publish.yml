@@ -1,6 +1,6 @@
 name: Publish to npm
 
-# Publishes @scouts-australia/ui to npm whenever main has a version number
+# Publishes @scoutsaustralia/ui to npm whenever main has a version number
 # in package.json that npm doesn't have yet. To release, open a pull request
 # that raises "version" in package.json (see "Releasing" in CONTRIBUTING.md).
 #
