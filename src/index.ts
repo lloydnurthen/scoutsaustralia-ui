@@ -85,3 +85,6 @@ export { Tabs } from "./components/Tabs/Tabs";
 export type { TabsProps, TabItem } from "./components/Tabs/Tabs";
 export { Card, CardGrid } from "./components/Card/Card";
 export type { CardProps } from "./components/Card/Card";
+
+export { MemberCard } from "./components/MemberCard/MemberCard";
+export type { MemberCardProps } from "./components/MemberCard/MemberCard";
