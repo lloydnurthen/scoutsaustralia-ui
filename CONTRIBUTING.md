@@ -32,6 +32,8 @@ Each pull request closes its issue: write `Closes #12` in the description. The t
 
 Every part must also work with no page scripts: use links, forms, and details and summary, and let React only add to them. The Markup section on each docs page shows the HTML it renders. `npm run no-js` opens the app shell with scripts turned off and checks it.
 
+Every pull request shows screenshots of what changed, at phone and computer width, in light and dark mode. Run `node scripts/pr-screenshots.mjs <pr number> <story id> ...` after `npm run build-storybook`, commit the files it saves in docs/pr-screenshots, and show them in the Screenshots section of the description.
+
 See the README for how to run Storybook and the checks.
 
 ## Releasing
