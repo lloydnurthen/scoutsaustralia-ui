@@ -1,0 +1,20 @@
+/* SectionBadge: the Section's name on its brand colour. */
+.sa-section {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 2px var(--sa-space-2);
+  border-radius: var(--sa-radius-small);
+  font-family: var(--sa-font-sans);
+  font-size: var(--sa-text-sm);
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.sa-section--joeys { background: var(--sa-section-joeys); color: var(--sa-on-section-joeys); }
+.sa-section--cubs { background: var(--sa-section-cubs); color: var(--sa-on-section-cubs); }
+.sa-section--scouts { background: var(--sa-section-scouts); color: var(--sa-on-section-scouts); }
+.sa-section--venturers { background: var(--sa-section-venturers); color: var(--sa-on-section-venturers); }
+.sa-section--rovers { background: var(--sa-section-rovers); color: var(--sa-on-section-rovers); }

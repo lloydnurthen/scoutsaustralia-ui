@@ -3,6 +3,7 @@
 @import "./tokens/fonts.css";
 @import "./fonts-extra.css";
 @import "./tokens/tokens.css";
+@import "./section-colours.css";
 @import "./base.css";
 @import "./components/Notice/Notice.css";
 @import "./components/Button/Button.css";
@@ -28,6 +29,7 @@
 @import "./components/Progress/Progress.css";
 @import "./components/Pill/Pill.css";
 @import "./components/Tag/Tag.css";
+@import "./components/SectionBadge/SectionBadge.css";
 @import "./components/SegmentedSwitch/SegmentedSwitch.css";
 @import "./components/Avatar/Avatar.css";
 @import "./components/PersonChip/PersonChip.css";
@@ -36,3 +38,4 @@
 @import "./components/Tabs/Tabs.css";
 @import "./components/Card/Card.css";
 @import "./components/MemberCard/MemberCard.css";
+@import "./theme-dark.css";

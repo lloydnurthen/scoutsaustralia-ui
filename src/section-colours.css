@@ -1,0 +1,17 @@
+/* Section colours, from the Scouts Australia Brand Guidelines (Section
+   primary colours). Not yet in the Design System's tokens.json: add them
+   there and this file can go. Each pair of fill and words is at least 4.5:1.
+   The Joey Scouts primary brown (#BA6228) is 4.3:1 with white words, so Joey
+   badges use the darkest Joey Scouts colour from the same guidelines. */
+:root {
+  --sa-section-joeys: #973D20;
+  --sa-on-section-joeys: #FFFFFF;
+  --sa-section-cubs: #FFC62E;
+  --sa-on-section-cubs: #28265C;
+  --sa-section-scouts: #0CAE4B;
+  --sa-on-section-scouts: #28265C;
+  --sa-section-venturers: #A22237;
+  --sa-on-section-venturers: #FFFFFF;
+  --sa-section-rovers: #DE2A26;
+  --sa-on-section-rovers: #FFFFFF;
+}

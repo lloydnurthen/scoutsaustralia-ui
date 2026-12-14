@@ -22,6 +22,20 @@ These are the shared parts for Scout apps such as Campfire, the National Directo
 - **Shows its markup.** Every docs page has a Markup section with the exact HTML the part renders, so any app can copy it.
 - **Tokens only**, with BEM class names that start with `sa-`.
 
+## Dark mode
+
+Dark mode follows each person's system setting. Set the page colours from the tokens so the page changes with it:
+
+```css
+body { background: var(--sa-page); color: var(--sa-text); }
+```
+
+To force one theme, put `data-theme="light"` or `data-theme="dark"` on the html element. See Foundations, Dark mode, for the palette.
+
+## Icons
+
+Icons come from the Hugeicons free set (MIT licence), drawn at 2px strokes in the colour of the words beside them. Only the icons the library uses are bundled.
+
 ## The app shell
 
 Put `viewport-fit=cover` in the page's viewport meta tag, `sa-has-phonetabs` on the body, and `id="main"` on the main content:
