@@ -129,7 +129,31 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(functio
   );
 });
 
-/** A row of buttons: sa-actions-gap above, 8px apart, wrapping on a phone. */
-export function ButtonRow({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={["sa-button-row", className].filter(Boolean).join(" ")}>{children}</div>;
+export interface ButtonRowProps {
+  children: ReactNode;
+  /**
+   * Full-width buttons one above the other, for cards. Keep a card to a
+   * title, at most two actions and one short line of help.
+   */
+  stack?: boolean;
+  className?: string;
+}
+
+/**
+ * A row of buttons: 24px above, 8px apart, wrapping on a phone, all lined up
+ * on their centres. An action that changes data, such as Cancel Booking or
+ * Sign Out, goes in its own form POST inside the row; the form adds no box,
+ * so its 48px button lines up with the links beside it. With `stack`, the
+ * buttons fill the width one above the other, and the row has no space
+ * above when it's the first thing in a card.
+ *
+ * Markup: `<div class="sa-button-row">`, or
+ * `<div class="sa-button-row sa-button-row--stack">`.
+ */
+export function ButtonRow({ children, stack = false, className }: ButtonRowProps) {
+  return (
+    <div className={["sa-button-row", stack && "sa-button-row--stack", className].filter(Boolean).join(" ")}>
+      {children}
+    </div>
+  );
 }

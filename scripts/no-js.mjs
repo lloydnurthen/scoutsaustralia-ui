@@ -32,6 +32,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { chromium } from "playwright";
 import {
   Breadcrumbs,
+  Button,
+  ButtonLink,
+  ButtonRow,
   CopyField,
   DetailsList,
   Filters,
@@ -179,6 +182,23 @@ function parts() {
         h(DetailsList, { items: [{ label: "When", value: "Saturday 13 March 2027" }, { label: "Where", value: "Online" }] }),
         h(CopyField, { label: "All meetings", value: "https://calendar.example.org/feeds/abc/all.ics", action: { href: "webcal://calendar.example.org/feeds/abc/all.ics", label: "Subscribe" } }),
         h("form", { method: "post", action: "/notes" }, h(TextArea, { label: "Notes", name: "notes", defaultValue: "Bring the budget." }), h("button", { type: "submit" }, "Save Notes")),
+        h(
+          ButtonRow,
+          { className: "nojs-row" },
+          h(ButtonLink, { href: "/edit" }, "Edit Booking"),
+          h("form", { method: "post", action: "/cancel" }, h(Button, { variant: "danger", type: "submit" }, "Cancel Booking")),
+          h(ButtonLink, { variant: "text", href: "/bookings" }, "Back to Bookings"),
+        ),
+        h(
+          "section",
+          { className: "sa-card" },
+          h("h2", { className: "sa-card__title" }, "Wattle Creek Jamboree"),
+          h(
+            "div",
+            { className: "sa-card__body" },
+            h(ButtonRow, { stack: true, className: "nojs-stack" }, h(ButtonLink, { variant: "primary", href: "/apply" }, "Start Your Application"), h("form", { method: "post", action: "/save" }, h(Button, { type: "submit" }, "Save for Later"))),
+          ),
+        ),
         h("div", { style: { height: 600 } }),
       ),
       h(StaticToast, { message: "Meeting saved.", closeHref: "/closed" }),
@@ -351,6 +371,21 @@ for (const width of [360, 390]) {
   if ((await page.locator("#landed").textContent().catch(() => "")) !== "/year/2027?group=committees") fail("Filters as a form didn't send its choice in the address");
   await context.close();
 }
+for (const width of [360, 1280]) {
+  const { page, context } = await open(width, "/parts");
+  const boxes = await page.locator(".nojs-row .sa-button").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ top: Math.round(r.top), height: Math.round(r.height) })));
+  if (boxes.some((b) => b.height !== 48)) fail(`${width}px: a ButtonRow button isn't 48px tall (${JSON.stringify(boxes)})`);
+  if (width === 1280 && new Set(boxes.map((b) => b.top)).size !== 1) fail(`1280px: the form button in a ButtonRow doesn't line up (${JSON.stringify(boxes)})`);
+  const stack = await page.locator(".nojs-stack").boundingBox();
+  const stacked = await page.locator(".nojs-stack .sa-button").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ top: r.top, bottom: r.bottom, width: Math.round(r.width), height: Math.round(r.height) })));
+  if (stacked.some((b) => b.width !== Math.round(stack.width) || b.height < 48)) fail(`${width}px: stacked ButtonRow buttons don't fill the width (${JSON.stringify(stacked)})`);
+  if (!(stacked[1].top > stacked[0].bottom)) fail(`${width}px: stacked ButtonRow buttons aren't one above the other`);
+  const gap = await page.evaluate(() => { const b = document.querySelector(".nojs-stack").getBoundingClientRect().top; const t = document.querySelector(".nojs-stack").closest(".sa-card").querySelector(".sa-card__title").getBoundingClientRect().bottom; return Math.round(b - t); });
+  if (gap > 16) fail(`${width}px: the stacked ButtonRow keeps its top margin in a card (${gap}px below the title)`);
+  await page.click(".nojs-row form button");
+  if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /cancel") fail(`${width}px: the form button in a ButtonRow didn't post`);
+  await context.close();
+}
 {
   const { page, context } = await open(360, "/parts");
   await page.click(".sa-toast__close");
@@ -431,4 +466,4 @@ if (problems.length) {
   console.error(problems.map((p) => `- ${p}`).join("\n"));
   process.exit(1);
 }
-console.log("No-scripts check passed: menu opens, Sign Out posts, links work, no sideways scroll at 360 and 390px, tab order right, PhoneTabs floating, drop-down, Download menu and Filters open, home screen card and notification settings post, server toast clear of the tabs, Filters form, year grid and copy-a-link row work, one place shows no tabs.");
+console.log("No-scripts check passed: menu opens, Sign Out posts, links work, no sideways scroll at 360 and 390px, tab order right, PhoneTabs floating, drop-down, Download menu and Filters open, home screen card and notification settings post, server toast clear of the tabs, Filters form, year grid and copy-a-link row work, one place shows no tabs, ButtonRow form buttons line up and post, stacked ButtonRow fills the card.");
