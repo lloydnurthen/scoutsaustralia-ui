@@ -41,7 +41,7 @@ for (const width of widths) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   for (const story of stories) {
     await page.goto(`${base}/iframe.html?id=${story.id}&viewMode=story`);
-    await page.waitForSelector("#storybook-root > *", { timeout: 15000 });
+    await page.waitForSelector("#storybook-root > *", { timeout: 15000, state: "attached" });
     await page.evaluate(async () => {
       await document.fonts.load('400 16px "Nunito Sans"');
       await document.fonts.load('700 16px "Nunito Sans"');

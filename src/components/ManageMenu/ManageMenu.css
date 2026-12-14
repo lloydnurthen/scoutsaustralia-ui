@@ -1,0 +1,72 @@
+/* ManageMenu: soft grey panel, sentence-case group labels, 48px rows. The
+   current page is a white row in Black weight with a 4px yellow bar. */
+.sa-manage {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--sa-space-3) 0;
+  background: var(--sa-panel);
+  border-radius: var(--sa-radius);
+  font-family: var(--sa-font-sans);
+}
+@media (min-width: 900px) { .sa-manage { width: 16rem; } }
+.sa-manage__section + .sa-manage__section { margin-top: var(--sa-space-3); padding-top: var(--sa-space-3); border-top: 1px solid var(--sa-border); }
+.sa-manage__heading {
+  margin: 0;
+  padding: var(--sa-space-2) var(--sa-space-4);
+  font-size: var(--sa-text-md);
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--sa-text);
+}
+.sa-manage ul { margin: 0; padding: 0; list-style: none; }
+.sa-manage__row {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sa-space-2);
+  width: 100%;
+  min-height: var(--sa-touch);
+  padding: var(--sa-space-2) var(--sa-space-4);
+  border: 0;
+  background: transparent;
+  color: var(--sa-navy);
+  font: inherit;
+  font-size: var(--sa-text-base);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sa-manage__row--sub { padding-left: var(--sa-space-8); font-weight: 400; }
+.sa-manage__row:hover { background: var(--sa-surface); }
+.sa-manage__row[aria-current="page"] { background: var(--sa-surface); font-weight: 900; }
+.sa-manage__row[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: var(--sa-space-1);
+  bottom: var(--sa-space-1);
+  left: 0;
+  width: 4px;
+  border-radius: 0 2px 2px 0;
+  background: var(--sa-yellow);
+}
+.sa-manage__label { flex: 1 1 auto; min-width: 0; }
+.sa-manage__arrow { flex: none; transition: transform 150ms ease; }
+.sa-manage__toggle[aria-expanded="true"] .sa-manage__arrow { transform: rotate(180deg); }
+.sa-manage__tick { flex: none; margin-left: calc(var(--sa-space-6) * -1); margin-right: var(--sa-space-2); color: var(--sa-done); }
+.sa-manage__count {
+  flex: none;
+  min-width: 24px;
+  padding: 2px var(--sa-space-2);
+  border-radius: var(--sa-radius-pill);
+  background: var(--sa-danger);
+  color: var(--sa-on-navy);
+  font-size: var(--sa-text-sm);
+  font-weight: 900;
+  line-height: 1.4;
+  text-align: center;
+}
+.sa-manage__row:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .sa-manage__arrow { transition: none; } }
