@@ -1,6 +1,6 @@
-import { forwardRef, useId } from "react";
+import { forwardRef } from "react";
 import type { InputHTMLAttributes, ReactNode } from "react";
-import { IconError } from "../../icons/icons";
+import { FieldError, FieldHint, useFieldIds } from "../Field/Field";
 
 export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
   /** The question, in sentence case: "Preferred name". */
@@ -23,23 +23,14 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
   { label, hint, error, id, className, type = "text", "aria-describedby": describedBy, ...rest },
   ref,
 ) {
-  const autoId = useId();
-  const inputId = id ?? `sa-field-${autoId}`;
-  const hintId = hint ? `${inputId}-hint` : undefined;
-  const errorId = error ? `${inputId}-error` : undefined;
-  // The error comes first so screen readers say what to fix before the hint.
-  const describedByIds = [errorId, hintId, describedBy].filter(Boolean).join(" ") || undefined;
+  const { controlId: inputId, hintId, errorId, describedByIds } = useFieldIds(id, hint, error, describedBy);
 
   return (
     <div className={["sa-field", error && "sa-field--error", className].filter(Boolean).join(" ")}>
       <label className="sa-field__label" htmlFor={inputId}>
         {label}
       </label>
-      {hint ? (
-        <p className="sa-field__hint" id={hintId}>
-          {hint}
-        </p>
-      ) : null}
+      {hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
       <input
         ref={ref}
         id={inputId}
@@ -49,15 +40,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         aria-describedby={describedByIds}
         {...rest}
       />
-      {error ? (
-        <p className="sa-field__error" id={errorId}>
-          <IconError className="sa-field__error-icon" size={20} />
-          <span>
-            <span className="sa-visually-hidden">Error: </span>
-            {error}
-          </span>
-        </p>
-      ) : null}
+      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
     </div>
   );
 });

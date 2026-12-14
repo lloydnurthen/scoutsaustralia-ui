@@ -1,0 +1,47 @@
+/* FileUpload: an outline button that opens the file picker, the chosen
+   files listed underneath. Every value is a token. */
+.sa-upload__pick { position: relative; display: inline-flex; }
+.sa-upload__box { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sa-space-3); }
+/* The real input covers the button exactly, invisible, so it takes the tap and focus. */
+.sa-upload__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.sa-upload__input:disabled { cursor: not-allowed; }
+.sa-upload__button { pointer-events: none; }
+.sa-upload__pick:hover .sa-upload__input:not(:disabled) + .sa-upload__button { background: var(--sa-hover); }
+.sa-upload__input:focus-visible + .sa-upload__button { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+.sa-upload__input:disabled + .sa-upload__button { background: var(--sa-neutral-bg); color: var(--sa-todo); border-color: var(--sa-off); }
+.sa-field--error .sa-upload__button { border-color: var(--sa-danger); }
+.sa-upload__status { font-size: var(--sa-text-md); color: var(--sa-text); }
+
+.sa-upload__list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--sa-border); border-radius: var(--sa-radius-control); background: var(--sa-surface); }
+.sa-upload__file { display: flex; align-items: center; gap: var(--sa-space-3); padding: var(--sa-space-1) var(--sa-space-1) var(--sa-space-1) var(--sa-space-3); }
+.sa-upload__file + .sa-upload__file { border-top: 1px solid var(--sa-neutral-bg); }
+.sa-upload__file-icon { flex: none; color: var(--sa-navy); }
+.sa-upload__file-name { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; color: var(--sa-navy); font-weight: 700; overflow-wrap: anywhere; }
+.sa-upload__file-size { font-size: var(--sa-text-md); font-weight: 400; color: var(--sa-text); }
+.sa-upload__remove {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sa-space-1);
+  min-height: var(--sa-touch);
+  padding: 0 var(--sa-space-3);
+  border: 0;
+  border-radius: var(--sa-radius-pill);
+  background: transparent;
+  color: var(--sa-danger);
+  font: inherit;
+  font-size: var(--sa-text-md);
+  font-weight: 700;
+  cursor: pointer;
+}
+.sa-upload__remove:hover { background: var(--sa-danger-bg); }
+.sa-upload__remove:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }

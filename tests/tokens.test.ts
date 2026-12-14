@@ -92,6 +92,30 @@ describe("TextField colour pairs meet WCAG 2.2 AA", () => {
   });
 });
 
+describe("Form part colour pairs meet WCAG 2.2 AA", () => {
+  it("toggle: the off knob and track edge, and the on knob, are at least 3:1", () => {
+    expect(contrast(c["sa-todo"], c["sa-surface"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-control-border"], c["sa-surface"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-surface"], c["sa-blue"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-blue"], c["sa-page"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-blue"], c["sa-panel"])).toBeGreaterThanOrEqual(3);
+  });
+  it("choice boxes: chosen edge and mark are at least 3:1 and text 4.5:1 on the pale blue fill", () => {
+    expect(contrast(c["sa-blue"], c["sa-info-bg"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-text"], c["sa-info-bg"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-control-border"], c["sa-surface"])).toBeGreaterThanOrEqual(3);
+  });
+  it("date picker header: white arrows and edges, and the yellow focus ring, are at least 3:1 on navy", () => {
+    expect(contrast(c["sa-on-navy"], c["sa-navy"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-yellow"], c["sa-navy"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-navy"], c["sa-surface"])).toBeGreaterThanOrEqual(4.5);
+  });
+  it("date picker days: chosen day text on navy and today's ring are readable", () => {
+    expect(contrast(c["sa-on-navy"], c["sa-navy"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-blue"], c["sa-surface"])).toBeGreaterThanOrEqual(3);
+  });
+});
+
 describe("Table and empty state colour pairs meet WCAG 2.2 AA", () => {
   it("table headings: navy on pale blue is at least 4.5:1", () => {
     expect(contrast(c["sa-navy"], c["sa-info-bg"])).toBeGreaterThanOrEqual(4.5);

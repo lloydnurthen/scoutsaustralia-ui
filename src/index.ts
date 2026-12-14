@@ -10,6 +10,19 @@ export { EmptyState, ErrorPage } from "./components/EmptyState/EmptyState";
 export type { EmptyStateProps, ErrorPageProps } from "./components/EmptyState/EmptyState";
 export { ResultList, ResultRow } from "./components/ResultList/ResultList";
 export type { ResultListProps, ResultRowProps } from "./components/ResultList/ResultList";
+export { Select } from "./components/Select/Select";
+export type { SelectProps, SelectOption } from "./components/Select/Select";
+export { ChoiceGroup, Checkbox } from "./components/Choices/Choices";
+export type { ChoiceGroupProps, Choice, CheckboxProps } from "./components/Choices/Choices";
+export { Toggle } from "./components/Toggle/Toggle";
+export type { ToggleProps } from "./components/Toggle/Toggle";
+export { DateField } from "./components/DateField/DateField";
+export type { DateFieldProps } from "./components/DateField/DateField";
+export { parseDate, formatDate } from "./components/DateField/dates";
+export { FileUpload } from "./components/FileUpload/FileUpload";
+export type { FileUploadProps } from "./components/FileUpload/FileUpload";
+export { Form, FormSection, ErrorSummary } from "./components/Form/Form";
+export type { ErrorSummaryProps, FormError } from "./components/Form/Form";
 export {
   IconSuccess,
   IconError,
@@ -21,6 +34,16 @@ export {
   IconDocument,
   IconOffline,
   IconChevronRight,
+  IconChevronLeft,
+  IconChevronDown,
+  IconCalendar,
+  IconTick,
+  IconClose,
+  IconUpload,
+  IconUser,
+  IconHelp,
+  IconSliders,
+  IconMore,
 } from "./icons/icons";
 export type { IconProps } from "./icons/icons";
 export { tokens, cssVar } from "./tokens/tokens";
