@@ -14,7 +14,7 @@
   content: "";
   position: absolute;
   top: 50%;
-  right: var(--sa-space-4);
+  right: calc(var(--sa-field-icon-centre) - 7px);
   width: 14px;
   height: 14px;
   transform: translateY(-50%);

@@ -12,6 +12,8 @@ export { ResultList, ResultRow } from "./components/ResultList/ResultList";
 export type { ResultListProps, ResultRowProps } from "./components/ResultList/ResultList";
 export { Select } from "./components/Select/Select";
 export type { SelectProps, SelectOption } from "./components/Select/Select";
+export { SearchField } from "./components/SearchField/SearchField";
+export type { SearchFieldProps } from "./components/SearchField/SearchField";
 export { ChoiceGroup, Checkbox } from "./components/Choices/Choices";
 export type { ChoiceGroupProps, Choice, CheckboxProps } from "./components/Choices/Choices";
 export { Toggle } from "./components/Toggle/Toggle";

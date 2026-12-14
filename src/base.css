@@ -11,3 +11,7 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Icons inside a 52px box (the Select chevron, the search icon) share one
+   centre line, 23px in from the right edge, so stacked fields line up. */
+:root { --sa-field-icon-centre: calc(var(--sa-space-4) + 7px); }

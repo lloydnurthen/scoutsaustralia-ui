@@ -1,0 +1,15 @@
+/* SearchField: a TextField box with a navy search icon on the same centre
+   line as the Select chevron. Every value is a token. */
+.sa-search { position: relative; display: block; }
+.sa-search__input { padding-right: var(--sa-space-12); }
+.sa-search__input::-webkit-search-cancel-button,
+.sa-search__input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.sa-search__icon {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--sa-field-icon-centre) - 10px);
+  transform: translateY(-50%);
+  color: var(--sa-navy);
+  pointer-events: none;
+}
+.sa-search__input:disabled + .sa-search__icon { color: var(--sa-todo); }

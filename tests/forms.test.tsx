@@ -6,6 +6,7 @@ import { formatDate, parseDate } from "../src/components/DateField/dates";
 import { FileUpload } from "../src/components/FileUpload/FileUpload";
 import { ErrorSummary } from "../src/components/Form/Form";
 import { Select } from "../src/components/Select/Select";
+import { SearchField } from "../src/components/SearchField/SearchField";
 import { TextField } from "../src/components/TextField/TextField";
 import { Toggle } from "../src/components/Toggle/Toggle";
 import { axeViolations } from "./axe";
@@ -208,5 +209,16 @@ describe("ErrorSummary", () => {
   it("shows nothing when there are no errors", () => {
     const { container } = render(<ErrorSummary errors={[]} />);
     expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("SearchField", () => {
+  it("is a labelled search box with a hidden icon and its error described", async () => {
+    const { container } = render(<SearchField label="Your Group or formation" error="Choose a formation from the list." />);
+    const box = screen.getByRole("searchbox", { name: "Your Group or formation" });
+    expect(box).toHaveAttribute("aria-invalid", "true");
+    expect(box).toHaveAccessibleDescription(/Choose a formation from the list/);
+    expect(container.querySelector(".sa-search__icon")).toHaveAttribute("aria-hidden", "true");
+    expect(await axeViolations(container)).toEqual([]);
   });
 });

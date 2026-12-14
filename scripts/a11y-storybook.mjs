@@ -64,6 +64,30 @@ for (const width of widths) {
         return {
           violations: r.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`),
           sideways: document.documentElement.scrollWidth > window.innerWidth,
+          // Drop-downs must use our own chevron, never the browser's arrow,
+          // and leave room so text never runs under it.
+          selects: [...document.querySelectorAll("#storybook-root select")].flatMap((el) => {
+            const cs = getComputedStyle(el);
+            const name = el.getAttribute("aria-label") || el.id || "a drop-down";
+            const out = [];
+            if (cs.appearance !== "none") out.push(`${name} shows the browser's own arrow`);
+            if (parseFloat(cs.paddingRight) < 28) out.push(`${name} has too little room for its arrow`);
+            return out;
+          }),
+          // Icons inside 52px boxes share one centre line, 23px in from the right.
+          icons: [
+            ...[...document.querySelectorAll("#storybook-root .sa-select-wrap")].map((w) => {
+              const a = getComputedStyle(w, "::after");
+              return { what: "drop-down chevron", centre: parseFloat(a.right) + parseFloat(a.width) / 2 };
+            }),
+            ...[...document.querySelectorAll("#storybook-root .sa-search")].map((w) => {
+              const box = w.getBoundingClientRect();
+              const i = w.querySelector(".sa-search__icon").getBoundingClientRect();
+              return { what: "search icon", centre: box.right - (i.left + i.width / 2) };
+            }),
+          ]
+            .filter((x) => Math.abs(x.centre - 23) > 1)
+            .map((x) => `${x.what} is ${x.centre.toFixed(1)}px from the right edge, not 23px`),
           font: ["400", "700", "800"].every((w) =>
             [...document.fonts].some((f) => f.family.includes("Nunito Sans") && f.weight === w && f.status === "loaded"),
           ),
@@ -73,6 +97,7 @@ for (const width of widths) {
     );
     const where = `${story.id} at ${width}px`;
     for (const v of result.violations) problems.push(`${where}: ${v}`);
+    for (const v of [...result.selects, ...result.icons]) problems.push(`${where}: ${v}`);
     if (result.sideways) problems.push(`${where}: the page scrolls sideways`);
     if (!result.font) problems.push(`${where}: Nunito Sans did not load`);
   }
