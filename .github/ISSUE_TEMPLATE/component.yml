@@ -1,0 +1,54 @@
+name: New component or change
+description: Ask for a new shared component, or a new state or option on one we have.
+title: "[Component] "
+labels: ["component"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [Scouts Design System](https://claude.ai/code/artifact/69e32647-30cd-468d-a0ae-c53fc6a08a82) and [Storybook](https://lloydnurthen.github.io/scoutsaustralia-ui/) first, in case it already exists.
+  - type: input
+    id: name
+    attributes:
+      label: Component
+      placeholder: Dialog
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What is it for?
+      description: Which apps need it, and what the person using it is trying to do.
+    validations:
+      required: true
+  - type: textarea
+    id: states
+    attributes:
+      label: States and options
+      description: List the states it needs. Most parts need hover, pressed, focus, disabled, loading, empty and error.
+  - type: textarea
+    id: design
+    attributes:
+      label: Design
+      description: A link to the Design System page, a canvas or a screenshot, if there is one.
+  - type: checkboxes
+    id: done
+    attributes:
+      label: Done when
+      description: Every component must meet these before its pull request merges.
+      options:
+        - label: Uses only tokens from the Design System's tokens.json, no new colours or tints
+        - label: Every state has a Storybook story, with made-up names in the examples
+        - label: Meets WCAG 2.2 AA (4.5:1 text, 3:1 control edges, focus rings and icons) and passes the axe check
+        - label: Works with a keyboard and a screen reader
+        - label: Checked at phone width (360px) and on a computer (1280px), with 48px touch targets
+        - label: Drop-downs use our own chevron, and icons sit on the shared right-hand line
+        - label: Wording is plain Australian English in sentence case
+  - type: dropdown
+    id: brand
+    attributes:
+      label: Does it need brand review?
+      options:
+        - "No, it follows the Design System as it is"
+        - "Yes, it adds something the Design System doesn't cover yet"
+        - "Not sure"

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Scouts Design System
+    url: https://claude.ai/code/artifact/69e32647-30cd-468d-a0ae-c53fc6a08a82
+    about: Brand, words, tokens and when to use each part.
+  - name: Storybook
+    url: https://lloydnurthen.github.io/scoutsaustralia-ui/
+    about: Every shared component in every state.

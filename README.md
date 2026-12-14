@@ -50,6 +50,10 @@ The build fails if the generated files don't match `tokens.json`, and a test fai
 
 Copied from the Design System version `1797215771-c614` (synced from Campfire on 3 November 2026).
 
+## Raising an issue
+
+Found a problem, or need a part we don't have? Raise an issue on GitHub. [CONTRIBUTING.md](CONTRIBUTING.md) explains how, and which labels we use.
+
 ## Working on it
 
 ```sh
