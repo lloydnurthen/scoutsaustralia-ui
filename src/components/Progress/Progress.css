@@ -1,0 +1,80 @@
+/* ProgressBar and StepList. Every value is a token. */
+.sa-progress { display: flex; flex-direction: column; gap: var(--sa-space-2); font-family: var(--sa-font-sans); }
+.sa-progress__words { display: flex; justify-content: space-between; gap: var(--sa-space-3); font-size: var(--sa-text-base); line-height: 1.4; }
+.sa-progress__label { font-weight: 700; color: var(--sa-navy); }
+.sa-progress__value { color: var(--sa-text); font-variant-numeric: tabular-nums; }
+.sa-progress__track {
+  box-sizing: border-box;
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid var(--sa-control-border);
+  border-radius: var(--sa-radius-pill);
+  background: var(--sa-surface);
+}
+.sa-progress__fill { height: 100%; background: var(--sa-blue); border-radius: var(--sa-radius-pill); transition: width 200ms ease; }
+.sa-progress__track--unknown {
+  background: repeating-linear-gradient(-45deg, var(--sa-tonal) 0 8px, var(--sa-surface) 8px 16px);
+}
+@media (prefers-reduced-motion: reduce) { .sa-progress__fill { transition: none; } }
+
+.sa-steps { font-family: var(--sa-font-sans); }
+.sa-steps__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--sa-space-1); }
+.sa-steps__link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sa-space-3);
+  min-height: var(--sa-touch);
+  padding: var(--sa-space-3) var(--sa-space-3);
+  border-radius: var(--sa-radius-control);
+  color: var(--sa-navy);
+  font-size: var(--sa-text-base);
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.sa-steps__link:hover { background: var(--sa-hover); }
+.sa-steps__link--current { background: var(--sa-selected); font-weight: 900; }
+.sa-steps__link:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+.sa-steps__dot {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: var(--sa-text-sm);
+  font-weight: 900;
+}
+.sa-steps__dot--done { background: var(--sa-done); color: var(--sa-on-navy); }
+.sa-steps__dot--started { background: var(--sa-yellow); color: var(--sa-navy); }
+.sa-steps__dot--todo { border: 2px solid var(--sa-todo); color: var(--sa-todo); }
+.sa-steps__text { display: flex; flex-direction: column; gap: 2px; padding-top: 1px; }
+.sa-steps__note { font-size: var(--sa-text-md); font-weight: 700; color: var(--sa-amber-note); }
+
+/* Phone: one line, "Step 2 of 4: Medical", that opens to the full list. */
+.sa-steps__phone summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sa-space-1);
+  min-height: var(--sa-touch);
+  padding: 0 var(--sa-space-4);
+  border-radius: var(--sa-radius-control);
+  background: var(--sa-panel);
+  color: var(--sa-navy);
+  font-size: var(--sa-text-base);
+  cursor: pointer;
+}
+.sa-steps__phone summary:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+.sa-steps__phone summary::-webkit-details-marker { display: none; }
+.sa-steps__phone summary { list-style: none; justify-content: space-between; }
+.sa-steps__arrow { flex: none; transition: transform 150ms ease; }
+.sa-steps__phone[open] .sa-steps__arrow { transform: rotate(180deg); }
+.sa-steps__phone[open] summary { margin-bottom: var(--sa-space-2); }
+@media (prefers-reduced-motion: reduce) { .sa-steps__arrow { transition: none; } }
+.sa-steps__full { display: none; }
+@media (min-width: 768px) {
+  .sa-steps__phone { display: none; }
+  .sa-steps__full { display: block; }
+}

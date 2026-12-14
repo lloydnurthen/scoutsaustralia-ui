@@ -1,0 +1,46 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { ProgressBar, StepList } from "./Progress";
+
+const meta = {
+  title: "Feedback/Progress",
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "ProgressBar for uploads and long jobs, always with the label and amount in words. StepList for step-by-step forms such as My profile: " +
+          "a green tick when done, yellow when started, an outline when not started. On a phone the list folds to one line, \"Step 2 of 4: Medical\".",
+      },
+    },
+  },
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Bars: Story = {
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 480 }}>
+      <ProgressBar label="Uploading photos" value={40} />
+      <ProgressBar label="Uploading photos" value={3} max={5} valueText="3 of 5 files" />
+      <ProgressBar label="Building the medical report" />
+      <ProgressBar label="Upload finished" value={100} valueText="Done" />
+    </div>
+  ),
+};
+
+const steps = [
+  { label: "Personal details", href: "#personal", state: "done" as const },
+  { label: "Medical", href: "#medical", state: "started" as const, current: true, note: "Add your Medicare number" },
+  { label: "Emergency contacts", href: "#contacts", state: "todo" as const },
+  { label: "Passport", href: "#passport", state: "todo" as const },
+];
+
+export const Steps: Story = { render: () => <div style={{ maxWidth: 320 }}><StepList steps={steps} label="My profile steps" /></div> };
+export const StepsOnPhone: Story = {
+  globals: { viewport: { value: "phone" } },
+  render: () => <StepList steps={steps} label="My profile steps" />,
+};
+export const StepsKeyboardFocus: Story = {
+  parameters: { pseudo: { focusVisible: ["a[href='#contacts']"] } },
+  render: () => <div style={{ maxWidth: 320 }}><StepList steps={steps} label="My profile steps" /></div>,
+};

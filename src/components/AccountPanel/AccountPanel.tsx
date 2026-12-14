@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef } from "react";
-import type { KeyboardEvent } from "react";
+import { useId, useRef } from "react";
+import { useModal } from "../../hooks/useModal";
 import { IconClose } from "../../icons/icons";
 import { Button } from "../Button/Button";
 
@@ -22,8 +22,6 @@ export interface AccountPanelProps {
   onSignOut: () => void;
 }
 
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
-
 /**
  * The panel that slides in from the right when you tap your initials: who you
  * are, your account links, and Sign Out. A modal dialog: focus moves to Close,
@@ -35,33 +33,9 @@ export function AccountPanel({ open, onClose, name, email, initials, links, onSi
   const panel = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    const before = document.activeElement as HTMLElement | null;
-    closeButton.current?.focus();
-    return () => before?.focus?.();
-  }, [open]);
+  const onKeyDown = useModal(open, panel, onClose, closeButton);
 
   if (!open) return null;
-
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "Escape") {
-      e.stopPropagation();
-      onClose();
-      return;
-    }
-    if (e.key !== "Tab" || !panel.current) return;
-    const items = [...panel.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last?.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first?.focus();
-    }
-  };
 
   return (
     <div className="sa-account">

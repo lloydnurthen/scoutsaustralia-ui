@@ -47,6 +47,15 @@ for (const width of widths) {
       await document.fonts.load('700 16px "Nunito Sans"');
       await document.fonts.load('800 16px "Nunito Sans"');
       await document.fonts.ready;
+      // Let entrance animations (such as a toast fading in) finish, so axe
+      // checks colours as people see them. Endless ones (skeleton pulse) are skipped.
+      await new Promise((ok) => requestAnimationFrame(ok));
+      await Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+          .map((a) => a.finished.catch(() => {})),
+      );
     });
     await page.addScriptTag({ content: axeSource });
     const result = await page.evaluate(

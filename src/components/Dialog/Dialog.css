@@ -1,0 +1,66 @@
+/* Dialog: centred on a computer, a sheet from the bottom on a phone. */
+.sa-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-family: var(--sa-font-sans);
+}
+.sa-dialog__backdrop { position: absolute; inset: 0; background: var(--sa-navy); opacity: 0.5; }
+.sa-dialog__panel {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sa-space-4);
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--sa-space-6) var(--sa-gutter) calc(var(--sa-space-6) + env(safe-area-inset-bottom, 0px));
+  background: var(--sa-surface);
+  border-radius: var(--sa-radius-large) var(--sa-radius-large) 0 0;
+  box-shadow: var(--sa-shadow-pop);
+  color: var(--sa-text);
+}
+.sa-dialog__panel:focus { outline: none; }
+/* The panel takes focus only so its heading is read first; it is not a control. */
+.sa-dialog__panel:focus-visible { outline: none; }
+@media (min-width: 600px) {
+  .sa-dialog { align-items: center; padding: var(--sa-space-6); }
+  .sa-dialog__panel { width: min(32rem, 100%); padding: var(--sa-space-8); border-radius: var(--sa-radius); }
+}
+.sa-dialog__head { display: flex; align-items: flex-start; gap: var(--sa-space-3); }
+.sa-dialog__title {
+  flex: 1 1 auto;
+  margin: 0;
+  padding-top: var(--sa-space-2);
+  font-size: var(--sa-text-xl);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--sa-navy);
+}
+.sa-dialog__close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--sa-touch);
+  height: var(--sa-touch);
+  margin: calc(var(--sa-space-2) * -1) calc(var(--sa-space-2) * -1) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sa-navy);
+  cursor: pointer;
+}
+.sa-dialog__close:hover { background: var(--sa-hover); }
+.sa-dialog__close:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+.sa-dialog__body { font-size: var(--sa-text-base); line-height: 1.55; }
+.sa-dialog__body > :first-child { margin-top: 0; }
+.sa-dialog__body > :last-child { margin-bottom: 0; }
+.sa-dialog__actions { display: flex; flex-direction: column; gap: var(--sa-space-3); padding-top: var(--sa-space-2); }
+@media (min-width: 600px) { .sa-dialog__actions { flex-direction: row; flex-wrap: wrap; } }
+.sa-dialog__actions > * { width: 100%; }
+@media (min-width: 600px) { .sa-dialog__actions > * { width: auto; } }

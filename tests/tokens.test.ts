@@ -147,6 +147,33 @@ describe("Menu colour pairs meet WCAG 2.2 AA", () => {
   });
 });
 
+describe("Feedback colour pairs meet WCAG 2.2 AA", () => {
+  it("toasts: text on each tone, and on the white hover behind Undo and Close", () => {
+    expect(contrast(c["sa-success-text"], c["sa-success-bg"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-error-text"], c["sa-error-bg"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-info-bg"])).toBeGreaterThanOrEqual(4.5);
+    for (const t of ["sa-success-text", "sa-error-text", "sa-navy"] as const) {
+      expect(contrast(c[t], c["sa-surface"])).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(contrast(c["sa-blue"], c["sa-success-bg"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-blue"], c["sa-error-bg"])).toBeGreaterThanOrEqual(3);
+  });
+  it("progress bar: blue fill and grey edge on white are at least 3:1", () => {
+    expect(contrast(c["sa-blue"], c["sa-surface"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-control-border"], c["sa-surface"])).toBeGreaterThanOrEqual(3);
+  });
+  it("step list: dots, numbers, the current row and the note", () => {
+    expect(contrast(c["sa-on-navy"], c["sa-done"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-done"], c["sa-surface"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-navy"], c["sa-yellow"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-todo"], c["sa-surface"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-todo"], c["sa-selected"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-selected"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-amber-note"], c["sa-surface"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-amber-note"], c["sa-selected"])).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
 describe("Table and empty state colour pairs meet WCAG 2.2 AA", () => {
   it("table headings: navy on pale blue is at least 4.5:1", () => {
     expect(contrast(c["sa-navy"], c["sa-info-bg"])).toBeGreaterThanOrEqual(4.5);
