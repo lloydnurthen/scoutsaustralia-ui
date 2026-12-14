@@ -18,7 +18,10 @@
 /* Put on the body (or copy the padding) so the end of the page clears the
    floating bar: 56px tabs, 4px inside and 1px edge each side, 12px under it
    and 12px of space above it, plus the phone's safe area. */
-.sa-has-phonetabs { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+.sa-has-phonetabs,
+body:has(.sa-phonetabs) { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+/* No tabs on this page (one place or none): no space kept for them. */
+.sa-has-phonetabs:not(:has(.sa-phonetabs)) { padding-bottom: 0; }
 
 .sa-phonetabs ul { display: grid; margin: 0; padding: 0; list-style: none; }
 .sa-phonetabs a {
@@ -76,5 +79,6 @@
 .sa-phonetabs a:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; }
 @media (min-width: 768px) {
   .sa-phonetabs { display: none; }
-  .sa-has-phonetabs { padding-bottom: 0; }
+  .sa-has-phonetabs,
+  body:has(.sa-phonetabs) { padding-bottom: 0; }
 }

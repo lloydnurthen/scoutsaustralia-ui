@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { IconCalendar, IconDocument, IconDownload } from "../../icons/icons";
+import { PhoneTabs } from "../PhoneTabs/PhoneTabs";
 import { useEffect } from "react";
 import { Button, ButtonRow } from "../Button/Button";
-import { ToastProvider, useToast } from "./Toast";
+import { StaticToast, ToastProvider, useToast } from "./Toast";
 import type { ToastOptions } from "./Toast";
 
 const meta = {
@@ -71,5 +73,33 @@ export const TryIt: Story = {
         <Buttons />
       </div>
     </ToastProvider>
+  ),
+};
+
+/** For apps with no page scripts: the server renders it once after a form posts. Close is a link. */
+export const FromTheServer: Story = {
+  name: "From the server, no scripts",
+  render: () => <StaticToast message="Meeting saved. Everyone subscribed will see it within an hour." closeHref="#meeting" />,
+};
+export const FromTheServerError: Story = {
+  name: "From the server, error",
+  render: () => <StaticToast tone="error" message="That meeting has been changed by someone else. Check it and try again." closeHref="#meeting" />,
+};
+/** Above the floating PhoneTabs, never on top of them. */
+export const AbovePhoneTabs: Story = {
+  name: "Above the phone tabs",
+  globals: { viewport: { value: "phone" } },
+  render: () => (
+    <div style={{ minHeight: 600 }}>
+      <StaticToast message="Meeting saved." closeHref="#meeting" />
+      <PhoneTabs
+        current="calendar"
+        items={[
+          { key: "calendar", label: "Calendar", href: "#calendar", icon: IconCalendar },
+          { key: "year", label: "Year", href: "#year", icon: IconDocument },
+          { key: "subscribe", label: "Subscribe", href: "#subscribe", icon: IconDownload },
+        ]}
+      />
+    </div>
   ),
 };

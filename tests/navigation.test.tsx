@@ -99,3 +99,25 @@ describe("PlaceList, IconButton and SectionHeading", () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 });
+
+describe("One place, no tabs", () => {
+  it("renders no tab bar for one place, and keeps the word in the TopBar on phones", () => {
+    const help = [{ key: "help", label: "Help", href: "#help" }];
+    const { container } = render(
+      <div>
+        <TopBar appName="Email Signature Generator" items={help} />
+        <PhoneTabs items={help} />
+      </div>,
+    );
+    expect(container.querySelector(".sa-phonetabs")).toBeNull();
+    expect(container.querySelector(".sa-topbar__nav--single")).not.toBeNull();
+  });
+  it("shows tabs from two places", () => {
+    const two = [
+      { key: "help", label: "Help", href: "#help" },
+      { key: "admin", label: "Admin", href: "#admin" },
+    ];
+    const { container } = render(<PhoneTabs items={two} />);
+    expect(container.querySelectorAll(".sa-phonetabs a")).toHaveLength(2);
+  });
+});

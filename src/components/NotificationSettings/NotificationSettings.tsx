@@ -4,6 +4,7 @@ import { IconPhone } from "../../icons/icons";
 import { Notice } from "../Notice/Notice";
 import { Select } from "../Select/Select";
 import { Tag } from "../Tag/Tag";
+import { safeAction, safeHref } from "../../hooks/safeUrl";
 
 export interface NotificationTopic {
   /** Sent with the form: push=approvals, email=approvals. */
@@ -111,7 +112,7 @@ export function NotificationSettings({
   return (
     <div className="sa-notify">
       {pushState ? <PushStatus appName={appName} state={pushState} onTurnOn={onTurnOnPush} homeScreenHref={homeScreenHref} /> : null}
-      <form className="sa-notify__form" method="post" action={action}>
+      <form className="sa-notify__form" method="post" action={safeAction(action)}>
         {hiddenFields}
         <section className="sa-notify__section" aria-labelledby={`${base}-topics`}>
           <h2 className="sa-notify__heading" id={`${base}-topics`}>
@@ -236,7 +237,7 @@ export function PushStatus({ appName, state, onTurnOn, homeScreenHref }: PushSta
           {homeScreenHref ? (
             <>
               {" "}
-              <a href={homeScreenHref}>Show me how</a>
+              <a href={safeHref(homeScreenHref)}>Show me how</a>
             </>
           ) : null}
         </p>
@@ -276,7 +277,7 @@ export function DeviceList({ devices, action, hiddenFields }: DeviceListProps) {
               {d.detail ? <span className="sa-devices__detail">{d.detail}</span> : null}
             </span>
             {action ? (
-              <form method="post" action={action} className="sa-devices__remove">
+              <form method="post" action={safeAction(action)} className="sa-devices__remove">
                 {hiddenFields}
                 <input type="hidden" name="device" value={d.id} />
                 <button type="submit" className="sa-button sa-button--outline" aria-label={`Remove ${d.name}`}>

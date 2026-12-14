@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { IconAddSquare, IconMoreVertical, IconShareApple } from "../../icons/icons";
+import { safeAction } from "../../hooks/safeUrl";
 
 export interface HomeScreenCardProps {
   /** The app's name: "Campfire". */
@@ -193,7 +194,7 @@ function NotNow({ action, onDismiss, onHide }: { action?: string; onDismiss?: ()
     );
   }
   return (
-    <form method="post" action={action}>
+    <form method="post" action={safeAction(action)}>
       <button type="submit" className="sa-button sa-button--outline">
         Not Now
       </button>

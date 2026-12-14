@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { IconClose, IconError, IconInfo, IconSuccess } from "../../icons/icons";
+import { safeHref } from "../../hooks/safeUrl";
 
 export type ToastTone = "success" | "error" | "info";
 
@@ -124,5 +125,53 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         </div>
       </div>
     </ToastContext.Provider>
+  );
+}
+
+export interface StaticToastProps {
+  tone?: ToastTone;
+  /** What happened and what to do next: "Meeting saved. Everyone subscribed will see it within an hour." */
+  message: ReactNode;
+  /** Close is a link back to the same page without the message, such as the page's own address. */
+  closeHref: string;
+}
+
+/**
+ * A toast the server puts on the page, for apps with no page scripts: after
+ * a form posts, redirect back with the message and render this once. It
+ * sits where ToastProvider's toasts sit, above the floating PhoneTabs on a
+ * phone, and is announced the same way. With no script it can't time out,
+ * so Close is a link back to the page without the message.
+ *
+ * ```html
+ * <div class="sa-toasts">
+ *   <div class="sa-toasts__region" role="status" aria-live="polite">
+ *     <div class="sa-toast sa-toast--success">
+ *       <svg class="sa-toast__icon" aria-hidden="true">...</svg>
+ *       <p class="sa-toast__message"><span class="sa-visually-hidden">Done: </span>Meeting saved.</p>
+ *       <a class="sa-toast__close" href="/meetings/12" aria-label="Close message"><svg aria-hidden="true">...</svg></a>
+ *     </div>
+ *   </div>
+ * </div>
+ * ```
+ */
+export function StaticToast({ tone = "success", message, closeHref }: StaticToastProps) {
+  const Icon = icons[tone];
+  const region = tone === "error" ? { role: "alert" } : { role: "status", "aria-live": "polite" as const };
+  return (
+    <div className="sa-toasts">
+      <div className="sa-toasts__region" {...region}>
+        <div className={`sa-toast sa-toast--${tone}`}>
+          <Icon className="sa-toast__icon" size={22} />
+          <p className="sa-toast__message">
+            <span className="sa-visually-hidden">{words[tone]}: </span>
+            {message}
+          </p>
+          <a className="sa-toast__close" href={safeHref(closeHref)} aria-label="Close message">
+            <IconClose size={20} />
+          </a>
+        </div>
+      </div>
+    </div>
   );
 }

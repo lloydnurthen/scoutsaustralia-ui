@@ -57,3 +57,13 @@ export const OnPhoneOpen: Story = {
     if (button && getComputedStyle(button).display !== "none") button.click();
   },
 };
+
+const asForm = (open?: boolean) => (
+  <Filters label="Filter meetings" action="#meetings" clearHref="#meetings" activeCount={1} defaultOpen={open}>
+    <Select label="Group" name="group" options={[{ value: "committees", label: "National committees" }, { value: "teams", label: "Teams" }]} defaultValue="committees" />
+    <Select label="Committee or team" name="body" options={[{ value: "pc", label: "Program Committee" }, { value: "nyc", label: "Youth Council" }]} />
+  </Filters>
+);
+/** For apps with no page scripts: the fields are a GET form with Show Results, and the server filters. */
+export const AsAForm: Story = { name: "As a form, no scripts", render: () => asForm() };
+export const AsAFormOnPhone: Story = { name: "As a form, on phone, open", globals: { viewport: { value: "phone" } }, render: () => asForm(true) };
