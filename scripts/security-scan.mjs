@@ -74,7 +74,9 @@ const SECRET_TEXT = [
 ];
 
 const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: root, encoding: "utf8" }));
-const files = packed[0]?.files.map((f) => f.path) ?? [];
+// npm 10 answers with a list, npm 12 with an object keyed by package name.
+const packInfo = Array.isArray(packed) ? packed[0] : Object.values(packed)[0];
+const files = packInfo?.files?.map((f) => f.path) ?? [];
 if (files.length === 0) problems.push("npm pack lists no files: run npm run build first");
 
 for (const path of files) {

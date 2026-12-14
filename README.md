@@ -80,7 +80,7 @@ npm run build-storybook  # static site in storybook-static/
 npm run a11y             # WCAG 2.2 AA check of every story, in Chromium
 ```
 
-Every pull request runs all of these, plus the security checks below. A merge to `main` publishes Storybook as a public static site on GitHub Pages, and publishes a new release to npm when the version number has gone up (see [Releasing](CONTRIBUTING.md#releasing)).
+Every pull request runs all of these, plus the security checks below. A merge to `main` publishes Storybook as a public static site on GitHub Pages, and publishes a new release to npm whenever the package itself has changed (see [Releasing](CONTRIBUTING.md#releasing)).
 
 ## Accessibility checks
 
