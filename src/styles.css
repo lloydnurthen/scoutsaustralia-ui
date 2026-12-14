@@ -19,7 +19,7 @@
 @import "./components/Form/Form.css";
 @import "./components/TopBar/TopBar.css";
 @import "./components/PhoneTabs/PhoneTabs.css";
-@import "./components/AccountPanel/AccountPanel.css";
+@import "./components/AccountMenu/AccountMenu.css";
 @import "./components/ManageMenu/ManageMenu.css";
 @import "./components/ActionMenu/ActionMenu.css";
 @import "./components/Dialog/Dialog.css";
@@ -27,6 +27,8 @@
 @import "./components/Skeleton/Skeleton.css";
 @import "./components/Progress/Progress.css";
 @import "./components/Pill/Pill.css";
+@import "./components/Tag/Tag.css";
+@import "./components/SegmentedSwitch/SegmentedSwitch.css";
 @import "./components/Avatar/Avatar.css";
 @import "./components/PersonChip/PersonChip.css";
 @import "./components/Filters/Filters.css";

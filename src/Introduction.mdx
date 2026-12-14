@@ -18,6 +18,22 @@ These are the shared parts for Scout apps such as Campfire, the National Directo
 - WCAG 2.2 AA: 4.5:1 for text, 3:1 for control edges, focus rings and icons.
 - Phone first, with tap targets at least 48px tall.
 - Australian English and plain language. Made-up names in every example.
+- **Works with no page scripts.** Some apps, such as server-rendered pages with a strict Content Security Policy, block scripts. Every part works from its HTML alone: links, forms, and details and summary for anything that opens. React only adds to that, such as closing a menu with Escape.
+- **Shows its markup.** Every docs page has a Markup section with the exact HTML the part renders, so any app can copy it.
+- **Tokens only**, with BEM class names that start with `sa-`.
+
+## The app shell
+
+Put `viewport-fit=cover` in the page's viewport meta tag, `sa-has-phonetabs` on the body, and `id="main"` on the main content:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<body class="sa-has-phonetabs">
+  <!-- TopBar: skip link, logo, menu, account -->
+  <main id="main">…</main>
+  <!-- footer, then PhoneTabs -->
+</body>
+```
 
 ## Using it in an app
 

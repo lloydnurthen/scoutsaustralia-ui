@@ -28,7 +28,11 @@ Before raising a new component, check [Storybook](https://lloydnurthen.github.io
 
 ## Pull requests
 
-Each pull request closes its issue: write `Closes #12` in the description. The template lists the checks every component must pass: tokens only, a story for every state, WCAG 2.2 AA, phone width and desktop, and plain Australian English. See the README for how to run Storybook and the checks.
+Each pull request closes its issue: write `Closes #12` in the description. The template lists the checks every component must pass: tokens only, a story for every state, WCAG 2.2 AA, phone width and desktop, and plain Australian English.
+
+Every part must also work with no page scripts: use links, forms, and details and summary, and let React only add to them. The Markup section on each docs page shows the HTML it renders. `npm run no-js` opens the app shell with scripts turned off and checks it.
+
+See the README for how to run Storybook and the checks.
 
 ## Releasing
 

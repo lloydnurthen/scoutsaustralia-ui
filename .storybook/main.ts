@@ -4,6 +4,7 @@ const config: StorybookConfig = {
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y", "storybook-addon-pseudo-states"],
   framework: { name: "@storybook/react-vite", options: {} },
+  staticDirs: ["./public"],
   core: { disableTelemetry: true },
 };
 

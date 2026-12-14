@@ -45,6 +45,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "npm run tokens && storybook build -o storybook-static",
     "a11y": "node scripts/a11y-storybook.mjs storybook-static",
+    "no-js": "node scripts/no-js.mjs",
     "check": "npm run tokens:check && npm run typecheck && npm test && npm run build"
   },
   "peerDependencies": {

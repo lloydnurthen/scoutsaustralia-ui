@@ -2,11 +2,13 @@ import type { Preview } from "@storybook/react-vite";
 import "../src/styles.css";
 import "./preview.css";
 import { tokens } from "../src/tokens/tokens";
+import { DocsPage } from "./DocsPage";
 
 const preview: Preview = {
   parameters: {
     layout: "padded",
     controls: { expanded: true },
+    docs: { page: DocsPage },
     a11y: {
       // Check against WCAG 2.2 AA. Any violation fails the build check.
       options: {

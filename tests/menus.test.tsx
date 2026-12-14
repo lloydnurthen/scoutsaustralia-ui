@@ -1,90 +1,140 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { AccountPanel } from "../src/components/AccountPanel/AccountPanel";
+import { AccountMenu } from "../src/components/AccountMenu/AccountMenu";
 import { ActionMenu } from "../src/components/ActionMenu/ActionMenu";
 import { ManageMenu } from "../src/components/ManageMenu/ManageMenu";
 import { PhoneTabs } from "../src/components/PhoneTabs/PhoneTabs";
+import { SegmentedSwitch } from "../src/components/SegmentedSwitch/SegmentedSwitch";
+import { Tag } from "../src/components/Tag/Tag";
 import { TopBar } from "../src/components/TopBar/TopBar";
 import { IconCalendar } from "../src/icons/icons";
 import { axeViolations } from "./axe";
 
-const nav = [
-  { label: "Events", href: "#events", current: true, icon: IconCalendar },
-  { label: "Manage", href: "#manage" },
+const items = [
+  { key: "events", label: "Events", href: "#events", icon: IconCalendar },
+  { key: "manage", label: "Manage", href: "#manage" },
 ];
+const account = {
+  name: "Jordan Ellis",
+  email: "jordan.ellis@example.org",
+  links: [{ href: "#profile", title: "My profile", detail: "Your details and Scout Group" }],
+  signOutAction: "/sign-out",
+};
 
 describe("TopBar", () => {
-  it("links home with the app name first, marks the current page and has no axe problems", async () => {
-    const { container } = render(<TopBar appName="Campfire" nav={nav} account={{ name: "Jordan Ellis", initials: "JE" }} />);
+  it("starts with a skip link, links home, marks the current page and has no axe problems", async () => {
+    const { container } = render(<TopBar appName="Campfire" items={items} current="events" account={account} />);
+    const links = container.querySelectorAll("a, summary");
+    expect(links[0]).toHaveTextContent("Skip to content");
+    expect(links[0]).toHaveAttribute("href", "#main");
     expect(screen.getByRole("link", { name: "Campfire, Scouts Australia, home" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "Events" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "Manage" })).not.toHaveAttribute("aria-current");
-    const account = screen.getByRole("button", { name: "JE, your account, Jordan Ellis" });
-    expect(account).toHaveAttribute("aria-haspopup", "dialog");
-    expect(account).toHaveAttribute("aria-expanded", "false");
-    expect(container.querySelector("img")).toHaveAttribute("alt", "");
+    const nav = screen.getByRole("navigation", { name: "Main" });
+    expect(within(nav).getByRole("link", { name: "Events" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "Manage" })).not.toHaveAttribute("aria-current");
+    expect(container.querySelector("header")).not.toBeNull();
+    expect(container.querySelector(".sa-topbar__logo")).toHaveAttribute("alt", "");
     expect(await axeViolations(container)).toEqual([]);
   });
-  it("shows Sign In when signed out", () => {
+  it("shows Sign In as a plain link when signed out", () => {
     render(<TopBar appName="Campfire" account={null} signInHref="/sign-in" />);
     expect(screen.getByRole("link", { name: "Sign In" })).toHaveAttribute("href", "/sign-in");
+    expect(document.querySelector("details")).toBeNull();
+  });
+});
+
+describe("AccountMenu", () => {
+  it("is a details disclosure with a labelled summary, links and a Sign Out form", async () => {
+    const { container } = render(<AccountMenu {...account} />);
+    const details = container.querySelector("details")!;
+    const summary = details.querySelector("summary")!;
+    expect(summary).toHaveAttribute("aria-label", "Your account, Jordan Ellis, JE");
+    expect(summary.querySelector(".sa-avatar__initials")).toHaveTextContent("JE");
+    const form = details.querySelector("form")!;
+    expect(form).toHaveAttribute("method", "post");
+    expect(form).toHaveAttribute("action", "/sign-out");
+    expect(within(form).getByRole("button", { name: "Sign Out" })).toHaveAttribute("type", "submit");
+    details.open = true;
+    expect(screen.getByRole("link", { name: /My profile/ })).toHaveAttribute("href", "#profile");
+    expect(await axeViolations(container)).toEqual([]);
+  });
+  it("closes on Escape and returns focus to the button", () => {
+    const { container } = render(<AccountMenu {...account} />);
+    const details = container.querySelector("details")!;
+    details.open = true;
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(details.open).toBe(false);
+    expect(details.querySelector("summary")).toHaveFocus();
+  });
+  it("closes on a tap outside", () => {
+    const { container } = render(
+      <div>
+        <p>Outside</p>
+        <AccountMenu {...account} />
+      </div>,
+    );
+    const details = container.querySelector("details")!;
+    details.open = true;
+    fireEvent.pointerDown(screen.getByText("Outside"));
+    expect(details.open).toBe(false);
+  });
+  it("ignores a photo that isn't https", () => {
+    const { container } = render(<AccountMenu {...account} photoUrl="http://photos.example.org/a.jpg" />);
+    expect(container.querySelector("img")).toBeNull();
+  });
+  it("shows an https photo with no referrer", () => {
+    const { container } = render(<AccountMenu {...account} photoUrl="https://photos.example.org/a.jpg" />);
+    const img = container.querySelector("summary img")!;
+    expect(img).toHaveAttribute("alt", "");
+    expect(img).toHaveAttribute("referrerpolicy", "no-referrer");
   });
 });
 
 describe("PhoneTabs", () => {
   it("is a navigation of links with the current tab marked", async () => {
-    const { container } = render(<PhoneTabs items={nav} />);
+    const { container } = render(<PhoneTabs items={items} current="events" />);
     const tabs = screen.getByRole("navigation", { name: "Main" });
     expect(within(tabs).getByRole("link", { name: "Events" })).toHaveAttribute("aria-current", "page");
     expect(await axeViolations(container)).toEqual([]);
   });
+  it("reads out a count", () => {
+    render(<PhoneTabs items={items} current="events" badge={{ manage: 3 }} />);
+    expect(screen.getByRole("link", { name: /Manage.*3 new/ })).toBeInTheDocument();
+  });
+  it("turns the fifth tab into More with six or more places", () => {
+    const six = ["a", "b", "c", "d", "e", "f"].map((key) => ({ key, label: key.toUpperCase(), href: `#${key}` }));
+    render(<PhoneTabs items={six} current="f" moreHref="/more" />);
+    const links = within(screen.getByRole("navigation")).getAllByRole("link");
+    expect(links).toHaveLength(5);
+    expect(links[4]).toHaveTextContent("More");
+    expect(links[4]).toHaveAttribute("href", "/more");
+    expect(links[4]).toHaveAttribute("aria-current", "page");
+  });
 });
 
-function PanelHarness({ onSignOut = () => {} }: { onSignOut?: () => void }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button type="button" onClick={() => setOpen(true)}>
-        JE
-      </button>
-      <AccountPanel
-        open={open}
-        onClose={() => setOpen(false)}
-        name="Jordan Ellis"
-        email="jordan.ellis@example.org"
-        initials="JE"
-        links={[{ label: "My profile", description: "Your details", href: "#profile" }]}
-        onSignOut={onSignOut}
-      />
-    </>
-  );
-}
-
-describe("AccountPanel", () => {
-  it("opens as a labelled modal dialog with focus on Close, and Escape returns focus", async () => {
-    const { container } = render(<PanelHarness />);
-    const opener = screen.getByRole("button", { name: "JE" });
-    opener.focus();
-    fireEvent.click(opener);
-    const dialog = screen.getByRole("dialog", { name: "Jordan Ellis" });
-    expect(dialog).toHaveAttribute("aria-modal", "true");
-    expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
-    expect(await axeViolations(container)).toEqual([]);
-    fireEvent.keyDown(dialog, { key: "Escape" });
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect(opener).toHaveFocus();
+describe("Tag", () => {
+  it("shows its words, with an optional fuller label for screen readers", () => {
+    const { container } = render(<Tag tone="success" srLabel="Status: approved">Approved</Tag>);
+    expect(container.firstChild).toHaveClass("sa-tag", "sa-tag--success");
+    expect(screen.getByText("Status: approved")).toHaveClass("sa-visually-hidden");
   });
-  it("keeps Tab inside the panel", () => {
-    render(<PanelHarness />);
-    fireEvent.click(screen.getByRole("button", { name: "JE" }));
-    const dialog = screen.getByRole("dialog");
-    const signOut = screen.getByRole("button", { name: "Sign Out" });
-    signOut.focus();
-    fireEvent.keyDown(dialog, { key: "Tab" });
-    expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
-    fireEvent.keyDown(dialog, { key: "Tab", shiftKey: true });
-    expect(signOut).toHaveFocus();
+});
+
+describe("SegmentedSwitch", () => {
+  it("is a labelled nav of links, never a tab list", async () => {
+    const { container } = render(
+      <SegmentedSwitch
+        label="Events to show"
+        current="past"
+        options={[
+          { key: "upcoming", label: "Upcoming", href: "?view=upcoming" },
+          { key: "past", label: "Past", href: "?view=past" },
+        ]}
+      />,
+    );
+    const nav = screen.getByRole("navigation", { name: "Events to show" });
+    expect(within(nav).getByRole("link", { name: "Past" })).toHaveAttribute("aria-current", "page");
+    expect(screen.queryByRole("tablist")).toBeNull();
+    expect(await axeViolations(container)).toEqual([]);
   });
 });
 

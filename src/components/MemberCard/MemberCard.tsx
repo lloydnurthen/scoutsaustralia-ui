@@ -30,7 +30,7 @@ export function MemberCard({ name, photo, section, role, group, level = 3, href,
   const H = level === 2 ? "h2" : "h3";
   return (
     <article className={["sa-member", href && "sa-member--link"].filter(Boolean).join(" ")}>
-      <Avatar name={name} src={photo} size="large" decorative />
+      <Avatar name={name} photoUrl={photo} size={64} decorative />
       <div className="sa-member__main">
         <H className="sa-member__name">{href ? <a href={href}>{name}</a> : name}</H>
         {role ? <p className="sa-member__role">{role}</p> : null}

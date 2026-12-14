@@ -1,0 +1,22 @@
+/* Tag: a small, square-cornered label. Every pair is at least 4.5:1. */
+.sa-tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 2px var(--sa-space-2);
+  border-radius: var(--sa-radius-small);
+  font-family: var(--sa-font-sans);
+  font-size: var(--sa-text-sm);
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: middle;
+}
+.sa-tag--success { background: var(--sa-success-bg); color: var(--sa-success-text); }
+.sa-tag--warning { background: var(--sa-warning-bg); color: var(--sa-warning-text); }
+.sa-tag--info { background: var(--sa-info-bg); color: var(--sa-navy); }
+.sa-tag--amber { background: var(--sa-amber-bg); color: var(--sa-amber-text); }
+.sa-tag--danger { background: var(--sa-error-bg); color: var(--sa-error-text); }
+.sa-tag--neutral { background: var(--sa-neutral-bg); color: var(--sa-text); }

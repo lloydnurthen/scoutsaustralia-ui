@@ -245,3 +245,33 @@ describe("components only use tokens", () => {
     expect(text).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
   });
 });
+
+describe("Shell colour pairs meet WCAG 2.2 AA", () => {
+  const tags: [string, string, string][] = [
+    ["success", c["sa-success-text"], c["sa-success-bg"]],
+    ["warning", c["sa-warning-text"], c["sa-warning-bg"]],
+    ["info", c["sa-navy"], c["sa-info-bg"]],
+    ["amber", c["sa-amber-text"], c["sa-amber-bg"]],
+    ["danger", c["sa-error-text"], c["sa-error-bg"]],
+    ["neutral", c["sa-text"], c["sa-neutral-bg"]],
+  ];
+  for (const [tone, text, bg] of tags) {
+    it(`Tag ${tone}: words 4.5:1`, () => expect(contrast(text, bg)).toBeGreaterThanOrEqual(4.5));
+  }
+  it("account initials: navy on yellow 4.5:1", () => expect(contrast(c["sa-navy"], c["sa-yellow"])).toBeGreaterThanOrEqual(4.5));
+  it("TopBar: yellow current bar and white words on navy", () => {
+    expect(contrast(c["sa-yellow"], c["sa-navy"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-on-navy"], c["sa-navy"])).toBeGreaterThanOrEqual(4.5);
+  });
+  it("PhoneTabs: words 4.5:1, current bar and count 3:1", () => {
+    expect(contrast(c["sa-text"], c["sa-surface"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-hover"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-blue"], c["sa-surface"])).toBeGreaterThanOrEqual(3);
+    expect(contrast(c["sa-on-navy"], c["sa-navy"])).toBeGreaterThanOrEqual(4.5);
+  });
+  it("SegmentedSwitch: words 4.5:1 on the track, hover and the current pill", () => {
+    expect(contrast(c["sa-navy"], c["sa-tonal"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-navy"], c["sa-tonal-hover"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c["sa-on-navy"], c["sa-navy"])).toBeGreaterThanOrEqual(4.5);
+  });
+});

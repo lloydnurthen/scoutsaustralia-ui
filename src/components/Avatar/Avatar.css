@@ -1,18 +1,20 @@
-/* Avatar: a round photo, or initials on sa-tonal. */
+/* Avatar: initials underneath, the photo on top. Every value is a token. */
 .sa-avatar {
   box-sizing: border-box;
+  position: relative;
   display: inline-grid;
   place-items: center;
   flex: none;
+  overflow: hidden;
   border-radius: 50%;
   background: var(--sa-tonal);
   color: var(--sa-navy);
   font-family: var(--sa-font-sans);
   font-weight: 900;
   line-height: 1;
-  object-fit: cover;
-  overflow: hidden;
 }
-.sa-avatar--small { width: 32px; height: 32px; font-size: var(--sa-text-xs); }
-.sa-avatar--medium { width: var(--sa-touch); height: var(--sa-touch); font-size: var(--sa-text-md); }
-.sa-avatar--large { width: 72px; height: 72px; font-size: var(--sa-text-xl); }
+.sa-avatar--account { background: var(--sa-yellow); }
+.sa-avatar--32 { width: 32px; height: 32px; font-size: var(--sa-text-xs); }
+.sa-avatar--48 { width: var(--sa-touch); height: var(--sa-touch); font-size: var(--sa-text-md); }
+.sa-avatar--64 { width: 64px; height: 64px; font-size: var(--sa-text-lg); }
+.sa-avatar__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
