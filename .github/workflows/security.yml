@@ -1,0 +1,75 @@
+name: Security checks
+
+# Runs on every pull request, on main, and once a week so new advisories
+# against packages we already use are caught even when nobody is changing code.
+#   - CodeQL reads the TypeScript and the workflow files for security bugs.
+#   - npm audit fails on any high or critical advisory.
+#   - Dependency review fails a pull request that adds a package with a known
+#     high or critical advisory.
+#   - npm run security fails on risky code patterns and on secrets in the
+#     package that would go to npm.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 19 * * 0" # Monday 6.17 am in Sydney (summer time)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  codeql:
+    name: CodeQL
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # to show findings under Security, Code scanning
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: /language:${{ matrix.language }}
+
+  audit:
+    name: Packages and code patterns
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: No high or critical advisories in any package
+        run: npm audit --audit-level=high
+      - name: Package signatures match the npm registry
+        run: npm audit signatures
+      - name: Build the package
+        run: npm run build
+      - name: No risky code patterns, and nothing secret in the npm package
+        run: npm run security
+
+  dependency-review:
+    name: New packages
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # to leave a summary comment when something fails
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: on-failure

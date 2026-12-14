@@ -34,6 +34,12 @@ Every part must also work with no page scripts: use links, forms, and details an
 
 Every pull request shows screenshots of what changed, at phone and computer width, in light and dark mode. Run `node scripts/pr-screenshots.mjs <pr number> <story id> ...` after `npm run build-storybook`, commit the files it saves in docs/pr-screenshots, and show them in the Screenshots section of the description.
 
+Every pull request also runs the security checks (CodeQL, `npm audit`, dependency review and `npm run security`). Don't add a package without asking first. Dependabot's weekly update pull requests run the same checks and are merged once they pass.
+
+If you work with Claude Code or another coding agent, it reads [AGENTS.md](AGENTS.md), which sets out these rules. When a rule changes, change it there too.
+
+Found a security problem? Don't raise a public issue: see [SECURITY.md](SECURITY.md).
+
 See the README for how to run Storybook and the checks.
 
 ## Releasing

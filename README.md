@@ -75,12 +75,12 @@ Found a problem, or need a part we don't have? Raise an issue on GitHub. [CONTRI
 ```sh
 npm install
 npm run storybook        # http://localhost:6006
-npm run check            # tokens, types, tests and package build
+npm run check            # tokens, types, tests, package build and security scan
 npm run build-storybook  # static site in storybook-static/
 npm run a11y             # WCAG 2.2 AA check of every story, in Chromium
 ```
 
-Every pull request runs all of these. A merge to `main` publishes Storybook as a public static site on GitHub Pages, and publishes a new release to npm when the version number has gone up (see [Releasing](CONTRIBUTING.md#releasing)).
+Every pull request runs all of these, plus the security checks below. A merge to `main` publishes Storybook as a public static site on GitHub Pages, and publishes a new release to npm when the version number has gone up (see [Releasing](CONTRIBUTING.md#releasing)).
 
 ## Accessibility checks
 
@@ -91,6 +91,14 @@ Each component is checked three ways:
 3. **The built Storybook** (`scripts/a11y-storybook.mjs`): axe runs on every story in a real browser at 360px and 1280px, including colour contrast. It also fails if the page scrolls sideways or Nunito Sans doesn't load.
 
 The Accessibility panel in Storybook shows the same axe results while you work.
+
+## Security checks
+
+Every pull request, every merge to `main` and a weekly run check the code with GitHub CodeQL, fail on any high or critical advisory in our packages (`npm audit` and dependency review), and run `npm run security`, which fails on HTML strings, running strings as code, inline scripts, `javascript:` addresses and anything secret in the npm package. Dependabot opens a pull request each Monday when a package or GitHub Action has a newer version. [SECURITY.md](SECURITY.md) says how to report a security problem privately.
+
+## Working with Claude Code
+
+[AGENTS.md](AGENTS.md) holds the library's rules for coding agents, and [CLAUDE.md](CLAUDE.md) points Claude Code to it. Keep it up to date when a rule changes.
 
 ## Rules
 
