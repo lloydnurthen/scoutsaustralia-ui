@@ -2,7 +2,7 @@ import { useRef } from "react";
 import type { ComponentType } from "react";
 import logo from "../../brand/sa-horizontal-full-colour-reversed.png";
 import { useDetailsMenu } from "../../hooks/useDetailsMenu";
-import { IconChevronDown } from "../../icons/icons";
+import { IconBell, IconChevronDown } from "../../icons/icons";
 import type { IconProps } from "../../icons/icons";
 import { AccountMenu } from "../AccountMenu/AccountMenu";
 import type { AccountMenuProps } from "../AccountMenu/AccountMenu";
@@ -79,6 +79,20 @@ export interface TopBarProps {
   mainId?: string;
   /** Swap the logo for a Branch logo. Defaults to the official national logo. */
   logoSrc?: string;
+  /**
+   * A bell beside the photo that opens your notifications page, with the
+   * number of new ones. Leave out for apps that don't send notifications.
+   */
+  notifications?: TopBarNotifications;
+}
+
+export interface TopBarNotifications {
+  /** Your notifications page: "/notifications". */
+  href: string;
+  /** New notifications since you last looked. Shows from 1; 100 or more shows as 99+. */
+  count?: number;
+  /** True when you're on the notifications page. */
+  current?: boolean;
 }
 
 /**
@@ -89,6 +103,10 @@ export interface TopBarProps {
  * Plain links and details disclosures only, so it works with no page
  * scripts. Under 768px the words move to PhoneTabs, the logo drops to 36px
  * tall and the app name may wrap onto two lines.
+ *
+ * Apps that send notifications can add a bell beside the photo. It opens
+ * your notifications page and shows how many are new; notification settings
+ * live in the account menu, not behind the bell.
  *
  * The rule for every Scout App: the words and tabs are places; the photo is
  * you. My profile, sign-in and email settings live only in the account menu.
@@ -119,6 +137,7 @@ export function TopBar({
   signInHref,
   mainId = "main",
   logoSrc = logo,
+  notifications,
 }: TopBarProps) {
   return (
     <header className="sa-topbar">
@@ -157,6 +176,7 @@ export function TopBar({
           </nav>
         ) : null}
         <div className="sa-topbar__end">
+          {notifications && account ? <Bell {...notifications} /> : null}
           {account ? (
             <AccountMenu {...account} />
           ) : signInHref ? (
@@ -167,5 +187,20 @@ export function TopBar({
         </div>
       </div>
     </header>
+  );
+}
+
+function Bell({ href, count = 0, current }: TopBarNotifications) {
+  const shown = count > 99 ? "99+" : String(count);
+  const label = count > 0 ? `Notifications, ${shown} new` : "Notifications";
+  return (
+    <a className="sa-topbar__bell" href={href} aria-label={label} title="Notifications" aria-current={current ? "page" : undefined}>
+      <IconBell size={24} />
+      {count > 0 ? (
+        <span className="sa-topbar__bell-count" aria-hidden="true">
+          {shown}
+        </span>
+      ) : null}
+    </a>
   );
 }

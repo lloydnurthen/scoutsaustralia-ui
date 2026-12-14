@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PlaceList } from "./PlaceList";
+import { IconBell, IconCalendar, IconDownload, IconUser } from "../../icons/icons";
 
 const meta = {
   title: "Navigation/PlaceList",
@@ -52,3 +53,25 @@ export const Grouped: Story = {
 };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["a[href='#terms']"] } } };
 export const OnPhone: Story = { globals: { viewport: { value: "phone" } } };
+
+const settings = {
+  label: "Settings",
+  groups: [
+    {
+      label: "Your account",
+      places: [
+        { key: "profile", href: "#profile", label: "My profile", icon: IconUser, value: "Jordan Ellis" },
+        { key: "notifications", href: "#notifications", label: "Notifications", icon: IconBell, value: "Push and email" },
+      ],
+    },
+    {
+      label: "Calendar",
+      places: [
+        { key: "summary", href: "#summary", label: "Daily summary", icon: IconCalendar, value: "7:00 am" },
+        { key: "export", href: "#export", label: "Download my events", icon: IconDownload },
+      ],
+    },
+  ],
+};
+export const SettingsList: Story = { name: "Settings, with icons and values", args: settings };
+export const SettingsListOnPhone: Story = { name: "Settings on phone", args: settings, globals: { viewport: { value: "phone" } } };

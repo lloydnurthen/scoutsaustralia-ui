@@ -6,7 +6,7 @@ export interface ToolbarProps {
   views?: ReactNode;
   /** Buttons, ButtonLinks and LinkMenus, at most three. Put several downloads in one LinkMenu. */
   children?: ReactNode;
-  /** A Filters part. On a phone its button shares the row with the actions; on a computer its fields sit underneath. */
+  /** A Filters part. On a phone its button gets its own row under the actions, so its fields open straight underneath it; on a computer the fields sit underneath. */
   filters?: ReactNode;
 }
 
@@ -28,7 +28,7 @@ export interface ToolbarProps {
  * ```
  */
 export function Toolbar({ views, children, filters }: ToolbarProps) {
-  const cells = Children.toArray(children).length + (filters ? 1 : 0);
+  const cells = Children.toArray(children).length;
   const style = { "--sa-toolbar-cols": Math.max(1, Math.min(cells, 2)) } as CSSProperties;
   return (
     <div className="sa-toolbar" style={style}>

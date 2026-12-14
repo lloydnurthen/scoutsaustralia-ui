@@ -20,6 +20,11 @@ import HelpCircleIcon from "@hugeicons/core-free-icons/HelpCircleIcon";
 import SlidersHorizontalIcon from "@hugeicons/core-free-icons/SlidersHorizontalIcon";
 import MoreHorizontalIcon from "@hugeicons/core-free-icons/MoreHorizontalIcon";
 import Download04Icon from "@hugeicons/core-free-icons/Download04Icon";
+import AddSquareIcon from "@hugeicons/core-free-icons/AddSquareIcon";
+import MoreVerticalIcon from "@hugeicons/core-free-icons/MoreVerticalIcon";
+import Notification01Icon from "@hugeicons/core-free-icons/Notification01Icon";
+import SmartPhone01Icon from "@hugeicons/core-free-icons/SmartPhone01Icon";
+import Delete02Icon from "@hugeicons/core-free-icons/Delete02Icon";
 
 /**
  * Line icons from the Hugeicons free set (MIT licence), chosen by Lloyd on
@@ -149,3 +154,28 @@ export const IconMore = makeIcon("IconMore", draw(MoreHorizontalIcon));
 
 /** An arrow down into a tray: download a file. */
 export const IconDownload = makeIcon("IconDownload", draw(Download04Icon));
+
+/** A box with an arrow out of the top: Share on iPhone and iPad. Drawn to match Apple's Share button, so the steps point at what people see. */
+export const IconShareApple = makeIcon(
+  "IconShareApple",
+  <>
+    <path d="M12 3v12" />
+    <path d="M8 7l4-4 4 4" />
+    <path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" />
+  </>,
+);
+
+/** A plus in a rounded square: Add to Home Screen. */
+export const IconAddSquare = makeIcon("IconAddSquare", draw(AddSquareIcon));
+
+/** Three dots stacked: the browser menu on Android. */
+export const IconMoreVertical = makeIcon("IconMoreVertical", draw(MoreVerticalIcon));
+
+/** A bell: notifications. */
+export const IconBell = makeIcon("IconBell", draw(Notification01Icon));
+
+/** A phone: a device. */
+export const IconPhone = makeIcon("IconPhone", draw(SmartPhone01Icon));
+
+/** A bin: remove. */
+export const IconDelete = makeIcon("IconDelete", draw(Delete02Icon));

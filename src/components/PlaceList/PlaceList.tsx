@@ -1,4 +1,6 @@
+import type { ComponentType } from "react";
 import { IconChevronRight } from "../../icons/icons";
+import type { IconProps } from "../../icons/icons";
 
 export interface Place {
   key: string;
@@ -9,6 +11,10 @@ export interface Place {
   detail?: string;
   /** Things waiting there. Read out after the name. */
   count?: number;
+  /** A line icon in a soft blue circle, for settings lists. Use icons on every row of a group or none. */
+  icon?: ComponentType<IconProps>;
+  /** The current setting, shown on the right before the chevron: "AUD", "7:00 am". */
+  value?: string;
 }
 
 export interface PlaceGroup {
@@ -30,6 +36,9 @@ export interface PlaceListProps {
  * of a drop-down or side menu: the page a drop-down's tab goes to, an admin
  * area's landing page, and the More page. Plain links, so it works with no
  * page scripts. It never lists My profile or other things about you.
+ *
+ * It's also the list for a settings page, with an icon on each row and the
+ * current value on the right: "Default currency ... AUD".
  *
  * ```html
  * <nav class="sa-places" aria-label="Roles">
@@ -56,10 +65,16 @@ export function PlaceList({ label, groups, current }: PlaceListProps) {
             {group.places.map((place) => (
               <li key={place.key}>
                 <a href={place.href} aria-current={place.key === current ? "page" : undefined}>
+                  {place.icon ? (
+                    <span className="sa-places__icon">
+                      <place.icon size={20} />
+                    </span>
+                  ) : null}
                   <span className="sa-places__text">
                     <span className="sa-places__title">{place.label}</span>
                     {place.detail ? <span className="sa-places__detail">{place.detail}</span> : null}
                   </span>
+                  {place.value ? <span className="sa-places__value">{place.value}</span> : null}
                   {place.count ? (
                     <span className="sa-places__count">
                       {place.count}

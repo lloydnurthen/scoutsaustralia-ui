@@ -1,0 +1,36 @@
+/* NotificationList: the bell's page. One white card per notification, with
+   its own buttons. New ones have a yellow bar on the left. */
+.sa-inbox { display: flex; flex-direction: column; gap: var(--sa-space-3); margin: 0; padding: 0; list-style: none; font-family: var(--sa-font-sans); }
+.sa-inbox__item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sa-space-3);
+  padding: var(--sa-space-4);
+  background: var(--sa-surface);
+  border: 1px solid var(--sa-border);
+  border-radius: var(--sa-radius-control);
+  color: var(--sa-text);
+}
+.sa-inbox__item--unread { box-shadow: inset 4px 0 0 var(--sa-yellow); }
+.sa-inbox__item > .sa-avatar { flex: none; }
+.sa-inbox__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--sa-radius-pill);
+  background: var(--sa-tonal);
+  color: var(--sa-navy);
+}
+.sa-inbox__body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 2px; min-width: 0; }
+.sa-inbox__title { margin: 0; color: var(--sa-navy); font-size: var(--sa-text-base); font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.sa-inbox__title a { color: inherit; }
+.sa-inbox__title a:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; border-radius: 2px; }
+.sa-inbox__detail { margin: 0; font-size: var(--sa-text-md); line-height: 1.5; }
+.sa-inbox__when { white-space: nowrap; color: var(--sa-text); font-weight: 700; }
+.sa-inbox__actions { display: flex; flex-wrap: wrap; gap: var(--sa-space-2); margin-top: var(--sa-space-3); }
+.sa-inbox__actions > form { margin: 0; }
+.sa-inbox__empty { margin: 0; padding: var(--sa-space-6) 0; font-family: var(--sa-font-sans); color: var(--sa-text); text-align: center; }

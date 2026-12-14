@@ -57,11 +57,10 @@ describe("Filters", () => {
       </Filters>,
     );
     expect(screen.getByRole("region", { name: "Filter applications" })).toBeInTheDocument();
-    const toggle = screen.getByRole("button", { name: /^Filters/ });
+    const details = container.querySelector("details.sa-filters__drop") as HTMLDetailsElement;
+    const toggle = details.querySelector("summary")!;
     expect(toggle).toHaveTextContent("Filters(2 set)");
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    fireEvent.click(toggle);
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    details.open = true;
     fireEvent.click(screen.getByRole("button", { name: "Clear Filters" }));
     expect(onClear).toHaveBeenCalled();
     expect(screen.getByRole("status")).toHaveTextContent("18 applications");
