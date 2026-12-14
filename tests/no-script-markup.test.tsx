@@ -19,6 +19,8 @@ const parts: [string, ReactElement][] = [
   ["Button", <ui.Button>Save</ui.Button>],
   ["Button with href", <ui.Button {...({ href: "/next" } as object)}>Next</ui.Button>],
   ["ButtonLink", <ui.ButtonLink href="/next">Next</ui.ButtonLink>],
+  ["ButtonRow with a form button", <ui.ButtonRow><ui.ButtonLink href="/edit">Edit</ui.ButtonLink><form method="post" action="/cancel"><ui.Button variant="danger" type="submit">Cancel Booking</ui.Button></form></ui.ButtonRow>],
+  ["ButtonRow stacked", <ui.ButtonRow stack><ui.ButtonLink variant="primary" href="/join">Join</ui.ButtonLink><ui.ButtonLink href="/later">Later</ui.ButtonLink></ui.ButtonRow>],
   ["TextField", <ui.TextField label="Name" name="name" />],
   ["TextArea", <ui.TextArea label="Notes" name="notes" maxLength={100} />],
   ["TimeField", <ui.TimeField label="Start time" name="start" />],
@@ -71,6 +73,10 @@ describe("Every part works as server-rendered HTML", () => {
     expect(problems(renderToStaticMarkup(element))).toEqual([]);
   });
 
+  it("ButtonRow keeps a form button as a real POST, and stacks with a class", () => {
+    expect(renderToStaticMarkup(parts.find(([n]) => n === "ButtonRow with a form button")![1])).toMatch(/<div class="sa-button-row"><a [^>]*>Edit<\/a><form action="\/cancel" method="post"><button[^>]*type="submit"/);
+    expect(renderToStaticMarkup(parts.find(([n]) => n === "ButtonRow stacked")![1])).toMatch(/^<div class="sa-button-row sa-button-row--stack">/);
+  });
   it("ChoiceGroup defaults to radio buttons", () => {
     expect(renderToStaticMarkup(parts.find(([n]) => n === "ChoiceGroup with no type")![1])).toContain('type="radio"');
   });

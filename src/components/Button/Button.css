@@ -87,5 +87,14 @@
   .sa-button__spinner { animation: none; }
 }
 
-/* A row of buttons. */
-.sa-button-row { display: flex; flex-wrap: wrap; gap: var(--sa-space-2); margin-top: var(--sa-space-6); }
+/* A row of buttons. A button inside a form (a POST such as Sign Out or
+   Remove) lines up with the links beside it: the form adds no box of its own. */
+.sa-button-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sa-space-2); margin-top: var(--sa-space-6); }
+.sa-button-row > form { display: flex; margin: 0; }
+
+/* Stacked: full-width buttons one above the other, for cards. */
+.sa-button-row--stack { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.sa-button-row--stack > .sa-button,
+.sa-button-row--stack > form,
+.sa-button-row--stack > form > .sa-button { display: flex; width: 100%; }
+.sa-card__body > .sa-button-row:first-child { margin-top: 0; }

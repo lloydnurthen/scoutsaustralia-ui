@@ -74,7 +74,8 @@ export function Markup() {
       <h2 id="markup">Markup</h2>
       <p>
         The HTML this part renders on the server, before any script runs. It works from this markup alone, so a page
-        that blocks scripts can copy it. Add the library's styles.css.
+        that blocks scripts can copy it. Add the library's styles.css, and start every page with{" "}
+        <code>&lt;!DOCTYPE html&gt;</code>, or browsers use quirks mode and the spacing breaks.
       </p>
       <Source code={html} language="html" dark={false} />
     </>

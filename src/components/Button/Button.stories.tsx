@@ -178,6 +178,54 @@ export const Row: Story = {
   ),
 };
 
+/**
+ * An action that changes data sits in its own form POST, so it works with no
+ * scripts. The form adds no box, so its button lines up with the links.
+ */
+export const WithAFormButton: Story = {
+  name: "With a form button",
+  render: () => (
+    <ButtonRow>
+      <ButtonLink variant="secondary" href="#edit">
+        Edit Booking
+      </ButtonLink>
+      <form method="post" action="/bookings/hd-1042/cancel">
+        <Button variant="danger" type="submit">
+          Cancel Booking
+        </Button>
+      </form>
+      <ButtonLink variant="text" href="#back">
+        Back to Bookings
+      </ButtonLink>
+    </ButtonRow>
+  ),
+};
+
+/** The same row on a phone, where it wraps and every button stays 48px tall. */
+export const WithAFormButtonOnPhone: Story = {
+  name: "With a form button on phone",
+  globals: { viewport: { value: "phone" } },
+  render: WithAFormButton.render,
+};
+
+/** Stacked: full-width buttons one above the other, for cards. */
+export const Stacked: Story = {
+  render: () => (
+    <div style={{ maxWidth: "24rem" }}>
+      <ButtonRow stack>
+        <ButtonLink variant="primary" href="#join">
+          Join the Event
+        </ButtonLink>
+        <form method="post" action="/events/in-2207/save">
+          <Button variant="secondary" type="submit">
+            Save for Later
+          </Button>
+        </form>
+      </ButtonRow>
+    </div>
+  ),
+};
+
 function Navy({ children }: { children: ReactNode }) {
   return <div className="sb-navy">{children}</div>;
 }
