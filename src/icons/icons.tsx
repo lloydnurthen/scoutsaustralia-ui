@@ -94,3 +94,45 @@ export const IconSpinner = makeIcon(
     <path d="M21 12a9 9 0 0 0-9-9" />
   </>,
 );
+
+/** A magnifying glass: search. */
+export const IconSearch = makeIcon(
+  "IconSearch",
+  <>
+    <circle cx="11" cy="11" r="7" />
+    <path d="M20 20l-4-4" />
+  </>,
+);
+
+/** Two people: a team or a list of members. */
+export const IconPeople = makeIcon(
+  "IconPeople",
+  <>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+    <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" />
+    <path d="M18 14a6.5 6.5 0 0 1 3.5 6" />
+  </>,
+);
+
+/** A page with a folded corner and a line: a document or a list with nothing in it. */
+export const IconDocument = makeIcon(
+  "IconDocument",
+  <>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+    <path d="M14 3v5h5" />
+    <path d="M9 14h6" />
+  </>,
+);
+
+/** A cloud with a line through it: no connection. */
+export const IconOffline = makeIcon(
+  "IconOffline",
+  <>
+    <path d="M7 18h10a4 4 0 0 0 1.2-7.8A6 6 0 0 0 7.1 8.5 4.8 4.8 0 0 0 7 18z" />
+    <path d="M3 3l18 18" />
+  </>,
+);
+
+/** A chevron pointing right: this row opens something. */
+export const IconChevronRight = makeIcon("IconChevronRight", <path d="M9 6l6 6-6 6" />);

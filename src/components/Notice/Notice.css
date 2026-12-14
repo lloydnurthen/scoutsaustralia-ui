@@ -1,6 +1,7 @@
 /* Notice: a soft coloured box with an icon and a bold first line.
    Every value comes from a token in tokens.json. */
 .sa-notice {
+  box-sizing: border-box;
   display: flex;
   align-items: flex-start;
   gap: var(--sa-space-3);

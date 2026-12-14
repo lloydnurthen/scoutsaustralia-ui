@@ -10,3 +10,4 @@ body { font-family: var(--sa-font-sans); color: var(--sa-text); background: var(
 .sb-grid--navy th { color: var(--sa-on-navy); }
 .sb-navy { background: var(--sa-navy); border-radius: var(--sa-radius); padding: var(--sa-space-6); }
 .sb-navy .sa-button-row { margin-top: 0; }
+.sb-form { display: flex; flex-direction: column; gap: var(--sa-space-5); max-width: 28rem; }
