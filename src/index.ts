@@ -71,6 +71,8 @@ export type { SkeletonProps, LoadingProps } from "./components/Skeleton/Skeleton
 export { ProgressBar, StepList } from "./components/Progress/Progress";
 export type { ProgressBarProps, StepListProps, Step, StepState } from "./components/Progress/Progress";
 
+export { SectionBadge, sectionName, toSection } from "./components/SectionBadge/SectionBadge";
+export type { SectionBadgeProps, Section } from "./components/SectionBadge/SectionBadge";
 export { Tag } from "./components/Tag/Tag";
 export type { TagProps, TagTone } from "./components/Tag/Tag";
 export { SegmentedSwitch } from "./components/SegmentedSwitch/SegmentedSwitch";

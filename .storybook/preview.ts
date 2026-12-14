@@ -1,7 +1,6 @@
 import type { Preview } from "@storybook/react-vite";
 import "../src/styles.css";
 import "./preview.css";
-import { tokens } from "../src/tokens/tokens";
 import { DocsPage } from "./DocsPage";
 
 const preview: Preview = {
@@ -26,14 +25,38 @@ const preview: Preview = {
     },
     backgrounds: {
       options: {
-        page: { name: "Page (sa-page)", value: tokens.color["sa-page"] },
-        panel: { name: "Card (sa-panel)", value: tokens.color["sa-panel"] },
+        page: { name: "Page (sa-page)", value: "var(--sa-page)" },
+        panel: { name: "Card (sa-panel)", value: "var(--sa-panel)" },
       },
     },
   },
   initialGlobals: {
     backgrounds: { value: "page" },
+    theme: "system",
   },
+  globalTypes: {
+    theme: {
+      description: "Light or dark. System follows your computer's setting, as apps do.",
+      toolbar: {
+        title: "Theme",
+        icon: "mirror",
+        items: [
+          { value: "system", title: "System setting" },
+          { value: "light", title: "Light" },
+          { value: "dark", title: "Dark" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  decorators: [
+    (Story, context) => {
+      const theme = context.globals.theme as string | undefined;
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      else delete document.documentElement.dataset.theme;
+      return Story();
+    },
+  ],
 };
 
 export default preview;

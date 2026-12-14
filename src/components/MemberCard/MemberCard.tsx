@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { Avatar } from "../Avatar/Avatar";
+import { SectionBadge, toSection } from "../SectionBadge/SectionBadge";
 
 export interface MemberCardProps {
   name: string;
   /** A photo, used only with the member's consent. */
   photo?: string;
-  /** The full Section name: "Venturer Scouts", never "Venturers". */
+  /** The Section: "Venturer Scouts" or "venturers". A known Section shows as its badge; anything else as words. */
   section?: string;
   /** Their role: "Unit Leader", "Patrol Leader". */
   role?: string;
@@ -23,11 +24,11 @@ export interface MemberCardProps {
 
 /**
  * A member's name, avatar, role, Section and Group on a soft grey card.
- * The Section is written in full; a Section badge will sit here once the
- * badge colours are decided. Examples use made-up members only.
+ * The Section shows as its SectionBadge. Examples use made-up members only.
  */
 export function MemberCard({ name, photo, section, role, group, level = 3, href, status, actions }: MemberCardProps) {
   const H = level === 2 ? "h2" : "h3";
+  const sectionKey = section ? toSection(section) : undefined;
   return (
     <article className={["sa-member", href && "sa-member--link"].filter(Boolean).join(" ")}>
       <Avatar name={name} photoUrl={photo} size={64} decorative />
@@ -39,7 +40,7 @@ export function MemberCard({ name, photo, section, role, group, level = 3, href,
             {section ? (
               <div>
                 <dt>Section</dt>
-                <dd>{section}</dd>
+                <dd>{sectionKey ? <SectionBadge section={sectionKey} /> : section}</dd>
               </div>
             ) : null}
             {group ? (

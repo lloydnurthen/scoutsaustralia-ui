@@ -29,7 +29,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div style={{ background: "var(--sa-navy)", minHeight: "var(--sa-header-height)", display: "flex", alignItems: "center", justifyContent: "flex-end", padding: "0 16px" }}>
+      <div className="sa-topbar" style={{ minHeight: "var(--sa-header-height)", display: "flex", alignItems: "center", justifyContent: "flex-end", padding: "0 16px" }}>
         <Story />
       </div>
     ),
