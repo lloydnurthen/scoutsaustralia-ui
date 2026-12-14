@@ -17,7 +17,7 @@ import { extname, join, normalize } from "node:path";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { chromium } from "playwright";
-import { PhoneTabs, SegmentedSwitch, Tag, TopBar } from "../dist/index.js";
+import { Breadcrumbs, Footer, PhoneTabs, SegmentedSwitch, Tag, TopBar } from "../dist/index.js";
 
 const items = [
   { key: "events", label: "Events", href: "/events" },
@@ -47,6 +47,7 @@ function shell(signedIn) {
       h(
         "main",
         { id: "main", style: { padding: 16 } },
+        h(Breadcrumbs, { items: [{ label: "Home", href: "/" }, { label: "Wattle Creek Jamboree", href: "/jamboree" }] }),
         h("h1", null, "Events"),
         h(SegmentedSwitch, {
           label: "Events to show",
@@ -59,7 +60,7 @@ function shell(signedIn) {
         h("p", null, h(Tag, { tone: "success" }, "Approved")),
         h("div", { style: { height: 1200 } }),
       ),
-      h("footer", { id: "footer", style: { padding: 16 } }, "Footer"),
+      h(Footer, { links: [{ label: "Privacy", href: "/privacy" }], note: "Campfire is Scouts Australia's events platform." }),
       h(PhoneTabs, { items, current: "events", badge: { manage: 2 } }),
     ),
   );
@@ -118,7 +119,7 @@ for (const width of [360, 390]) {
   const tabs = await page.locator(".sa-phonetabs").boundingBox();
   if (!tabs || Math.round(tabs.y + tabs.height) !== 740) fail(`${width}px: PhoneTabs isn't fixed to the bottom of the screen`);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  const footer = await page.locator("#footer").boundingBox();
+  const footer = await page.locator(".sa-footer").boundingBox();
   const tabsAfter = await page.locator(".sa-phonetabs").boundingBox();
   if (!tabsAfter || Math.round(tabsAfter.y + tabsAfter.height) !== 740) fail(`${width}px: PhoneTabs moved when the page scrolled`);
   if (!footer || !tabsAfter || footer.y + footer.height > tabsAfter.y + 0.5) fail(`${width}px: the footer sits under PhoneTabs (footer ends ${footer?.y + footer?.height}, tabs start ${tabsAfter?.y})`);
