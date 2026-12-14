@@ -44,15 +44,16 @@ See the README for how to run Storybook and the checks.
 
 ## Releasing
 
-Merging to `main` doesn't release anything to npm by itself. A release happens when a pull request raises `version` in `package.json`, and that pull request is merged. The [Publish to npm](.github/workflows/publish.yml) workflow then checks and builds the package, publishes it to npm with trusted publishing (no npm token is kept anywhere), and tags the release on GitHub with notes made from the pull requests merged since the last one.
+Releases happen on their own, so npm never falls behind `main`. After every merge to `main`, the [Publish to npm](.github/workflows/publish.yml) workflow looks at what changed since the last release:
 
-To release:
+- **Something that goes into the package changed** (components, styles, tokens, icons, fonts or the build): it raises the version number, commits it to `main`, checks and builds the package, publishes it to npm with trusted publishing (no npm token is kept anywhere), and tags the release on GitHub with notes made from the merged pull requests.
+- **Only stories, tests, docs, CI or dev tools changed:** nothing is released.
 
-1. Open a pull request that changes only `version` in `package.json` and `package-lock.json` (run `npm version patch --no-git-tag-version`, or `minor`).
-2. Pick the number by what changed since the last release:
-   - **Last number** (`0.3.0` to `0.3.1`): fixes only, nothing an app needs to change.
-   - **Middle number** (`0.3.0` to `0.4.0`): new parts, or a change an app may need to adjust for. While we're on `0.x` this covers breaking changes too.
-   - **First number** (`1.0.0`): once the apps rely on it day to day, we move to `1.0.0` and from then on only the first number means a breaking change.
-3. Merge it once the checks pass. The release is on npm a few minutes later.
+It picks the number from the titles of the pull requests merged since the last release:
+
+- **Middle number** (`0.3.0` to `0.4.0`) when a title starts with "Add" (a new part) or mentions "breaking". While we're on `0.x`, this is also how a change an app may need to adjust for is marked, so put "breaking" in the title of such a pull request and explain what apps need to do.
+- **Last number** (`0.3.0` to `0.3.1`) for everything else: fixes and changes an app doesn't need to adjust for.
+
+To choose a number yourself (for example `1.0.0`, once the apps rely on it day to day), raise `version` in `package.json` and `package-lock.json` in a pull request (`npm version major --no-git-tag-version`). When it's merged, that exact version is published.
 
 npm only trusts `.github/workflows/publish.yml` in this repo. If the file is renamed or the repo moves to a Scouts Australia GitHub organisation, update the trusted publisher in the package's settings on npmjs.com first, or publishing will fail.

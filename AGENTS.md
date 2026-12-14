@@ -62,7 +62,7 @@ Every pull request:
 - Has a story for every state (default, hover, pressed, focus, disabled, loading, empty, error, long text, phone width) with made-up names.
 - Is squash merged once every check passes.
 
-Releases happen only when a pull request raises `version` in `package.json` (see Releasing in CONTRIBUTING.md).
+Releases happen on their own after each merge that changes the package (see Releasing in CONTRIBUTING.md). Start a pull request title with "Add" for a new part, and put "breaking" in it when apps need to change, so the right version number is picked. Don't raise `version` by hand unless asked.
 
 ## When you're not sure
 

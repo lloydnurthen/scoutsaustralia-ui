@@ -1,17 +1,22 @@
 name: Publish to npm
 
-# Publishes @scoutsaustralia/ui to npm whenever main has a version number
-# in package.json that npm doesn't have yet. To release, open a pull request
-# that raises "version" in package.json (see "Releasing" in CONTRIBUTING.md).
+# Releases @scoutsaustralia/ui to npm on its own, so npm never falls behind
+# main. On every push to main:
 #
-# Normal releases use npm trusted publishing: npm trusts this workflow file in
-# this repo, so no npm token is stored anywhere.
+# 1. If package.json has a version npm doesn't have yet (someone raised it
+#    by hand), that version is published.
+# 2. Otherwise, if anything that goes into the package has changed since the
+#    last release (components, styles, tokens, icons, fonts, the build), the
+#    version is raised automatically and published:
+#      - middle number (0.3.0 to 0.4.0) when a merged pull request's title
+#        starts with "Add" (a new part) or mentions "breaking";
+#      - last number (0.3.0 to 0.3.1) for everything else (fixes, changes).
+#    The new version number is committed back to main.
+# 3. Changes to stories, tests, docs, CI or dev tools alone don't release.
 #
-# The very first version is different, because npm only lets you set up
-# trusted publishing for a package that already exists. For that one time,
-# an NPM_TOKEN secret holding a stage-only token is used to send the first
-# version to npm's review queue, a maintainer approves it on npmjs.com,
-# and the token and secret are then deleted.
+# Publishing uses npm trusted publishing: npm trusts this workflow file in
+# this repo, so no npm token is stored anywhere. Each release is tagged
+# vX.Y.Z on GitHub with notes made from the merged pull requests.
 
 on:
   push:
@@ -29,10 +34,13 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # to tag the release and write its notes
+      contents: write # to commit the version number, tag and write notes
       id-token: write # npm trusted publishing
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:
@@ -40,19 +48,15 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
 
-      # Trusted publishing needs npm 11.5.1 or later, staged publishing 11.15.0.
+      # Trusted publishing needs npm 11.5.1 or later.
       - name: Use npm 12
         run: npm install -g npm@12
 
       - name: Work out what to do
         id: plan
-        env:
-          HAS_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
         run: |
           name=$(node -p "require('./package.json').name")
           version=$(node -p "require('./package.json').version")
-          echo "name=$name" >> "$GITHUB_OUTPUT"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
 
           # Versions npm already has, leaving out the placeholder npm shows
           # while a new package's first version waits for approval.
@@ -63,43 +67,78 @@ jobs:
               console.log(v.join(" "));
             });')
 
-          if [[ " $live " == *" $version "* ]]; then
-            action=skip
-            echo "::notice::$name $version is already on npm. Nothing to publish."
-          elif [[ -n "$live" ]]; then
-            action=publish
-          elif [[ "$HAS_TOKEN" == "true" && "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
-            action=stage
-          else
-            action=wait
-            echo "::notice::$name isn't on npm yet. The first version is sent by running this workflow by hand once the NPM_TOKEN secret is added."
+          if [[ -z "$live" ]]; then
+            echo "::error::$name isn't on npm yet, so trusted publishing can't be used."
+            exit 1
           fi
-          echo "action=$action" >> "$GITHUB_OUTPUT"
 
-      - if: steps.plan.outputs.action == 'publish' || steps.plan.outputs.action == 'stage'
+          if [[ " $live " != *" $version "* ]]; then
+            echo "Version $version was raised by hand. Publishing it."
+            echo "action=publish" >> "$GITHUB_OUTPUT"
+            echo "version=$version" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # The last release is the commit that set the version npm has now.
+          last=$(git log -n 1 --format=%H -G'"version": "'"$version"'"' -- package.json)
+          if [[ -z "$last" ]]; then
+            echo "::error::Can't find the commit that set version $version."
+            exit 1
+          fi
+
+          # Files that go into the package. Stories, tests and docs pages
+          # don't, and neither do package.json and the lock file on their own
+          # (Dependabot changes dev tools there every week).
+          changed=$(git diff --name-only "$last" HEAD -- \
+              src tokens scripts/build-css.mjs scripts/build-tokens.mjs \
+              tsup.config.ts tsconfig.build.json \
+            | grep -vE '\.(stories|test)\.(ts|tsx)$|\.mdx$' || true)
+          deps=$(git diff "$last" HEAD -- package.json \
+            | grep -E '^[-+][[:space:]]+"(dependencies|peerDependencies|exports|files|main|types|sideEffects)"' || true)
+
+          if [[ -z "$changed" && -z "$deps" ]]; then
+            echo "::notice::Nothing in the package has changed since $version. No release."
+            echo "action=none" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "Changed since $version:"
+          echo "$changed"
+
+          subjects=$(git log --format=%s "$last"..HEAD)
+          if grep -qiE '^Add |breaking' <<< "$subjects"; then bump=minor; else bump=patch; fi
+          next=$(npm version "$bump" --no-git-tag-version)
+          next=${next#v}
+          echo "Raising $version to $next ($bump)."
+          echo "action=bump" >> "$GITHUB_OUTPUT"
+          echo "version=$next" >> "$GITHUB_OUTPUT"
+
+      - if: steps.plan.outputs.action != 'none'
         run: npm ci
 
       - name: Check and build the package
-        if: steps.plan.outputs.action == 'publish' || steps.plan.outputs.action == 'stage'
+        if: steps.plan.outputs.action != 'none'
         run: npm run check
 
+      # Pushes made with the workflow's own token don't start other
+      # workflows, so this commit doesn't trigger another release.
+      - name: Commit the new version number to main
+        if: steps.plan.outputs.action == 'bump'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "Release $VERSION"
+          git push origin HEAD:main
+
       - name: Publish with trusted publishing
-        if: steps.plan.outputs.action == 'publish'
+        if: steps.plan.outputs.action != 'none'
         run: npm publish --provenance
 
-      - name: Send the first version to npm's review queue
-        if: steps.plan.outputs.action == 'stage'
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          npm stage publish
-          echo "::notice::Sent to npm for review. Approve it at https://www.npmjs.com under Staged Packages."
-
-      # Tags the commit and writes release notes from the merged pull
-      # requests. Also catches up on a version that was approved on npmjs.com
-      # after an earlier run.
       - name: Tag the release on GitHub
-        if: steps.plan.outputs.action == 'publish' || steps.plan.outputs.action == 'skip'
+        if: steps.plan.outputs.action != 'none'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: v${{ steps.plan.outputs.version }}
@@ -107,5 +146,5 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "$TAG is already released on GitHub."
           else
-            gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+            gh release create "$TAG" --target "$(git rev-parse HEAD)" --title "$TAG" --generate-notes
           fi
