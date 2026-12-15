@@ -48,10 +48,11 @@ export function formatHtml(html: string) {
 export function Markup() {
   const meta = useOf("meta") as unknown as {
     csfFile: { moduleExports: Record<string, unknown> };
-    preparedMeta?: { parameters?: { markup?: { head?: string } } };
+    preparedMeta?: { parameters?: { markup?: { head?: string; manifest?: string } } };
   };
   // Some parts, such as the TopBar, also need tags in the page's head.
   const head = meta.preparedMeta?.parameters?.markup?.head;
+  const manifest = meta.preparedMeta?.parameters?.markup?.manifest;
   // With no "of", "story" is the docs page's primary story: the first in the file.
   const primary = useOf("story") as unknown as { story: { moduleExport: unknown } };
   const { moduleExports } = meta.csfFile;
@@ -86,6 +87,15 @@ export function Markup() {
         <>
           <p>Put these in the page&apos;s head:</p>
           <Source code={head} language="html" dark={false} />
+          {manifest ? (
+            <>
+              <p>
+                And a web app manifest, <code>manifest.webmanifest</code>, with your app&apos;s name and icons. After
+                changing any of these, remove the app&apos;s icon from the home screen and add it again.
+              </p>
+              <Source code={manifest} language="json" dark={false} />
+            </>
+          ) : null}
           <p>Then the part itself:</p>
         </>
       ) : null}

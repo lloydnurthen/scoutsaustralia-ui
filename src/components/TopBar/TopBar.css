@@ -4,6 +4,10 @@
   box-sizing: border-box;
   position: relative;
   z-index: 30;
+  /* Home-screen apps on iPhones draw the page under the status bar
+     (black-translucent): the navy runs up under the clock and the contents
+     sit below it. 0 in a normal browser tab. */
+  padding-top: env(safe-area-inset-top, 0px);
   background: var(--sa-navy);
   color: var(--sa-on-navy);
   font-family: var(--sa-font-sans);
@@ -22,7 +26,7 @@
 /* Skip link: first in the tab order, out of sight until focused. */
 .sa-skip-link {
   position: absolute;
-  top: var(--sa-space-2);
+  top: calc(var(--sa-space-2) + env(safe-area-inset-top, 0px));
   left: var(--sa-gutter);
   z-index: 50;
   display: inline-flex;

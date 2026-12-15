@@ -61,12 +61,19 @@ const meta = {
           "**Navy behind the top bar on phones.** Put the navy theme-color meta tag in the page's head (see Markup), which Chrome on Android uses for its bars. " +
           "iOS 26 Safari ignores it and blurs the top edge of the page into the status bar, so the library paints the html element navy (the page colour in dark mode) " +
           "and keeps the body on the page colour. The top bar scrolls away with the page. If a trace of white blur still shows above it on an iPhone, " +
-          "the only full fix is a sticky top bar, which keeps navy under the status bar all the time.",
+          "the only full fix is a sticky top bar, which keeps navy under the status bar all the time.\n\n" +
+          "**Home-screen apps on iPhones.** With the apple-mobile-web-app-status-bar-style tag set to black-translucent and a web app manifest " +
+          "(display standalone, navy theme_color and background_color, see Markup), the page runs up under the clock. The top bar pads its top by the " +
+          "status bar's height (env(safe-area-inset-top), 0 in a normal browser tab), so the navy fills it and the logo stays clear. " +
+          "After changing any of these, remove the app's icon from the home screen and add it again: an iPhone reads them only when the icon is added. " +
+          "See Introduction, The app shell.",
       },
     },
     markup: {
       head:
-        '<!DOCTYPE html>\n<html lang="en-AU">\n<head>\n  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n  <meta name="theme-color" content="#28265C">\n</head>',
+        '<!DOCTYPE html>\n<html lang="en-AU">\n<head>\n  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n  <meta name="theme-color" content="#28265C">\n  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n  <link rel="manifest" href="/manifest.webmanifest">\n</head>',
+      manifest:
+        '{\n  "name": "Campfire",\n  "short_name": "Campfire",\n  "start_url": "/",\n  "display": "standalone",\n  "theme_color": "#28265C",\n  "background_color": "#28265C",\n  "icons": [\n    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },\n    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }\n  ]\n}',
     },
   },
   args: { appName: "Campfire", items, current: "events", account },
