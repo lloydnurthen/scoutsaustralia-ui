@@ -24,10 +24,10 @@ These are the shared parts for Scout apps such as Campfire, the National Directo
 
 ## Dark mode
 
-Dark mode follows each person's system setting. Set the page colours from the tokens so the page changes with it:
+Dark mode follows each person's system setting. The library's styles set the page colour on the body for you. Set the words' colour from the tokens so the page changes with it:
 
 ```css
-body { background: var(--sa-page); color: var(--sa-text); }
+body { color: var(--sa-text); }
 ```
 
 To force one theme, put `data-theme="light"` or `data-theme="dark"` on the html element. See Foundations, Dark mode, for the palette.
@@ -38,16 +38,21 @@ Icons come from the Hugeicons free set (MIT licence), drawn at 2px strokes in th
 
 ## The app shell
 
-Put `viewport-fit=cover` in the page's viewport meta tag, `sa-has-phonetabs` on the body, and `id="main"` on the main content:
+Put `viewport-fit=cover` in the page's viewport meta tag, the navy `theme-color` meta tag, `sa-has-phonetabs` on the body, and `id="main"` on the main content:
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#28265C">
 <body class="sa-has-phonetabs">
   <!-- TopBar: skip link, logo, menu, account -->
   <main id="main">…</main>
   <!-- footer, then PhoneTabs -->
 </body>
 ```
+
+`theme-color` turns the phone's status bar and browser bar navy in browsers that use it, such as Chrome on Android. It's navy in light and dark mode, because the TopBar is navy in both.
+
+iOS 26 Safari ignores `theme-color`. It blurs the top edge of the page into the status bar instead, and shows the colour behind the page when you pull past the top or bottom. So the library's styles paint the html element navy (`--sa-navy`), and the page colour in dark mode, and keep the body on `--sa-page`. Don't give the html element a background of its own. If your page is shorter than the screen and has no footer, give the body `min-height: 100dvh` so no navy shows under it.
 
 ## Using it in an app
 

@@ -46,7 +46,12 @@ export function formatHtml(html: string) {
  * (such as server-rendered pages with a strict CSP) can copy it.
  */
 export function Markup() {
-  const meta = useOf("meta") as unknown as { csfFile: { moduleExports: Record<string, unknown> } };
+  const meta = useOf("meta") as unknown as {
+    csfFile: { moduleExports: Record<string, unknown> };
+    preparedMeta?: { parameters?: { markup?: { head?: string } } };
+  };
+  // Some parts, such as the TopBar, also need tags in the page's head.
+  const head = meta.preparedMeta?.parameters?.markup?.head;
   // With no "of", "story" is the docs page's primary story: the first in the file.
   const primary = useOf("story") as unknown as { story: { moduleExport: unknown } };
   const { moduleExports } = meta.csfFile;
@@ -77,6 +82,13 @@ export function Markup() {
         that blocks scripts can copy it. Add the library's styles.css, and start every page with{" "}
         <code>&lt;!DOCTYPE html&gt;</code>, or browsers use quirks mode and the spacing breaks.
       </p>
+      {head ? (
+        <>
+          <p>Put these in the page&apos;s head:</p>
+          <Source code={head} language="html" dark={false} />
+          <p>Then the part itself:</p>
+        </>
+      ) : null}
       <Source code={html} language="html" dark={false} />
     </>
   );

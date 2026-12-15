@@ -111,11 +111,14 @@
     --sa-shadow-pop: 0 0 0 1px #3D5C93, 0 10px 30px rgba(0, 0, 0, 0.45);
     --sa-shadow-panel: 0 0 0 1px #3D5C93, -8px 0 24px rgba(0, 0, 0, 0.45);
   }
+  /* Behind the page: dark navy, as the TopBar, not the swapped white. */
+  html:not([data-theme="light"]) { background: var(--sa-page); }
   :root:not([data-theme="light"]) .sa-dialog__backdrop { background: #000000; opacity: 0.6; }
   :root:not([data-theme="light"]) .sa-button--danger { --sa-danger-bg: #1C4270; --sa-error-bg: #1C4270; }
   :root:not([data-theme="light"]) .sa-topbar { box-shadow: inset 0 -1px 0 #3D5C93; }
   :root:not([data-theme="light"]) .sa-footer { box-shadow: inset 0 1px 0 #3D5C93; }
 }
+html[data-theme="dark"] { background: var(--sa-page); }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --sa-page: #28265C;
