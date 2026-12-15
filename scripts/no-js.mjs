@@ -21,6 +21,8 @@
 //   - the copy-a-link row shows a Copy button that can't work
 //   - an open menu doesn't close on a tap outside it
 //   - a page with one place shows tabs, keeps space for them, or hides that place on a phone
+//   - the TopBar doesn't stay stuck to the top, full width and solid, when the page scrolls,
+//     the page can bounce past its top, or an open menu sits under the page after scrolling
 //
 //   npm run build && node scripts/no-js.mjs
 // Set CHROMIUM_PATH to use a Chromium that is already installed.
@@ -460,10 +462,62 @@ for (const [width, summary, details] of [
   await context.close();
 }
 
+// The TopBar sticks to the top, full width and solid navy, so iOS 26 home-screen apps paint the
+// strip behind the clock navy. The page doesn't bounce, and open menus sit above the page.
+for (const width of [360, 1280]) {
+  for (const colorScheme of ["light", "dark"]) {
+    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height: 740 }, colorScheme });
+    const page = await context.newPage();
+    await page.goto(base + "/");
+    const label = `${width}px ${colorScheme}`;
+    const looks = () =>
+      page.evaluate(() => {
+        const bar = document.querySelector(".sa-topbar");
+        const css = getComputedStyle(bar);
+        const box = bar.getBoundingClientRect();
+        return {
+          top: box.top,
+          left: box.left,
+          width: box.width,
+          position: css.position,
+          paddingTop: css.paddingTop,
+          backdrop: css.backdropFilter,
+          background: css.backgroundColor,
+          bounce: [getComputedStyle(document.documentElement).overscrollBehaviorY, getComputedStyle(document.body).overscrollBehaviorY],
+          viewport: document.documentElement.clientWidth,
+        };
+      });
+    await page.mouse.wheel(0, 900);
+    await page.waitForTimeout(200);
+    const scrolled = await page.evaluate(() => window.scrollY);
+    const bar = await looks();
+    if (scrolled < 800) fail(`${label}: the long page didn't scroll (${scrolled}px)`);
+    if (bar.position !== "sticky" || Math.abs(bar.top) > 0.5) fail(`${label}: the TopBar didn't stay at the top when the page scrolled (${bar.position}, top ${bar.top})`);
+    if (bar.left !== 0 || Math.round(bar.width) !== bar.viewport) fail(`${label}: the TopBar isn't full width (${bar.left}, ${bar.width} of ${bar.viewport})`);
+    if (bar.background !== "rgb(40, 38, 92)") fail(`${label}: the TopBar isn't solid navy (${bar.background})`);
+    if (bar.backdrop !== "none") fail(`${label}: the TopBar has a backdrop-filter (${bar.backdrop})`);
+    if (bar.paddingTop !== "0px") fail(`${label}: the TopBar pads its top (${bar.paddingTop})`);
+    if (bar.bounce.some((b) => b !== "none")) fail(`${label}: the page can bounce past its top (${bar.bounce.join(", ")})`);
+    // An open menu, after scrolling, is above the page: the thing at its middle is inside it.
+    const menus = width === 360 ? [["summary.sa-account-menu__button", ".sa-account-menu__panel"]] : [["summary.sa-account-menu__button", ".sa-account-menu__panel"], ["details.sa-topbar__drop > summary", ".sa-topbar__panel"]];
+    for (const [button, panel] of menus) {
+      await page.click(button);
+      const onTop = await page.locator(panel).evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 40));
+        return r.height > 0 && el.contains(hit);
+      });
+      if (!onTop) fail(`${label}: ${panel} isn't above the page after scrolling`);
+      await page.click(button);
+    }
+    await context.close();
+  }
+}
+
 await browser.close();
 server.close();
 if (problems.length) {
   console.error(problems.map((p) => `- ${p}`).join("\n"));
   process.exit(1);
 }
-console.log("No-scripts check passed: menu opens, Sign Out posts, links work, no sideways scroll at 360 and 390px, tab order right, PhoneTabs floating, drop-down, Download menu and Filters open, home screen card and notification settings post, server toast clear of the tabs, Filters form, year grid and copy-a-link row work, one place shows no tabs, ButtonRow form buttons line up and post, stacked ButtonRow fills the card.");
+console.log("No-scripts check passed: menu opens, Sign Out posts, links work, no sideways scroll at 360 and 390px, tab order right, PhoneTabs floating, drop-down, Download menu and Filters open, home screen card and notification settings post, server toast clear of the tabs, Filters form, year grid and copy-a-link row work, one place shows no tabs, ButtonRow form buttons line up and post, stacked ButtonRow fills the card, TopBar stays stuck, full width and solid with open menus above the page and no bounce.");

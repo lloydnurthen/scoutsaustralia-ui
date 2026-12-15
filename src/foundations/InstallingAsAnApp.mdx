@@ -1,0 +1,75 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Installing as an app" />
+
+# Installing as an app
+
+People can add a Scout app to their phone's home screen and open it like any other app. These tags and the library's styles keep the strip behind the phone's clock solid navy, in light and dark mode.
+
+## The head tags
+
+Put these in every page's head:
+
+```html
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#28265C">
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+```
+
+**Don't use `apple-mobile-web-app-status-bar-style`**, and above all not `black-translucent`. It makes the page run up under the clock, and from iOS 26 that keeps the blur.
+
+## The manifest
+
+Save this as `manifest.webmanifest`, with your app's name and icons:
+
+```json
+{
+  "name": "Campfire",
+  "short_name": "Campfire",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#28265C",
+  "background_color": "#28265C",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
+```
+
+## What each one does
+
+- **`viewport-fit=cover`** lets the page use the whole screen, round corners included, so PhoneTabs can sit clear of the home bar at the bottom.
+- **`theme-color`** turns the status bar and browser bar navy on Android phones and older iPhones. It's navy in light and dark mode, because the TopBar is navy in both.
+- **The manifest** opens the app from a home-screen icon without the browser's bars (`display: standalone`), and makes the start-up screen navy.
+
+## Why the top bar stays at the top
+
+From iOS 26, an app opened from the iPhone home screen blurs the strip behind the clock, and ignores `theme-color`. The strip only turns solid when the page starts below the status bar and has a full-width bar fixed or sticky at the top. iOS then paints the strip in that bar's colour.
+
+So the library's styles:
+
+- **Make the TopBar sticky** (`position: sticky; top: 0`), full width, with a solid navy background and no `backdrop-filter`. Don't change any of these in your app, or the blur comes back.
+- **Stop the page bouncing** (`overscroll-behavior-y: none` on the html and body). Without it, pulling the page down opens a white gap between the clock and the top bar.
+- **Paint the html element navy** (the page colour in dark mode) and keep the body on `--sa-page`, so no white shows behind the page in a browser tab. Don't give the html element a background of its own. If a page is shorter than the screen and has no footer, give the body `min-height: 100dvh`.
+- **Leave room for the top bar** when a link jumps to a heading (`scroll-padding-top`), so the heading isn't hidden under it.
+
+For the TopBar to stick, it must be a child of the body, or of one wrapper that holds the whole page, with no `overflow` set on anything around it.
+
+## After you change them
+
+**Remove the app's icon from the home screen and add it again.** An iPhone reads these tags only when the icon is added, so an old icon keeps the old look.
+
+## Check it
+
+On a real iPhone, from the home-screen icon, at 360px wide, in light and dark mode:
+
+1. Scroll down a long page. The top bar stays at the top, and nothing shows through it or above it.
+2. Pull the page down at the top. No white gap opens under the clock.
+3. Open the account menu, and a drop-down if the app has one. Each sits above the page content.
+
+Background: [why iOS blurs the top of home-screen apps (rexdotsh/ios-pwa-top-blur on GitHub)](https://github.com/rexdotsh/ios-pwa-top-blur).

@@ -2,12 +2,15 @@
    768px, and the account menu. Every value is a token. */
 .sa-topbar {
   box-sizing: border-box;
-  position: relative;
+  /* Sticky, full width and solid. From iOS 26, a home-screen app blurs the
+     strip behind the clock unless a full-width bar is fixed or sticky at the
+     top of the page: then iOS paints the strip in that bar's colour. Never
+     give it backdrop-filter or a see-through background, or the blur comes
+     back. The page starts below the status bar, so no safe-area padding. */
+  position: sticky;
+  top: 0;
   z-index: 30;
-  /* Home-screen apps on iPhones draw the page under the status bar
-     (black-translucent): the navy runs up under the clock and the contents
-     sit below it. 0 in a normal browser tab. */
-  padding-top: env(safe-area-inset-top, 0px);
+  width: 100%;
   background: var(--sa-navy);
   color: var(--sa-on-navy);
   font-family: var(--sa-font-sans);
@@ -26,7 +29,7 @@
 /* Skip link: first in the tab order, out of sight until focused. */
 .sa-skip-link {
   position: absolute;
-  top: calc(var(--sa-space-2) + env(safe-area-inset-top, 0px));
+  top: var(--sa-space-2);
   left: var(--sa-gutter);
   z-index: 50;
   display: inline-flex;

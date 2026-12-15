@@ -28,17 +28,16 @@
   box-shadow: var(--sa-shadow-panel);
   color: var(--sa-text);
 }
-/* Phones: fixed between the page edges, just under the TopBar (and the
-   status bar, in a home-screen app). */
+/* Phones: fixed between the page edges, just under the TopBar. */
 @media (max-width: 767.98px) {
   .sa-account-menu__panel {
     position: fixed;
-    top: calc(var(--sa-header-height) + env(safe-area-inset-top, 0px) - var(--sa-space-2));
+    top: calc(var(--sa-header-height) - var(--sa-space-2));
     left: var(--sa-gutter);
     right: var(--sa-gutter);
     width: auto;
     max-width: none;
-    max-height: calc(100vh - var(--sa-header-height) - env(safe-area-inset-top, 0px));
+    max-height: calc(100vh - var(--sa-header-height));
     overflow-y: auto;
   }
 }

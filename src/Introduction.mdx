@@ -46,7 +46,6 @@ Every app needs these tags in the page's head, then `sa-has-phonetabs` on the bo
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#28265C">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body class="sa-has-phonetabs">
@@ -57,33 +56,9 @@ Every app needs these tags in the page's head, then `sa-has-phonetabs` on the bo
 </html>
 ```
 
-And a web app manifest, `manifest.webmanifest`, with your app's name and icons:
+Don't add `apple-mobile-web-app-status-bar-style`. The TopBar sticks to the top of the page, so it needs to be a child of the body, or of one wrapper that holds the whole page, with no `overflow` set on anything around it.
 
-```json
-{
-  "name": "Campfire",
-  "short_name": "Campfire",
-  "start_url": "/",
-  "display": "standalone",
-  "theme_color": "#28265C",
-  "background_color": "#28265C",
-  "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ]
-}
-```
-
-What each one does:
-
-- **`viewport-fit=cover`** lets the page run under the phone's status bar and round corners, so the TopBar's navy can fill them.
-- **`theme-color`** turns the status bar and browser bar navy in browsers that use it, such as Chrome on Android. It's navy in light and dark mode, because the TopBar is navy in both.
-- **`apple-mobile-web-app-status-bar-style`** set to `black-translucent` stops an iPhone home-screen app drawing a light bar behind the clock. The page runs up under the clock instead, and the TopBar pads its top by the status bar's height (`env(safe-area-inset-top)`), so the navy fills it and the logo stays clear. In a normal browser tab that height is 0.
-- **The manifest** opens the app from a home-screen icon without the browser's bars (`display: standalone`), and makes the start-up screen navy.
-
-iOS 26 Safari ignores `theme-color`. It blurs the top edge of the page into the status bar instead, and shows the colour behind the page when you pull past the top or bottom. So the library's styles paint the html element navy (`--sa-navy`), and the page colour in dark mode, and keep the body on `--sa-page`. Don't give the html element a background of its own. If your page is shorter than the screen and has no footer, give the body `min-height: 100dvh` so no navy shows under it.
-
-**After you change any of these, remove the app's icon from the home screen and add it again.** An iPhone reads them only when the icon is added, so an old icon keeps the old look.
+See Foundations, Installing as an app, for the manifest, what each tag does, and why the top bar stays at the top.
 
 ## Using it in an app
 

@@ -58,20 +58,16 @@ const meta = {
           "A new app name beside the logo is new artwork: show the lockup to the National Brand Team. " +
           "Words are places, never you: My profile lives in the account menu. Two or more related pages can share one word that opens a drop-down " +
           "(a details disclosure, one level deep); on a phone it's one tab going to a page that lists them. See Foundations/Navigation rule.\n\n" +
-          "**Navy behind the top bar on phones.** Put the navy theme-color meta tag in the page's head (see Markup), which Chrome on Android uses for its bars. " +
-          "iOS 26 Safari ignores it and blurs the top edge of the page into the status bar, so the library paints the html element navy (the page colour in dark mode) " +
-          "and keeps the body on the page colour. The top bar scrolls away with the page. If a trace of white blur still shows above it on an iPhone, " +
-          "the only full fix is a sticky top bar, which keeps navy under the status bar all the time.\n\n" +
-          "**Home-screen apps on iPhones.** With the apple-mobile-web-app-status-bar-style tag set to black-translucent and a web app manifest " +
-          "(display standalone, navy theme_color and background_color, see Markup), the page runs up under the clock. The top bar pads its top by the " +
-          "status bar's height (env(safe-area-inset-top), 0 in a normal browser tab), so the navy fills it and the logo stays clear. " +
-          "After changing any of these, remove the app's icon from the home screen and add it again: an iPhone reads them only when the icon is added. " +
-          "See Introduction, The app shell.",
+          "**Sticky, so the clock's strip stays navy.** The top bar sticks to the top of the page: full width, solid navy, never see-through and never " +
+          "backdrop-filter. From iOS 26, a home-screen app paints the strip behind the clock in that bar's colour, and blurs it otherwise. " +
+          "The page doesn't bounce past the top, so no white gap opens under the clock. Put the top bar in the body, or in one wrapper that holds the whole page, " +
+          "with no overflow set around it. Use the head tags in Markup, and not apple-mobile-web-app-status-bar-style. " +
+          "After changing them, remove the app's icon from the home screen and add it again. See Foundations/Installing as an app.",
       },
     },
     markup: {
       head:
-        '<!DOCTYPE html>\n<html lang="en-AU">\n<head>\n  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n  <meta name="theme-color" content="#28265C">\n  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n  <link rel="manifest" href="/manifest.webmanifest">\n</head>',
+        '<!DOCTYPE html>\n<html lang="en-AU">\n<head>\n  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n  <meta name="theme-color" content="#28265C">\n  <link rel="manifest" href="/manifest.webmanifest">\n</head>',
       manifest:
         '{\n  "name": "Campfire",\n  "short_name": "Campfire",\n  "start_url": "/",\n  "display": "standalone",\n  "theme_color": "#28265C",\n  "background_color": "#28265C",\n  "icons": [\n    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },\n    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }\n  ]\n}',
     },
@@ -136,3 +132,33 @@ export const AppShell: Story = {
   ),
 };
 export const AppShellOnPhone: Story = { ...AppShell, globals: phone };
+
+const events = ["Wattle Creek Jamboree", "District hike", "Gang show rehearsal", "Canoe day", "Bush skills weekend", "Group camp", "Night navigation", "Leader training", "Mountain bike day", "Family bush dance"];
+/** A long page, to scroll: the top bar stays stuck at the top, solid navy, and open menus sit above the page. */
+export const LongPage: Story = {
+  name: "Long page (scroll it)",
+  render: (args) => (
+    <div className="sa-has-phonetabs">
+      <TopBar {...args} />
+      <main id="main" style={{ padding: 16 }}>
+        <h1 className="sa-type-heading-1-phone" style={{ color: "var(--sa-navy)", margin: 0 }}>Events</h1>
+        {events.map((name) => (
+          <section key={name}>
+            <h2 style={{ color: "var(--sa-navy)" }}>{name}</h2>
+            <p>Priya Natarajan is the contact. Bring a water bottle, a hat and closed shoes. Tell your leader by Friday if you can come.</p>
+          </section>
+        ))}
+      </main>
+      <Footer links={[{ label: "Privacy", href: "#privacy" }, { label: "Contact us", href: "#contact" }]} />
+      <PhoneTabs
+        current="events"
+        items={[
+          { key: "events", label: "Events", href: "#events", icon: IconCalendar },
+          { key: "manage", label: "Manage", href: "#manage", icon: IconSliders },
+          { key: "help", label: "Help", href: "#help", icon: IconHelp },
+        ]}
+      />
+    </div>
+  ),
+};
+export const LongPageOnPhone: Story = { ...LongPage, name: "Long page on phone (scroll it)", globals: phone };
