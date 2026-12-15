@@ -33,3 +33,12 @@
 .sa-link-menu[open] > summary:active,
 .sa-topbar__drop[open] > summary:active,
 .sa-account-menu[open] > summary:active { transform: none; }
+
+/* The page behind the page. iOS 26 Safari ignores theme-color and blurs the
+   top edge of the page into the status bar, and shows this colour when the
+   page is pulled past its top or bottom. Navy here matches the TopBar above
+   and the footer below, so no white shows through. The body keeps the page
+   colour, so content still sits on white. Dark mode swaps --sa-navy to white,
+   so it uses the page colour there instead (see theme-dark.css). */
+html { background: var(--sa-navy); }
+body { background: var(--sa-page); }

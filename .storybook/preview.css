@@ -1,5 +1,8 @@
 /* Storybook canvas only: page font and colour, as an app's body would set. */
 body { font-family: var(--sa-font-sans); color: var(--sa-text); background: var(--sa-page); }
+/* The library paints html navy (behind the page, for phone status bars), so
+   the canvas body fills the frame to keep short stories on the page colour. */
+body { box-sizing: border-box; min-height: 100vh; }
 .sb-stack { display: flex; flex-direction: column; gap: var(--sa-space-4); max-width: 40rem; }
 .sb-panel { background: var(--sa-panel); border-radius: var(--sa-radius); padding: var(--sa-space-6); }
 .sb-scroll { padding: var(--sa-space-4); overflow-x: auto; }

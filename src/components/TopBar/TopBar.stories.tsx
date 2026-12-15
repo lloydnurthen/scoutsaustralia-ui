@@ -57,8 +57,16 @@ const meta = {
           "and the app name may wrap onto two lines. Give the page's main content id=\"main\" for the skip link. " +
           "A new app name beside the logo is new artwork: show the lockup to the National Brand Team. " +
           "Words are places, never you: My profile lives in the account menu. Two or more related pages can share one word that opens a drop-down " +
-          "(a details disclosure, one level deep); on a phone it's one tab going to a page that lists them. See Foundations/Navigation rule.",
+          "(a details disclosure, one level deep); on a phone it's one tab going to a page that lists them. See Foundations/Navigation rule.\n\n" +
+          "**Navy behind the top bar on phones.** Put the navy theme-color meta tag in the page's head (see Markup), which Chrome on Android uses for its bars. " +
+          "iOS 26 Safari ignores it and blurs the top edge of the page into the status bar, so the library paints the html element navy (the page colour in dark mode) " +
+          "and keeps the body on the page colour. The top bar scrolls away with the page. If a trace of white blur still shows above it on an iPhone, " +
+          "the only full fix is a sticky top bar, which keeps navy under the status bar all the time.",
       },
+    },
+    markup: {
+      head:
+        '<!DOCTYPE html>\n<html lang="en-AU">\n<head>\n  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n  <meta name="theme-color" content="#28265C">\n</head>',
     },
   },
   args: { appName: "Campfire", items, current: "events", account },
