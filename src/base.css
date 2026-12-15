@@ -42,3 +42,11 @@
    so it uses the page colour there instead (see theme-dark.css). */
 html { background: var(--sa-navy); }
 body { background: var(--sa-page); }
+
+/* No bounce past the top or bottom. With the TopBar sticky, pulling the page
+   down would open a white gap between the clock and the top bar. */
+html, body { overscroll-behavior-y: none; }
+
+/* The sticky TopBar covers the top of the page, so a link to a heading
+   (such as the skip link) or a focused field scrolls clear of it. */
+html { scroll-padding-top: var(--sa-header-height); }
