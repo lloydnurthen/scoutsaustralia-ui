@@ -58,11 +58,11 @@ So the library's styles:
 - **Paint the html element navy** (the page colour in dark mode) and keep the body on `--sa-page`, so no white shows behind the page in a browser tab. Don't give the html element a background of its own. If a page is shorter than the screen and has no footer, give the body `min-height: 100dvh`.
 - **Leave room for the top bar** when a link jumps to a heading (`scroll-padding-top`), so the heading isn't hidden under it.
 
-For the TopBar to stick, it must be a child of the body, or of one wrapper that holds the whole page, with no `overflow` set on anything around it.
+For the TopBar to stick, it must be a child of the body, or of one wrapper that holds the whole page, with no `overflow: hidden` or `overflow: auto` on anything around it. A sticky bar only sticks inside its parent, so a `<header>` wrapped tightly around the TopBar stops it sticking.
 
 ## After you change them
 
-**Remove the app's icon from the home screen and add it again.** An iPhone reads these tags only when the icon is added, so an old icon keeps the old look.
+**Remove the app's icon from the home screen and add it again.** An iPhone reads these tags only when the icon is added, so an old icon keeps the old look. Removing the icon can also sign the person out and turn off its notifications, so tell people before you ask them to do it.
 
 ## Check it
 
