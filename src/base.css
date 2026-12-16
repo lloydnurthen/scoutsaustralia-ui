@@ -47,6 +47,8 @@ body { background: var(--sa-page); }
    down would open a white gap between the clock and the top bar. */
 html, body { overscroll-behavior-y: none; }
 
-/* The sticky TopBar covers the top of the page, so a link to a heading
-   (such as the skip link) or a focused field scrolls clear of it. */
-html { scroll-padding-top: var(--sa-header-height); }
+/* The sticky TopBar covers the top of the page, so anything the page
+   scrolls to (the skip link's target, a linked heading, the next field you
+   tab to) stays clear of it (WCAG 2.4.11, focus not obscured). Only on pages
+   that have a TopBar. */
+html:has(.sa-topbar) { scroll-padding-top: var(--sa-header-height); }
