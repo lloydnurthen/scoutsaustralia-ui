@@ -17,6 +17,7 @@ body { box-sizing: border-box; min-height: 100vh; }
 
 /* Writing guide examples (Storybook only). */
 .sb-guide { font-family: var(--sa-font-sans); color: var(--sa-text); max-width: 64rem; }
+.sb-guide + .sb-guide { margin-top: var(--sa-space-10); }
 .sb-guide__title { margin: 0 0 var(--sa-space-3); font-size: var(--sa-text-2xl); font-weight: 800; color: var(--sa-navy); }
 .sb-guide__intro { margin: 0 0 var(--sa-space-5); font-size: var(--sa-text-base); line-height: 1.55; }
 .sb-guide__h { margin: 0; font-size: var(--sa-text-xl); font-weight: 800; color: var(--sa-navy); }
