@@ -41,7 +41,7 @@ export const WithStatusAndActions: Story = {
         context="for Jordan Ellis"
         items={[
           { label: "View Profile", onSelect: fn() },
-          { label: "Remove From Patrol", onSelect: fn(), danger: true },
+          { label: "Remove from Patrol", onSelect: fn(), danger: true },
         ]}
       />
     ),

@@ -58,7 +58,7 @@ function Buttons() {
         Save Changes
       </Button>
       <Button variant="secondary" onClick={() => show(removed)}>
-        Remove From Patrol
+        Remove from Patrol
       </Button>
       <Button variant="danger" onClick={() => show(failed)}>
         Fail to Save

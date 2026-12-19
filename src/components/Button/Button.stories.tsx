@@ -11,7 +11,8 @@ const meta = {
     docs: {
       description: {
         component:
-          "Rounded buttons, at least 48px tall, with labels in Title Case. " +
+          "Rounded buttons, at least 48px tall, with labels in Title Case: every word capitalised except a, an, and, as, at, but, by, for, from, in, of, on, or, the, to and with, unless first or part of the verb (Sign In with Passkey, Save and Finish Later). " +
+          "Everything else on the page is sentence case; see Foundations, Writing guide. " +
           "Use **primary** for the one main action on a screen, **secondary** for other actions, **blue** for a strong second action, " +
           "**outline** and **text** for quieter actions, **danger** for something that removes or refuses, and **on-dark** or **outline-on-dark** on navy. " +
           "Never more than one primary button in a group. " +
@@ -35,10 +36,10 @@ type Story = StoryObj<typeof meta>;
 const light: [ButtonVariant, string][] = [
   ["primary", "Submit Application"],
   ["secondary", "Save and Finish Later"],
-  ["blue", "Sign In With Passkey"],
+  ["blue", "Sign In with Passkey"],
   ["outline", "Add Emergency Contact"],
   ["text", "Cancel"],
-  ["danger", "Remove From Team"],
+  ["danger", "Remove from Team"],
 ];
 const dark: [ButtonVariant, string][] = [
   ["on-dark", "Register Your Interest"],
@@ -95,10 +96,10 @@ export const AllStates: Story = {
 
 export const Primary: Story = { args: { variant: "primary", children: "Submit Application" } };
 export const Secondary: Story = { args: { variant: "secondary", children: "Save and Finish Later" } };
-export const Blue: Story = { args: { variant: "blue", children: "Sign In With Passkey" } };
+export const Blue: Story = { args: { variant: "blue", children: "Sign In with Passkey" } };
 export const Outline: Story = { args: { variant: "outline", children: "Add Emergency Contact" } };
 export const Text: Story = { args: { variant: "text", children: "Cancel" } };
-export const Danger: Story = { args: { variant: "danger", children: "Remove From Team" } };
+export const Danger: Story = { args: { variant: "danger", children: "Remove from Team" } };
 
 export const Hover: Story = {
   args: { variant: "primary", children: "Submit Application" },
