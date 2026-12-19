@@ -14,9 +14,10 @@ This repo is the shared component package and Storybook for every Scout app (Cam
 6. **Our own chevron on drop-downs**, never the browser's native arrow. Field icons sit on the shared right centre line (`--sa-field-icon-centre`).
 7. **Hugeicons free set**, 2px stroke, in the colour of the words beside it. Use the `Icon*` exports in `src/icons/icons.tsx`; add new icons there.
 8. **Dark mode follows the system setting** (`prefers-color-scheme`, or `data-theme` on the html element). Every part must pass `npm run a11y:dark`.
-9. **Words.** Australian English, plain language a 12-year-old can follow, sentence case. No middle dots as separators. No emoji. Link text says where it goes.
-10. **Made-up names** in every story, test, screenshot and example (Sam Okafor, Riley Chen, Priya Natarajan). Never a real person or real member data.
-11. **Class names** use BEM and start with `sa-`.
+9. **Words.** Australian English, plain language a 12-year-old can follow. No middle dots as separators. No emoji. Link text says where it goes.
+10. **Case.** Button words you can see are Title Case; everything else is sentence case. That covers `Button`, links drawn as buttons, `IconButton`'s label (shown as its tooltip) and action menu items. Words only a screen reader hears, such as a close button's hidden name, stay sentence case. In Title Case, capitalise every word except *a, an, and, as, at, but, by, for, from, in, of, on, or, the, to, with*, unless it's the first word or part of the verb (Sign In, Turn On, Fill In): "Save and Finish Later", "Sign In with Passkey", "Remove from Team". Headings, labels, table headings, navigation menu words, tabs, links, tags and messages are sentence case: "My profile", "Emergency contacts".
+11. **Made-up names** in every story, test, screenshot and example (Sam Okafor, Riley Chen, Priya Natarajan). Never a real person or real member data.
+12. **Class names** use BEM and start with `sa-`.
 
 ## The navigation rule
 

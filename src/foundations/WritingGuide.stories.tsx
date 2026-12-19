@@ -65,7 +65,7 @@ export const SentenceCaseAndSections: Story = {
   render: () => (
     <Pair
       title="Sentence case, and Section names in full"
-      intro="Headings, labels and menu words are sentence case. Use the full Section names every time: Joey Scouts, Cub Scouts, Scouts, Venturer Scouts, Rover Scouts."
+      intro="Everything except button words is sentence case: headings, labels, table headings, navigation menus, tabs, links, tags and messages. Use the full Section names every time: Joey Scouts, Cub Scouts, Scouts, Venturer Scouts, Rover Scouts."
     >
       <Example kind="do" why="Sentence case heading, full Section name.">
         <h3 className="sb-guide__h">Emergency contacts for Venturer Scouts</h3>
@@ -79,20 +79,42 @@ export const SentenceCaseAndSections: Story = {
 
 export const ButtonLabels: Story = {
   render: () => (
-    <Pair title="Button labels" intro="Buttons are Title Case and say exactly what they do, with a verb first. Avoid OK, Submit or Yes on their own.">
-      <Example kind="do" why="The label says what will happen.">
-        <ButtonRow>
-          <Button variant="primary">Save Emergency Contact</Button>
-          <Button variant="text">Cancel</Button>
-        </ButtonRow>
-      </Example>
-      <Example kind="dont" why="Vague, and not Title Case.">
-        <ButtonRow>
-          <Button variant="primary">OK</Button>
-          <Button variant="text">Go back</Button>
-        </ButtonRow>
-      </Example>
-    </Pair>
+    <>
+      <Pair
+        title="Button labels"
+        intro="Button words are Title Case and say exactly what they do, verb first. Avoid OK, Submit or Yes on their own. This covers buttons, links drawn as buttons, icon button tooltips and action menu items."
+      >
+        <Example kind="do" why="Title Case, and the label says what will happen.">
+          <ButtonRow>
+            <Button variant="primary">Save Emergency Contact</Button>
+            <Button variant="text">Cancel</Button>
+          </ButtonRow>
+        </Example>
+        <Example kind="dont" why="Vague, and not Title Case.">
+          <ButtonRow>
+            <Button variant="primary">OK</Button>
+            <Button variant="text">Go back</Button>
+          </ButtonRow>
+        </Example>
+      </Pair>
+      <Pair
+        title="Small words in button labels"
+        intro="Capitalise every word except a, an, and, as, at, but, by, for, from, in, of, on, or, the, to and with. Capitalise those too when they come first or belong to the verb, as in Sign In, Turn On or Fill In."
+      >
+        <Example kind="do" why="Small words lower case, verb words capitalised.">
+          <ButtonRow>
+            <Button variant="primary">Sign In with Passkey</Button>
+            <Button variant="secondary">Remove from Team</Button>
+          </ButtonRow>
+        </Example>
+        <Example kind="dont" why="Every small word capitalised.">
+          <ButtonRow>
+            <Button variant="primary">Sign In With Passkey</Button>
+            <Button variant="secondary">Remove From Team</Button>
+          </ButtonRow>
+        </Example>
+      </Pair>
+    </>
   ),
 };
 

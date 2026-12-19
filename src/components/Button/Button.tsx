@@ -33,7 +33,7 @@ interface CommonProps {
   loading?: boolean;
   /** Words shown while loading. Defaults to "Saving". */
   loadingLabel?: string;
-  /** The label, in Title Case: "Submit Application". */
+  /** The label, in Title Case with small words in lower case: "Submit Application", "Save and Finish Later". */
   children: ReactNode;
 }
 

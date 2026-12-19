@@ -20,4 +20,4 @@ Closes #
 - [ ] Security: `npm run security` passes, no new packages without asking, no HTML strings, `href` and `src` props reject `javascript:`
 - [ ] Checked at 360px and 1280px, with 48px touch targets
 - [ ] Screenshots above, phone and computer, light and dark
-- [ ] Plain Australian English, sentence case
+- [ ] Plain Australian English, sentence case, with button words in Title Case
