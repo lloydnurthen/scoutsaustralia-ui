@@ -55,6 +55,7 @@ export {
   IconPhone,
   IconDelete,
   IconClock,
+  IconApps,
 } from "./icons/icons";
 export type { IconProps } from "./icons/icons";
 export { tokens, cssVar } from "./tokens/tokens";
@@ -69,6 +70,8 @@ export { Footer, ACKNOWLEDGEMENT, CHILD_SAFE } from "./components/Footer/Footer"
 export type { FooterProps, FooterLink } from "./components/Footer/Footer";
 export { PhoneTabs } from "./components/PhoneTabs/PhoneTabs";
 export type { PhoneTabsProps, PhoneTab } from "./components/PhoneTabs/PhoneTabs";
+export { AppSwitcher } from "./components/AppSwitcher/AppSwitcher";
+export type { AppSwitcherProps, SwitcherApp, SwitcherGroup } from "./components/AppSwitcher/AppSwitcher";
 export { AccountMenu } from "./components/AccountMenu/AccountMenu";
 export type { AccountMenuProps, AccountLink } from "./components/AccountMenu/AccountMenu";
 export { AppearanceChoice } from "./components/AccountMenu/AppearanceChoice";

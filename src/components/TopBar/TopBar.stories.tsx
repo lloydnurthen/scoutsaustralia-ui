@@ -42,6 +42,28 @@ const account: AccountMenuProps = {
   signOutAction: "#sign-out",
 };
 const phone = { viewport: { value: "phone" } };
+const sampleIcon = (slug: string) => `sample-app-icons/${slug}.svg`;
+const quickTools = {
+  label: "Quick tools",
+  apps: [
+    { key: "logos", name: "Logo Maker", href: "#logos", iconSrc: sampleIcon("logos") },
+    { key: "signatures", name: "Signatures", href: "#signatures", iconSrc: sampleIcon("signatures") },
+    { key: "qr", name: "QR Codes", href: "#qr", iconSrc: sampleIcon("qr") },
+  ],
+};
+const apps = {
+  current: "calendar",
+  groups: [
+    {
+      label: "Your apps",
+      apps: [
+        { key: "directory", name: "National Directory", href: "#directory", iconSrc: sampleIcon("directory") },
+        { key: "calendar", name: "National Calendar", href: "#calendar", iconSrc: sampleIcon("calendar") },
+      ],
+    },
+    quickTools,
+  ],
+};
 
 const meta = {
   title: "Navigation/TopBar",
@@ -103,6 +125,27 @@ export const NotificationsOver99: Story = { name: "Bell with 100 or more", args:
 export const OnNotificationsPage: Story = { name: "On the notifications page", args: { notifications: { href: "#notifications", current: true } } };
 export const OnPhoneWithNotifications: Story = { globals: phone, args: { appName: "National Directory", notifications: { href: "#notifications", count: 3 } } };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: true } } };
+export const WithAppSwitcher: Story = { name: "With the app switcher", args: { appName: "National Calendar", apps } };
+export const AppSwitcherOpen: Story = {
+  name: "App switcher open",
+  args: { appName: "National Calendar", apps: { ...apps, defaultOpen: true } },
+  parameters: { docs: { story: { height: "520px" } } },
+};
+export const QuickToolWithAppSwitcher: Story = {
+  name: "Quick tool with the app switcher",
+  args: {
+    appName: "Logo Maker",
+    items: [],
+    account: null,
+    apps: { groups: [quickTools], current: "logos", note: "Sign in to see the apps you can open.", defaultOpen: true },
+  },
+  parameters: { docs: { story: { height: "420px" } } },
+};
+export const OnPhoneWithAppSwitcher: Story = { globals: phone, args: { appName: "National Calendar", apps: { ...apps, defaultOpen: true } } };
+export const OnPhoneWithAppSwitcherAndBell: Story = {
+  globals: phone,
+  args: { appName: "National Directory", apps, notifications: { href: "#notifications", count: 3 } },
+};
 export const OnPhone: Story = { globals: phone };
 export const OnPhoneSignedOut: Story = { globals: phone, args: { account: null, signInHref: "#sign-in" } };
 export const OnPhoneLongName: Story = { globals: phone, args: { appName: "Email Signature Generator" } };

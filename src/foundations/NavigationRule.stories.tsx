@@ -20,6 +20,8 @@ const RULE = `
 
 7. **One place means no tabs.** Tabs appear only for people with two or more places. With one place (often just Help), there's no tab bar: that word stays in the top bar on phones too, and the page keeps no space for tabs. So where most people only have Help and admins have more, only admins get tabs. PhoneTabs does this by itself when given fewer than two items.
 
+**Getting to other Scout Apps.** Every Scout App, signed in or not and quick tools included, has the app switcher: a round button with four squares just left of the photo (and the bell). It opens Your apps (when signed in), Quick tools and See All Scout Apps. It's a way to other apps, so it never goes behind the photo, and the photo menu never lists apps. See Navigation/AppSwitcher.
+
 **Appearance lives behind the photo.** Every Scout App offers Automatic, Light and Dark in the same place: the account menu, just above Sign Out. Automatic follows the device and is the default. The choice is kept on that device only. It's never a top-bar button, a tab or a footer link, and an app's own settings page may repeat it but not move it. See Navigation/AccountMenu.
 
 Every target is at least 48px. Words in tabs are ten letters at most, so they fit at 360px: Roles, not Appointments.

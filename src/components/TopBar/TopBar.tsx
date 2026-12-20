@@ -5,6 +5,8 @@ import { useDetailsMenu } from "../../hooks/useDetailsMenu";
 import { IconBell, IconChevronDown } from "../../icons/icons";
 import type { IconProps } from "../../icons/icons";
 import { AccountMenu } from "../AccountMenu/AccountMenu";
+import { AppSwitcher } from "../AppSwitcher/AppSwitcher";
+import type { AppSwitcherProps } from "../AppSwitcher/AppSwitcher";
 import type { AccountMenuProps } from "../AccountMenu/AccountMenu";
 import { safeHref } from "../../hooks/safeUrl";
 
@@ -85,6 +87,12 @@ export interface TopBarProps {
    * number of new ones. Leave out for apps that don't send notifications.
    */
   notifications?: TopBarNotifications;
+  /**
+   * The app switcher: a button with four squares, left of the bell and the
+   * photo, listing other Scout Apps. Every Scout App shows it, signed in or
+   * not, so people can always get to another app.
+   */
+  apps?: AppSwitcherProps;
 }
 
 export interface TopBarNotifications {
@@ -104,6 +112,10 @@ export interface TopBarNotifications {
  * Plain links and details disclosures only, so it works with no page
  * scripts. Under 768px the words move to PhoneTabs, the logo drops to 36px
  * tall and the app name may wrap onto two lines.
+ *
+ * The app switcher (four squares) sits left of the bell and the photo, signed
+ * in or out, and lists other Scout Apps. It's how people move between apps;
+ * the logo still goes to the app's own home page.
  *
  * Apps that send notifications can add a bell beside the photo. It opens
  * your notifications page and shows how many are new; notification settings
@@ -142,6 +154,7 @@ export function TopBar({
   mainId = "main",
   logoSrc = logo,
   notifications,
+  apps,
 }: TopBarProps) {
   return (
     <header className="sa-topbar">
@@ -180,6 +193,7 @@ export function TopBar({
           </nav>
         ) : null}
         <div className="sa-topbar__end">
+          {apps ? <AppSwitcher {...apps} /> : null}
           {notifications && account ? <Bell {...notifications} /> : null}
           {account ? (
             <AccountMenu {...account} />
