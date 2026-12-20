@@ -26,6 +26,7 @@ import Notification01Icon from "@hugeicons/core-free-icons/Notification01Icon";
 import SmartPhone01Icon from "@hugeicons/core-free-icons/SmartPhone01Icon";
 import Delete02Icon from "@hugeicons/core-free-icons/Delete02Icon";
 import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import GridViewIcon from "@hugeicons/core-free-icons/GridViewIcon";
 
 /**
  * Line icons from the Hugeicons free set (MIT licence), chosen by Lloyd on
@@ -183,3 +184,6 @@ export const IconDelete = makeIcon("IconDelete", draw(Delete02Icon));
 
 /** A clock face: a time. */
 export const IconClock = makeIcon("IconClock", draw(Clock01Icon));
+
+/** Four squares: the app switcher button that lists other Scout Apps. */
+export const IconApps = makeIcon("IconApps", draw(GridViewIcon));

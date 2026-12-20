@@ -23,6 +23,7 @@
 @import "./components/Footer/Footer.css";
 @import "./components/PhoneTabs/PhoneTabs.css";
 @import "./components/AccountMenu/AccountMenu.css";
+@import "./components/AppSwitcher/AppSwitcher.css";
 @import "./components/ManageMenu/ManageMenu.css";
 @import "./components/ActionMenu/ActionMenu.css";
 @import "./components/Dialog/Dialog.css";
