@@ -77,10 +77,10 @@ export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["su
 export const Appearance: Story = { args: { defaultOpen: true } };
 /** Appearance on a phone: each choice is a full-width 48px row. */
 export const AppearanceOnPhone: Story = { args: { defaultOpen: true }, globals: { viewport: { value: "phone" } } };
-/** Keyboard focus on a choice: arrow keys move between Automatic, Light and Dark. */
+/** Keyboard focus on Automatic: arrow keys move between Automatic, Light and Dark. */
 export const AppearanceKeyboardFocus: Story = {
   args: { defaultOpen: true },
-  parameters: { pseudo: { focusVisible: [".sa-appearance__input"] } },
+  parameters: { pseudo: { focusVisible: ["label.sa-appearance__choice:first-of-type .sa-appearance__input"] } },
 };
 /** For an app that shows the choice on its own settings page instead. */
 export const WithoutAppearance: Story = { args: { defaultOpen: true, appearance: false } };
