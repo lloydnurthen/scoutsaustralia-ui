@@ -24,7 +24,7 @@ This repo is the shared component package and Storybook for every Scout app (Cam
 Tabs and the top bar are places. The photo is you. Every app follows this, and the components enforce it where they can (see Foundations, Navigation rule, in Storybook).
 
 - At most five phone tabs. A top-bar drop-down counts as one. With six or more places, the fifth tab is More, which opens its own page listing every place. More never goes to the profile.
-- The profile photo (48px, yellow initials when there's no photo) opens the account menu: name and email, My profile, Password and sign-in, Email settings, the app's own pages about the person, then Sign Out (a form POST). Never places, admin tools, Help or the More list.
+- The profile photo (48px, yellow initials when there's no photo) opens the account menu: name and email, My profile, Password and sign-in, Email settings, the app's own pages about the person, Appearance (Automatic, Light or Dark, kept on the device), then Sign Out (a form POST). Never places, admin tools, Help or the More list.
 - My profile lives only behind the photo. Never a tab, never in More, never in the footer.
 - Drop-downs are one level deep and need two or more pages. Use a side menu (ManageMenu, from 900px) for an area with more than seven pages or with groups; on phones that area's landing page lists its pages.
 - The computer top bar is words only, no icons, on a full-width navy band.

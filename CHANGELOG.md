@@ -1,0 +1,48 @@
+# Changelog
+
+What changed in each release of `@scoutsaustralia/ui`. Releases are also tagged on GitHub with notes made from the merged pull requests.
+
+While the version starts with `0.`, a change to the middle number (`0.4.5` to `0.5.0`) can need small changes in the app, so read its entry first. A change to the last number is a fix and is always safe to take.
+
+## 0.5.0
+
+### Added
+
+- **Appearance in the account menu.** Behind the photo, just above Sign Out: Automatic (follows the device, the default), Light and Dark, as a radio group. Each choice is a 48px row, works with the keyboard (arrow keys move between them) and is read out as one group called "Appearance". It meets WCAG 2.2 AA in both themes.
+- The choice is kept on the device only, in localStorage under `sa-theme`. Nothing goes to a server and nothing about the person is stored. Light and Dark set `data-theme` on the html element; Automatic removes it, so the system setting decides. Every Scout App shares the key, so a choice carries across apps on the same site, and other open tabs follow it.
+- `themeScript`: a tiny script for the first line of the page's head, so a stored choice applies before the first paint, with no flash of the wrong theme. It also makes the radio buttons work on server-rendered pages with no React. `themeScriptHash` is its `sha256-` hash, for a Content Security Policy's script-src.
+- `AppearanceChoice`, for an app that also wants the choice on its own settings page, and `getThemeChoice`, `setThemeChoice`, `applyThemeChoice` and `THEME_STORAGE_KEY`.
+- `AccountMenu` takes `appearance={false}` to leave the choice out. It's on by default, so every app offers it in the same place.
+- Stories: Appearance, Appearance on phone, Appearance keyboard focus and Without appearance. The Navigation rule now says where Appearance lives.
+
+### What apps need to do
+
+1. Put `themeScript` first in the page's head, before the styles. In Next.js (App Router), add it in the root layout's head and put `suppressHydrationWarning` on the html element, because the script changes it before React loads. The AccountMenu docs page shows the exact code.
+2. If the app has a Content Security Policy, add `themeScriptHash` to script-src, quotes included.
+3. Stop pinning `data-theme` on the html element (such as `data-theme="light"`). A pinned theme overrules Automatic for everyone who hasn't chosen.
+
+Without the head script, the choice still works, but a stored Light or Dark applies only once React has loaded. On a page that blocks every script, the Appearance group is hidden, because it couldn't do anything.
+
+## 0.4.5
+
+- Button words are Title Case, with the small-words rule (PR 65).
+
+## 0.4.4
+
+- A test guards the iPhone top bar fix (PR 63).
+
+## 0.4.3
+
+- The top bar is sticky, so the strip behind the iPhone clock stays navy (PR 61).
+
+## 0.4.2
+
+- Fixed the light bar above the top bar in iPhone home-screen apps (PR 59).
+
+## 0.4.1
+
+- Fixed the white blur above the top bar on iPhones (PR 57).
+
+## 0.4.0
+
+- Stacked ButtonRow for cards, and form buttons line up (PR 55).

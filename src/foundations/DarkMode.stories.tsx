@@ -41,7 +41,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Dark mode follows the person\'s system setting, with no switch to build. An app can force it with data-theme="dark" or "light" on the html element. ' +
+          'Dark mode follows the person\'s system setting, unless the person picks Light or Dark under Appearance in the account menu, which sets data-theme on the html element. Apps don\'t build their own switch or pin data-theme. ' +
           "Every dark colour is already a brand or Design System colour, and every pair meets WCAG 2.2 AA. Navy text becomes white, and navy fills " +
           "(main buttons, the current page) become white with navy words. The TopBar stays navy. Use the Theme menu in the toolbar to compare.",
       },

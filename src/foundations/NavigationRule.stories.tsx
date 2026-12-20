@@ -13,12 +13,14 @@ const RULE = `
 
 1. **Places on a phone.** Up to five tabs. A top-bar drop-down counts as one tab. With six or more places, the fifth tab is More, which opens its own More page listing every place. More never goes to the profile or account page.
 2. **The photo.** The right of the top bar shows the person's Scout Apps photo, 48px round, with yellow initials when there's no photo or it won't load. It's read out as "Your account, name".
-3. **Behind the photo.** Name and email, then My profile, Password and sign-in, Email settings, and the app's own pages about you (such as My record or My emails), then Sign Out, which posts a form. Never places to go, admin tools, Help, the More list or anything about other people.
+3. **Behind the photo.** Name and email, then My profile, Password and sign-in, Email settings, and the app's own pages about you (such as My record or My emails), then Appearance (Automatic, Light or Dark), then Sign Out, which posts a form. Never places to go, admin tools, Help, the More list or anything about other people.
 4. **Drop-downs.** On computers, two or more related pages can share one top-bar word that opens a list, one level deep (a details disclosure, so it works with no page scripts). On a phone the drop-down is one tab that goes to a page listing the same pages (PlaceList). A group with one page is a plain link.
 5. **My profile lives in one place**: behind the photo. It's never a tab, never in More and never in the footer.
 6. **Side menu or drop-down.** Use a drop-down for up to seven pages. Use a side menu (ManageMenu, from 900px) for an area with more than seven pages or with groups inside it, such as Manage or Admin. On phones there's no side menu: the area's landing page lists its pages (PlaceList) and each page has a link back.
 
 7. **One place means no tabs.** Tabs appear only for people with two or more places. With one place (often just Help), there's no tab bar: that word stays in the top bar on phones too, and the page keeps no space for tabs. So where most people only have Help and admins have more, only admins get tabs. PhoneTabs does this by itself when given fewer than two items.
+
+**Appearance lives behind the photo.** Every Scout App offers Automatic, Light and Dark in the same place: the account menu, just above Sign Out. Automatic follows the device and is the default. The choice is kept on that device only. It's never a top-bar button, a tab or a footer link, and an app's own settings page may repeat it but not move it. See Navigation/AccountMenu.
 
 Every target is at least 48px. Words in tabs are ten letters at most, so they fit at 360px: Roles, not Appointments.
 `;
