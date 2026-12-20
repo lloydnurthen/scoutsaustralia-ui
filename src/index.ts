@@ -71,6 +71,17 @@ export { PhoneTabs } from "./components/PhoneTabs/PhoneTabs";
 export type { PhoneTabsProps, PhoneTab } from "./components/PhoneTabs/PhoneTabs";
 export { AccountMenu } from "./components/AccountMenu/AccountMenu";
 export type { AccountMenuProps, AccountLink } from "./components/AccountMenu/AccountMenu";
+export { AppearanceChoice } from "./components/AccountMenu/AppearanceChoice";
+export type { AppearanceChoiceProps } from "./components/AccountMenu/AppearanceChoice";
+export {
+  themeScript,
+  themeScriptHash,
+  THEME_STORAGE_KEY,
+  getThemeChoice,
+  setThemeChoice,
+  applyThemeChoice,
+} from "./theme/theme";
+export type { ThemeChoice } from "./theme/theme";
 export { ManageMenu } from "./components/ManageMenu/ManageMenu";
 export type { ManageMenuProps, ManageSection, ManageArea, ManageLink } from "./components/ManageMenu/ManageMenu";
 export { ActionMenu } from "./components/ActionMenu/ActionMenu";

@@ -30,7 +30,7 @@ Dark mode follows each person's system setting. The library's styles set the pag
 body { color: var(--sa-text); }
 ```
 
-To force one theme, put `data-theme="light"` or `data-theme="dark"` on the html element. See Foundations, Dark mode, for the palette.
+People can pick Automatic, Light or Dark under Appearance in the account menu (the photo). Automatic follows the device and is the default. The choice is kept on that device in localStorage and shown with `data-theme="light"` or `data-theme="dark"` on the html element. Put the package's `themeScript` first in the page's head so a stored choice applies before the first paint, and don't pin `data-theme` yourself, or the choice can't change it. See Navigation, AccountMenu, for the head script and its CSP hash, and Foundations, Dark mode, for the palette.
 
 ## Icons
 

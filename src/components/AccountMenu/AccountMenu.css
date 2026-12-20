@@ -68,3 +68,60 @@
 .sa-account-menu__title { font-size: var(--sa-text-base); font-weight: 700; color: var(--sa-navy); }
 .sa-account-menu__detail { font-size: var(--sa-text-md); color: var(--sa-text); }
 .sa-account-menu__signout { margin: var(--sa-space-2) var(--sa-space-5) 0; }
+
+/* Appearance: Automatic, Light or Dark, as radio buttons. Each row is a 48px
+   target. Hidden until a script can apply the choice (the head script or
+   React marks the html element), so it never shows as a control that does
+   nothing on a page that blocks scripts. */
+.sa-appearance { display: none; box-sizing: border-box; margin: 0; padding: var(--sa-space-2) 0; border: 0; min-width: 0; font-family: var(--sa-font-sans); }
+html[data-sa-appearance] .sa-appearance { display: block; }
+.sa-account-menu__appearance { border-top: 1px solid var(--sa-border); margin-top: var(--sa-space-2); }
+.sa-appearance__legend {
+  float: left; /* lets the legend sit inside the fieldset's padding like a heading */
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--sa-space-2) var(--sa-space-5) var(--sa-space-1);
+  font-size: var(--sa-text-md);
+  font-weight: 700;
+  color: var(--sa-text);
+}
+.sa-appearance__legend + * { clear: both; }
+.sa-appearance__choice {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--sa-space-3);
+  min-height: var(--sa-touch);
+  padding: var(--sa-space-2) var(--sa-space-5);
+  cursor: pointer;
+}
+.sa-appearance__choice:hover { background: var(--sa-hover); }
+.sa-appearance__choice:has(.sa-appearance__input:checked) { background: var(--sa-selected); }
+.sa-appearance__choice:has(.sa-appearance__input:focus-visible) { outline: 3px solid var(--sa-blue); outline-offset: -3px; }
+.sa-appearance__input {
+  flex: none;
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--sa-control-border);
+  border-radius: 50%;
+  background: var(--sa-surface);
+  cursor: pointer;
+}
+.sa-appearance__input:checked {
+  border-color: var(--sa-blue);
+  background: var(--sa-blue);
+  box-shadow: inset 0 0 0 4px var(--sa-surface);
+}
+.sa-appearance__input:focus-visible { outline: none; }
+.sa-appearance__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sa-appearance__title { font-size: var(--sa-text-base); font-weight: 700; color: var(--sa-navy); }
+.sa-appearance__detail { font-size: var(--sa-text-md); color: var(--sa-text); }
+@media (forced-colors: active) {
+  .sa-appearance__input { border-color: ButtonText; background: Canvas; }
+  .sa-appearance__input:checked { border-color: Highlight; background: Highlight; box-shadow: inset 0 0 0 4px Canvas; }
+  .sa-appearance__choice:has(.sa-appearance__input:focus-visible) { outline-color: Highlight; }
+}

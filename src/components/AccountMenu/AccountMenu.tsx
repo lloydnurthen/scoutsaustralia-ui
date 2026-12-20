@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Avatar, initialsFrom } from "../Avatar/Avatar";
+import { AppearanceChoice } from "./AppearanceChoice";
 
 export interface AccountLink {
   href: string;
@@ -20,20 +21,27 @@ export interface AccountMenuProps {
   signOutAction: string;
   /** Starts open. For stories and server-rendered pages that show it open. */
   defaultOpen?: boolean;
+  /**
+   * Shows the Appearance choice (Automatic, Light or Dark) above Sign Out.
+   * On by default, so every Scout App offers it in the same place. Add
+   * `themeScript` to the page's head too, so a choice applies before the
+   * first paint.
+   */
+  appearance?: boolean;
 }
 
 /**
  * The round button on the right of the TopBar: the person's photo or yellow
- * initials, opening a panel with their name and email, the app's links and
- * Sign Out. Built on details and summary, so it opens and closes with no
- * scripts; with React, Escape and a tap outside close it too, and focus goes
- * back to the button.
+ * initials, opening a panel with their name and email, the app's links, the
+ * Appearance choice and Sign Out. Built on details and summary, so it opens
+ * and closes with no scripts; with React, Escape and a tap outside close it
+ * too, and focus goes back to the button.
  *
  * The panel is sized to the screen, never to the 48px button: 360px wide at
  * most, and on a phone fixed between the page edges just under the TopBar,
  * so it can't make the page scroll sideways.
  */
-export function AccountMenu({ name, email, photoUrl, links = [], signOutAction, defaultOpen }: AccountMenuProps) {
+export function AccountMenu({ name, email, photoUrl, links = [], signOutAction, defaultOpen, appearance = true }: AccountMenuProps) {
   const details = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -86,6 +94,7 @@ export function AccountMenu({ name, email, photoUrl, links = [], signOutAction, 
             ))}
           </ul>
         ) : null}
+        {appearance ? <AppearanceChoice className="sa-account-menu__appearance" /> : null}
         <form className="sa-account-menu__signout" method="post" action={signOutAction}>
           <button type="submit" className="sa-button sa-button--secondary sa-button--block">
             Sign Out
