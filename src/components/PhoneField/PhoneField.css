@@ -1,0 +1,7 @@
+/* PhoneField: a country button, a line, then the number. */
+.sa-box--phone { gap: 0; padding: 0 var(--sa-space-4) 0 3px; }
+.sa-box--phone .sa-box__input { padding-left: 14px; font-variant-numeric: tabular-nums; }
+.sa-box--phone .sa-picker { margin-right: 6px; }
+.sa-box--phone .sa-picker::after { content: ""; position: absolute; top: 10px; right: -6px; bottom: 10px; border-right: 1px solid var(--sa-line-outline); }
+/* Before scripts run, the select shows the code and as much of the country as fits. */
+.sa-box--phone .sa-picker__select { width: 112px; }

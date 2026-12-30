@@ -1,0 +1,6 @@
+/* TextLink: for going somewhere. Bold on its own, underlined in a sentence. */
+.sa-link { margin: -2px -6px; padding: 2px 6px; border-radius: var(--sa-radius-small); color: var(--sa-link); font-weight: 600; text-decoration: none; text-underline-offset: 4px; }
+.sa-link:hover { color: var(--sa-heading); text-decoration: underline; }
+.sa-link--inline { text-decoration: underline; text-decoration-thickness: 1px; }
+.sa-link--arrow { display: inline-flex; align-items: center; gap: 6px; min-height: var(--sa-touch); font-family: var(--sa-font-sans); }
+.sa-link--arrow > svg { flex: none; }

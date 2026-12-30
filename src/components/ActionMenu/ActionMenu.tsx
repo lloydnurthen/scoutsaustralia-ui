@@ -19,6 +19,8 @@ export interface ActionMenuProps {
   items: ActionMenuItem[];
   /** A round button with three dots, for rows and cards. */
   iconOnly?: boolean;
+  /** The icon for iconOnly. Defaults to three dots. */
+  icon?: ComponentType<IconProps>;
   /** Which edge of the button the menu lines up with. Defaults to "start". */
   align?: "start" | "end";
   /** Extra words after the label for screen readers: "for Wattle Creek Camp". */
@@ -31,7 +33,7 @@ export interface ActionMenuProps {
  * jump, Escape closes and returns to the button, Tab closes. A tap outside
  * closes it too.
  */
-export function ActionMenu({ label, items, iconOnly, align = "start", context }: ActionMenuProps) {
+export function ActionMenu({ label, items, iconOnly, icon: Icon = IconMore, align = "start", context }: ActionMenuProps) {
   const id = useId().replace(/:/g, "");
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -103,7 +105,7 @@ export function ActionMenu({ label, items, iconOnly, align = "start", context }:
       >
         {iconOnly ? (
           <>
-            <IconMore size={20} />
+            <Icon size={20} />
             <span className="sa-visually-hidden">
               {label}
               {context ? <> {context}</> : null}

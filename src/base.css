@@ -54,6 +54,7 @@
    panel), so a tap anywhere else lands on the summary and closes it. An
    open menu's button skips the 1px pressed nudge, which would move that
    layer mid-tap. */
+.sa-switcher[open] > summary::before,
 .sa-link-menu[open] > summary::before,
 .sa-topbar__drop[open] > summary::before,
 .sa-account-menu[open] > summary::before {

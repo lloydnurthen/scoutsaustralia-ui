@@ -9,6 +9,14 @@
 .sa-table tbody tr:first-child { border-top-color: var(--sa-line); }
 .sa-table tbody tr:hover { background: var(--sa-hover); }
 .sa-table tbody th { font-weight: 600; color: var(--sa-heading); }
+.sa-table .sa-table__number { text-align: right; font-variant-numeric: tabular-nums; }
+.sa-table tbody .sa-table__row--current, .sa-table tbody .sa-table__row--current:hover { background: var(--sa-selected); }
+/* A heading that sorts: 44px to press, in the same row height. */
+.sa-table__sort { position: relative; display: inline-flex; align-items: center; gap: var(--sa-space-1); padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.sa-table__sort::after { content: ""; position: absolute; inset: -12px -8px; }
+.sa-table__sort:hover { color: var(--sa-heading); }
+.sa-table__sort-icon--off { opacity: 0; }
+.sa-table__sort:is(:hover, :focus-visible) .sa-table__sort-icon--off { opacity: 1; }
 
 /* On a phone, each row becomes a short labelled block. */
 @media (max-width: 47.99rem) {
@@ -20,6 +28,6 @@
   .sa-table-box--stack .sa-table caption { padding: 14px var(--sa-space-4); }
   .sa-table-box--stack .sa-table tbody tr { padding: 14px var(--sa-space-4); }
   .sa-table-box--stack .sa-table tbody th { display: block; padding: 2px 0; }
-  .sa-table-box--stack .sa-table tbody td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sa-space-3); padding: 2px 0; }
+  .sa-table-box--stack .sa-table tbody td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sa-space-3); padding: 2px 0; text-align: left; }
   .sa-table-box--stack .sa-table tbody td::before { content: attr(data-label); font-size: var(--sa-text-md); font-weight: 600; color: var(--sa-quiet); }
 }

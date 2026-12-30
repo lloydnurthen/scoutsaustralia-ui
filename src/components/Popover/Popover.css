@@ -1,0 +1,25 @@
+/* Popover: explains something where it is. It's the browser's own popover, so
+   it opens, closes on Escape and closes on a tap outside with no scripts. */
+.sa-popover { box-sizing: border-box; width: 340px; max-width: calc(100vw - 32px); padding: 18px 20px; border: 0; border-radius: var(--sa-radius-menu); background: var(--sa-raised); box-shadow: var(--sa-shadow-pop); color: var(--sa-content); font: 400 var(--sa-text-base)/26px var(--sa-font-sans); text-align: left; white-space: normal; }
+.sa-popover[popover]:popover-open { animation: sa-open var(--sa-base) var(--sa-glide); }
+/* Under its button, or above when there's no room. Browsers without anchors show it in the middle. */
+@supports (position-area: bottom) {
+  .sa-popover[popover] { position: fixed; inset: auto; margin: 12px 0; position-area: bottom span-right; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
+}
+.sa-popover__title { display: block; color: var(--sa-heading); font-weight: 600; }
+.sa-popover__words { display: block; margin-top: var(--sa-space-1); color: var(--sa-soft); }
+.sa-popover__more { display: inline-flex; align-items: center; min-height: 32px; margin-top: 6px; font-size: var(--sa-text-md); }
+
+/* GlossaryTerm: dots under a word mean it has a meaning to open here. */
+.sa-term { padding: 0; border: 0; border-radius: 4px; background: none; color: var(--sa-heading); font: inherit; font-weight: 600; text-decoration: underline dotted 2px color-mix(in srgb, currentColor 60%, transparent); text-decoration-skip-ink: none; text-underline-offset: 5px; cursor: pointer; }
+.sa-term:hover { text-decoration: underline solid 2px currentColor; }
+.sa-term:has(+ .sa-popover:popover-open) { background: var(--sa-selected); box-shadow: 0 0 0 2px var(--sa-selected); text-decoration: underline solid 2px currentColor; }
+.sa-term:focus-visible { outline-width: 2px; outline-offset: 1px; }
+
+/* Tooltip: names an icon. */
+.sa-tooltip { position: relative; display: inline-flex; }
+.sa-tooltip__tip { box-sizing: border-box; position: absolute; bottom: calc(100% + var(--sa-space-2)); left: 50%; z-index: 45; width: max-content; max-width: 260px; padding: var(--sa-space-2) var(--sa-space-3); border-radius: var(--sa-radius-small); background: var(--sa-toast); box-shadow: var(--sa-shadow-toast); color: var(--sa-on-toast); font: 400 var(--sa-text-md)/20px var(--sa-font-sans); opacity: 0; visibility: hidden; translate: -50% 0; transition: opacity var(--sa-fast) var(--sa-ease); }
+/* Reaches over the gap, so the pointer can move onto the words. */
+.sa-tooltip__tip::after { content: ""; position: absolute; top: 100%; right: 0; left: 0; height: var(--sa-space-2); }
+.sa-tooltip:not([data-dismissed]):is(:hover, :has(:focus-visible)) .sa-tooltip__tip { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .sa-tooltip__tip { transition: none; } }

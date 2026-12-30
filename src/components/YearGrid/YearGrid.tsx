@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { IconChevronDown } from "../../icons/icons";
 import type { TagTone } from "../Tag/Tag";
 import { safeHref } from "../../hooks/safeUrl";
+import { useReady } from "../../hooks/useReady";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -95,9 +96,8 @@ export interface YearGridProps {
  */
 export function YearGrid({ year, groups, label, rowHeading, emptyText = "No meetings this year", noteKey, rowsName = ["team", "teams"] }: YearGridProps) {
   // Closing a block needs a script, so its buttons only appear once one runs.
-  const [ready, setReady] = useState(false);
+  const ready = useReady();
   const [closed, setClosed] = useState<ReadonlySet<string>>(() => new Set(everyRow(groups).filter((r) => r.closed).map((r) => r.key)));
-  useEffect(() => setReady(true), []);
   const toggle = (key: string) =>
     setClosed((was) => {
       const next = new Set(was);

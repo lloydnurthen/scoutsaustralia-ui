@@ -11,8 +11,8 @@
 /* A date: in person, online or cancelled. */
 .sa-year__day { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 32px; padding: 0 10px; border-radius: var(--sa-radius-small); background: var(--sa-info-bg); color: var(--sa-info); font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; text-align: center; text-decoration: none; }
 .sa-year__day--success { background: var(--sa-success-bg); color: var(--sa-success-text); }
-.sa-year__day--warning { background: var(--sa-warning-bg); color: var(--sa-warning-text); }
-.sa-year__day--error { background: var(--sa-error-bg); color: var(--sa-error-text); }
+.sa-year__day--warning, .sa-year__day--amber { background: var(--sa-warning-bg); color: var(--sa-warning-text); }
+.sa-year__day--danger { background: var(--sa-error-bg); color: var(--sa-error-text); }
 .sa-year__day--neutral { background: var(--sa-neutral-bg); color: var(--sa-neutral-text); }
 .sa-year__day--struck .sa-year__text { text-decoration: line-through; }
 .sa-year__text { white-space: nowrap; }

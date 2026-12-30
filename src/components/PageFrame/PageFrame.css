@@ -1,0 +1,11 @@
+/* PageFrame: the page's width and margins, with room for a side menu from
+   900px, where ManageMenu shows. */
+.sa-frame { box-sizing: border-box; width: 100%; max-width: var(--sa-max); margin: 0 auto; padding: var(--sa-space-6) var(--sa-gutter) var(--sa-space-10); color: var(--sa-content); font: 400 var(--sa-text-base)/26px var(--sa-font-sans); }
+.sa-frame__main { min-width: 0; }
+.sa-frame__main:focus { outline: none; }
+.sa-frame__menu { display: none; }
+@media (min-width: 768px) { .sa-frame { padding: var(--sa-space-8) var(--sa-space-6) var(--sa-space-10); } }
+@media (min-width: 900px) {
+  .sa-frame--menu { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--sa-space-10); align-items: start; }
+  .sa-frame__menu { display: block; }
+}

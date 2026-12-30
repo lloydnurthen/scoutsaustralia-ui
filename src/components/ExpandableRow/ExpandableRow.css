@@ -1,0 +1,16 @@
+/* ExpandableRow: a details disclosure with a thin line above it. */
+.sa-expand { border-top: 1px solid var(--sa-line); color: var(--sa-soft); font: 400 var(--sa-text-base)/26px var(--sa-font-sans); interpolate-size: allow-keywords; }
+.sa-expand:last-child, .sa-expand:not(:has(+ .sa-expand)) { border-bottom: 1px solid var(--sa-line); }
+.sa-expand > summary { display: flex; align-items: center; gap: var(--sa-space-3); min-height: 56px; padding: var(--sa-space-2) 0; border-radius: var(--sa-radius-small); color: var(--sa-heading); font-weight: 600; line-height: 24px; list-style: none; cursor: pointer; }
+.sa-expand > summary::-webkit-details-marker { display: none; }
+.sa-expand > summary::marker { content: ""; }
+.sa-expand > summary:hover { color: var(--sa-link); }
+.sa-expand > summary:focus-visible { outline-offset: -3px; }
+.sa-expand__chevron { flex: none; margin-left: auto; transition: transform var(--sa-base) var(--sa-glide); }
+.sa-expand[open] > summary .sa-expand__chevron { transform: rotate(180deg); }
+.sa-expand__body { padding: 0 40px 20px 0; }
+.sa-expand__body > :first-child { margin-top: 0; }
+.sa-expand__body > :last-child { margin-bottom: 0; }
+.sa-expand::details-content { height: 0; overflow: clip; transition: height var(--sa-slow) var(--sa-glide), content-visibility var(--sa-slow) allow-discrete; }
+.sa-expand[open]::details-content { height: auto; }
+@media (prefers-reduced-motion: reduce) { .sa-expand::details-content, .sa-expand__chevron { transition: none; } }

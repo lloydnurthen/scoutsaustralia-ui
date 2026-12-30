@@ -1,4 +1,5 @@
-import { IconClose } from "../../icons/icons";
+import type { MouseEventHandler } from "react";
+import { IconClose, IconPlus } from "../../icons/icons";
 import { Avatar } from "../Avatar/Avatar";
 
 export interface PersonChipProps {
@@ -23,6 +24,22 @@ export function PersonChip({ name, src, plain, onRemove }: PersonChipProps) {
         </button>
       ) : null}
     </span>
+  );
+}
+
+export interface AddChipProps {
+  /** What it adds, in sentence case: "Add a tag". */
+  children: string;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
+}
+
+/** The last chip in a row, to add another. */
+export function AddChip({ children, onClick }: AddChipProps) {
+  return (
+    <button type="button" className="sa-chip sa-chip--add" onClick={onClick}>
+      <IconPlus size={18} />
+      {children}
+    </button>
   );
 }
 

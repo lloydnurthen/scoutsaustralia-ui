@@ -1,0 +1,7 @@
+/* AnnouncementBar: one message for everyone. */
+.sa-announce { box-sizing: border-box; display: flex; align-items: center; gap: var(--sa-space-3); min-height: 52px; padding: var(--sa-space-1) var(--sa-space-2) var(--sa-space-1) 20px; border-radius: var(--sa-radius-menu); background: var(--sa-info-bg); color: var(--sa-info); font: 400 var(--sa-text-control)/20px var(--sa-font-sans); }
+.sa-announce--warning { background: var(--sa-warning-bg); color: var(--sa-warning-text); }
+.sa-announce > svg { flex: none; }
+.sa-announce__words { flex: 1; margin: 0; padding: var(--sa-space-2) 0; }
+.sa-announce a:not(.sa-icon-button) { color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.sa-announce .sa-icon-button { color: inherit; }

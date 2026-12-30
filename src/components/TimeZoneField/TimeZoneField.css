@@ -1,0 +1,13 @@
+/* TimeZoneField: a time, a line, then the place it belongs to. */
+.sa-box--zone { padding: 0 3px 0 var(--sa-space-4); }
+.sa-box--zone .sa-picker { margin-left: 6px; }
+.sa-box--zone .sa-picker::after { content: ""; position: absolute; top: 10px; left: -6px; bottom: 10px; border-left: 1px solid var(--sa-line-outline); }
+.sa-box--zone .sa-picker__select { width: 130px; }
+.sa-box--zone > input::-webkit-calendar-picker-indicator { display: none; }
+
+/* EventTime: when something is, and when that is for the reader. */
+.sa-when { display: grid; gap: var(--sa-space-1); color: var(--sa-content); font: 400 var(--sa-text-base)/26px var(--sa-font-sans); }
+.sa-when p { margin: 0; }
+.sa-when__date { color: var(--sa-quiet); font-size: var(--sa-text-md); line-height: 20px; }
+.sa-when__time { color: var(--sa-heading); font-weight: 600; }
+.sa-when__yours { color: var(--sa-soft); }

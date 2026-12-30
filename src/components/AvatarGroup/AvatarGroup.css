@@ -1,0 +1,5 @@
+/* AvatarGroup: several people in one small space. */
+.sa-avatars { display: inline-flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.sa-avatars li { display: flex; border-radius: 50%; box-shadow: 0 0 0 2px var(--sa-avatars-ring, var(--sa-ground)); }
+.sa-avatars li + li { margin-left: -6px; }
+.sa-avatars--36 li + li { margin-left: -5px; }
