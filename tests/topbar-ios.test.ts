@@ -26,7 +26,7 @@ describe("TopBar keeps the iPhone clock on solid navy (iOS 26 and later)", () =>
     expect(block).toMatch(/position:\s*sticky;/);
     expect(block).toMatch(/top:\s*0;/);
     expect(block).toMatch(/z-index:\s*30;/);
-    expect(block).toMatch(/background:\s*var\(--sa-navy\);/);
+    expect(block).toMatch(/background:\s*var\(--sa-brand-navy\);/);
   });
 
   it("never pads by the status bar's height", () => {

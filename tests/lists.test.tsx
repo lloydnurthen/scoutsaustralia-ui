@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { Avatar, initialsFrom } from "../src/components/Avatar/Avatar";
 import { Card, CardGrid } from "../src/components/Card/Card";
 import { Filters } from "../src/components/Filters/Filters";
-import { Pagination } from "../src/components/Pagination/Pagination";
+import { Pagination, ShowMore } from "../src/components/Pagination/Pagination";
 import { PersonChipList } from "../src/components/PersonChip/PersonChip";
 import { Pill } from "../src/components/Pill/Pill";
 import { Tabs } from "../src/components/Tabs/Tabs";
@@ -47,7 +47,7 @@ describe("PersonChipList", () => {
 });
 
 describe("Filters", () => {
-  it("has a labelled region, a toggle that controls the fields, Clear Filters and a result count", async () => {
+  it("has a labelled region, a toggle that controls the fields, Clear filters and a result count", async () => {
     const onClear = vi.fn();
     const { container } = render(
       <Filters label="Filter applications" activeCount={2} onClear={onClear} resultText="18 applications">
@@ -61,7 +61,7 @@ describe("Filters", () => {
     const toggle = details.querySelector("summary")!;
     expect(toggle).toHaveTextContent("Filters(2 set)");
     details.open = true;
-    fireEvent.click(screen.getByRole("button", { name: "Clear Filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
     expect(onClear).toHaveBeenCalled();
     expect(screen.getByRole("status")).toHaveTextContent("18 applications");
     expect(await axeViolations(container)).toEqual([]);
@@ -70,7 +70,7 @@ describe("Filters", () => {
 
 describe("Pagination", () => {
   it("shows first, last and neighbours with gaps, marks the current page, and links Previous and Next", async () => {
-    const { container } = render(<Pagination page={6} pageCount={12} hrefFor={(p) => `?page=${p}`} />);
+    const { container } = render(<Pagination numbers page={6} pageCount={12} hrefFor={(p) => `?page=${p}`} />);
     const nav = screen.getByRole("navigation", { name: "Pages" });
     const numbers = within(nav)
       .getAllByRole("link", { name: /^Page \d+$/ })
@@ -81,6 +81,18 @@ describe("Pagination", () => {
     expect(screen.getByRole("link", { name: "Next page" })).toHaveAttribute("href", "?page=7");
     expect(screen.getByText("Page 6 of 12")).toBeInTheDocument();
     expect(await axeViolations(container)).toEqual([]);
+  });
+  it("shows only where you are unless numbers are asked for", () => {
+    render(<Pagination page={6} pageCount={12} hrefFor={(p) => `?page=${p}`} />);
+    expect(screen.queryByRole("link", { name: "Page 7" })).toBeNull();
+    expect(screen.getByText("Page 6 of 12")).toBeInTheDocument();
+  });
+  it("counts what's showing and drops Show more once it's all there", () => {
+    const { rerender } = render(<ShowMore shown={24} total={86} things="events" href="?show=48" />);
+    expect(screen.getByRole("status")).toHaveTextContent("24 of 86 events");
+    expect(screen.getByRole("link", { name: "Show more events" })).toHaveAttribute("href", "?show=48");
+    rerender(<ShowMore shown={86} total={86} things="events" href="?show=48" />);
+    expect(screen.queryByRole("link")).toBeNull();
   });
   it("leaves out Previous on the first page and shows nothing for one page", () => {
     const { rerender } = render(<Pagination page={1} pageCount={3} hrefFor={(p) => `#${p}`} />);

@@ -1,5 +1,5 @@
-// Turns tokens/tokens.json (copied unchanged from the Scouts Design System)
-// into the CSS and TypeScript the components use. tokens.json is the only
+// Turns tokens/tokens.json (the shared component set's values) into the CSS
+// and TypeScript the components use, light and dark. tokens.json is the only
 // source of colours and sizes: never add a value here or in a component.
 //
 //   node scripts/build-tokens.mjs          write the generated files
@@ -23,15 +23,36 @@ const fail = (msg) => {
 };
 
 const nameOk = (n) => /^sa-[a-z0-9-]+$/.test(n);
-const groups = ["color", "spacing", "radius", "shadow", "size", "textSize"];
+const groups = ["color", "spacing", "radius", "shadow", "size", "textSize", "motion"];
 for (const g of groups) {
   if (!tokens[g] || !Array.isArray(tokens[g].tokens)) fail(`missing group "${g}"`);
   for (const t of tokens[g].tokens) {
     if (!nameOk(t.name)) fail(`bad token name "${t.name}" in ${g}`);
     if (typeof t.value !== "string" || !t.value.trim()) fail(`empty value for ${t.name}`);
-    if (g === "color" && !/^#[0-9a-f]{6}$/i.test(t.value)) fail(`${t.name} is not a 6-digit hex colour`);
   }
 }
+const colours = [...tokens.color.tokens, ...tokens.color.earlierNames];
+for (const t of colours) {
+  if (!nameOk(t.name)) fail(`bad token name "${t.name}" in color`);
+  for (const v of [t.value, t.dark, t.onNavy ?? t.dark]) {
+    if (!/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(v)) fail(`${t.name} is not a 6 or 8-digit hex colour`);
+  }
+}
+if (new Set(colours.map((t) => t.name)).size !== colours.length) fail("a colour name is used twice");
+
+// Navy bands on a light page use the dark values. Panels that open from a
+// band go back to the page's own values.
+const BANDS = ":is(.sa-on-navy, .sa-topbar:not(.sa-topbar--white), .sa-banner)";
+const PANELS = ":is(.sa-own-colours, .sa-account-menu__panel, .sa-topbar__panel, .sa-switcher__panel)";
+const DARK = [':root[data-theme="dark"]', ':root:not([data-theme="light"])'];
+const lines = (pick, indent = "  ") => colours.map((t) => `${indent}--${t.name}: ${pick(t)};`);
+const light = lines((t) => t.value);
+// A shadow has a dark value only when it needs a line to show up on navy.
+const dark = (indent = "  ") => [
+  ...lines((t) => t.dark, indent),
+  ...tokens.shadow.tokens.filter((t) => t.dark).map((t) => `${indent}--${t.name}: ${t.dark};`),
+];
+const band = lines((t) => t.onNavy ?? t.dark);
 
 const decl = (t) => `  --${t.name}: ${t.value};`;
 const sans = tokens.type.families.sans;
@@ -53,15 +74,29 @@ const typeClasses = tokens.type.groups
 
 const css = [
   header("/*"),
-  `:root, [data-theme="light"] {`,
-  ...tokens.color.tokens.map(decl),
-  ...tokens.shadow.tokens.map(decl),
+  `:root, [data-theme="light"], ${PANELS} {`,
+  ...light,
+  `}`,
+  `${BANDS} {`,
+  ...band,
+  `}`,
+  `${DARK[0]}, ${DARK[0]} ${PANELS} {`,
+  `  color-scheme: dark;`,
+  ...dark(),
+  `}`,
+  `@media (prefers-color-scheme: dark) {`,
+  `  ${DARK[1]}, ${DARK[1]} ${PANELS} {`,
+  `    color-scheme: dark;`,
+  ...dark("    "),
+  `  }`,
   `}`,
   `:root {`,
   ...tokens.spacing.tokens.map(decl),
   ...tokens.radius.tokens.map(decl),
   ...tokens.size.tokens.map(decl),
   ...tokens.textSize.tokens.map(decl),
+  ...tokens.shadow.tokens.map(decl),
+  ...tokens.motion.tokens.map(decl),
   `  --sa-font-sans: ${sans};`,
   `  /* Same name as Campfire's theme.css, for apps moving across. */`,
   `  --font-sans: var(--sa-font-sans);`,
@@ -74,7 +109,7 @@ const fonts = [
   header("/*"),
   ...tokens.type.fonts.map(
     (f) =>
-      `@font-face { font-family: "${f.family}"; src: url("../${f.file}") format("truetype"); font-weight: ${f.weight}; font-style: ${f.style}; font-display: swap; }`,
+      `@font-face { font-family: "${f.family}"; src: url("../${f.file}") format("woff2"); font-weight: ${f.weight}; font-style: ${f.style}; font-display: swap; }`,
   ),
   "",
 ].join("\n");
@@ -84,12 +119,14 @@ const ts = [
   header("//"),
   `export const tokens = ${JSON.stringify(
     {
-      color: byName(tokens.color.tokens),
+      color: byName(colours),
+      dark: Object.fromEntries(colours.map((t) => [t.name, t.dark])),
       spacing: byName(tokens.spacing.tokens),
       radius: byName(tokens.radius.tokens),
       shadow: byName(tokens.shadow.tokens),
       size: byName(tokens.size.tokens),
       textSize: byName(tokens.textSize.tokens),
+      motion: byName(tokens.motion.tokens),
       fontSans: sans,
     },
     null,
@@ -116,5 +153,5 @@ if (check) {
 } else {
   mkdirSync(outDir, { recursive: true });
   for (const [file, content] of Object.entries(outputs)) writeFileSync(join(outDir, file), content);
-  console.log(`tokens: wrote ${Object.keys(outputs).join(", ")} from ${tokens.color.tokens.length} colours`);
+  console.log(`tokens: wrote ${Object.keys(outputs).join(", ")} from ${colours.length} colours`);
 }

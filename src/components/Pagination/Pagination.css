@@ -1,38 +1,36 @@
-/* Pagination: 48px targets; numbers from 768px, "Page 3 of 12" below. */
-.sa-pages {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sa-space-2);
-  font-family: var(--sa-font-sans);
-}
+/* Pagination: Previous, where you are, and Next. Page numbers from 768px, if asked for. */
+.sa-pages { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sa-space-2); font-family: var(--sa-font-sans); }
 .sa-pages__step,
 .sa-pages__num {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--sa-space-1);
+  gap: var(--sa-space-2);
   min-width: var(--sa-touch);
   min-height: var(--sa-touch);
-  padding: 0 var(--sa-space-3);
+  padding: 0 14px;
   border-radius: var(--sa-radius-pill);
-  color: var(--sa-navy);
-  font-size: var(--sa-text-base);
-  font-weight: 700;
+  color: var(--sa-on-tonal);
+  font-size: var(--sa-text-control);
+  font-weight: 600;
   text-decoration: none;
+  justify-self: start;
 }
+.sa-pages__step:last-child { justify-self: end; }
 .sa-pages__step--none { visibility: hidden; }
 .sa-pages__step:hover,
 .sa-pages__num:hover { background: var(--sa-hover); }
-.sa-pages__num[aria-current="page"] { background: var(--sa-navy); color: var(--sa-on-navy); font-weight: 900; }
-.sa-pages__step:focus-visible,
-.sa-pages__num:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
-.sa-pages__where { margin: 0; font-size: var(--sa-text-base); font-weight: 700; color: var(--sa-text); }
+.sa-pages__step:active,
+.sa-pages__num:active { background: var(--sa-press); }
+.sa-pages__num[aria-current="page"] { background: var(--sa-selected); color: var(--sa-heading); }
+.sa-pages__where { margin: 0; font-size: var(--sa-text-md); line-height: 20px; font-weight: 600; white-space: nowrap; color: var(--sa-quiet); }
 .sa-pages__list { display: none; margin: 0; padding: 0; list-style: none; gap: var(--sa-space-1); align-items: center; }
-.sa-pages__gap { min-width: var(--sa-space-6); text-align: center; color: var(--sa-text); }
+.sa-pages__gap { min-width: var(--sa-space-6); text-align: center; color: var(--sa-quiet); }
 @media (min-width: 768px) {
-  .sa-pages { justify-content: center; }
-  .sa-pages__where { display: none; }
+  .sa-pages--numbers .sa-pages__where { display: none; }
   .sa-pages__list { display: flex; }
 }
+/* ShowMore: a count over one button, in the middle. */
+.sa-show-more { display: grid; justify-items: center; gap: var(--sa-space-4); font-family: var(--sa-font-sans); }
+.sa-show-more__count { margin: 0; color: var(--sa-quiet); font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; }

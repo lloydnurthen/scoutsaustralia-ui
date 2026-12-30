@@ -9,8 +9,8 @@ const meta = {
     docs: {
       description: {
         component:
-          "A Section's name on its official colour from the Scouts Australia Brand Guidelines: Joey Scouts brown, Cub Scouts yellow, Scouts green, " +
-          "Venturer Scouts maroon and Rover Scouts red. Joey Scouts use the darkest Joey brown, because the primary brown is under 4.5:1 with white words. " +
+          "A Section's name beside a dot in its official colour: Joey Scouts brown, Cub Scouts yellow, Scouts green, " +
+          "Venturer Scouts maroon and Rover Scouts red. The words carry the meaning, and the dot helps people scan. " +
           "Use the full name by default and the short name where space is tight. The colours stay the same in dark mode.",
       },
     },
@@ -41,6 +41,17 @@ export const ShortNames: Story = {
       <SectionBadge section="scouts" short />
       <SectionBadge section="venturers" short />
       <SectionBadge section="rovers" short />
+    </div>
+  ),
+};
+export const OnNavy: Story = {
+  render: () => (
+    <div className="sa-on-navy sb-navy" style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
+      <SectionBadge section="joeys" />
+      <SectionBadge section="cubs" />
+      <SectionBadge section="scouts" />
+      <SectionBadge section="venturers" />
+      <SectionBadge section="rovers" />
     </div>
   ),
 };

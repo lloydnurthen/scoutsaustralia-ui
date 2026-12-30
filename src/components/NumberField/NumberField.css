@@ -1,0 +1,7 @@
+/* NumberField: a small number with one fewer and one more either side. */
+.sa-box--number { width: 160px; gap: 0; padding: 0 3px; }
+.sa-box--number .sa-box__input { text-align: center; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
+.sa-box--number .sa-box__input::-webkit-inner-spin-button,
+.sa-box--number .sa-box__input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
+.sa-box--number .sa-icon-button { flex: none; }
+.sa-box--number .sa-icon-button:disabled { background: none; }

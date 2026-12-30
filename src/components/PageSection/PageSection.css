@@ -1,0 +1,14 @@
+/* PageSection: a heading, a line of explanation, then groups. Space sets
+   sections apart, so there are no boxes or rules. */
+.sa-page-section { color: var(--sa-content); font: 400 var(--sa-text-base)/26px var(--sa-font-sans); }
+.sa-page-section + .sa-page-section { margin-top: var(--sa-space-16); }
+.sa-page-section__title { margin: 0; color: var(--sa-heading); font-size: var(--sa-text-2xl); font-weight: 600; line-height: 32px; }
+.sa-page-section__intro { margin: var(--sa-space-2) 0 0; max-width: 680px; color: var(--sa-soft); }
+.sa-page-section__body { margin-top: var(--sa-space-5); }
+.sa-page-section__body:has(> .sa-page-section__groups) { margin-top: var(--sa-space-8); }
+.sa-page-section__groups { display: grid; gap: var(--sa-space-6) var(--sa-space-8); }
+@media (min-width: 600px) { .sa-page-section__groups { grid-template-columns: 1fr 1fr; } }
+.sa-page-section__group-title { margin: 0 0 var(--sa-space-3); color: var(--sa-heading); font-size: var(--sa-text-xl); font-weight: 600; line-height: 28px; }
+.sa-page-section__group > :last-child { margin-bottom: 0; }
+.sa-page-section__group > p { margin: 0; }
+.sa-page-section__group > p + p { margin-top: var(--sa-space-1); }

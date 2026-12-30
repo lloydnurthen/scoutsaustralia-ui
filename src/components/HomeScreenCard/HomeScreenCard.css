@@ -1,42 +1,24 @@
-/* HomeScreenCard: a soft blue card near the top of a phone's home page.
-   Hidden on computers and once the app is opened from the home screen. */
-.sa-homescreen {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sa-space-4);
-  margin: 0 0 var(--sa-space-6);
-  padding: var(--sa-space-5);
-  background: var(--sa-tonal);
-  border: 1px solid var(--sa-border);
-  border-radius: var(--sa-radius);
-  color: var(--sa-text);
-  font-family: var(--sa-font-sans);
-}
-@media (min-width: 768px) { .sa-homescreen:not(.sa-homescreen--everywhere) { display: none; } .sa-homescreen { max-width: 36rem; } }
+/* HomeScreenCard: offers to put the app on the phone's home screen. Hidden
+   on computers and once the app is opened from the home screen. */
+.sa-homescreen { box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; margin: 0 0 var(--sa-space-6); padding: var(--sa-space-6); background: var(--sa-surface); border: 1px solid var(--sa-line-outline); border-radius: var(--sa-radius); color: var(--sa-content); font: 400 var(--sa-text-base)/26px var(--sa-font-sans); }
+@media (min-width: 768px) { .sa-homescreen:not(.sa-homescreen--everywhere) { display: none; } .sa-homescreen { max-width: 28rem; } }
 @media (display-mode: standalone), (display-mode: fullscreen) { .sa-homescreen { display: none; } }
-.sa-homescreen__head { display: flex; align-items: center; gap: var(--sa-space-4); }
-.sa-homescreen__icon { flex: none; width: 56px; height: 56px; border-radius: var(--sa-radius-control); }
-.sa-homescreen__title { margin: 0; color: var(--sa-navy); font-size: var(--sa-text-lg); font-weight: 800; line-height: 1.25; }
-.sa-homescreen__lead { margin: 2px 0 0; font-size: var(--sa-text-md); }
-.sa-homescreen__note { margin: 0; font-size: var(--sa-text-md); }
+.sa-homescreen__head { display: flex; align-items: flex-start; gap: var(--sa-space-3); }
+.sa-homescreen__icon { flex: none; width: var(--sa-touch); height: var(--sa-touch); border-radius: var(--sa-radius-control); }
+span.sa-homescreen__icon { display: grid; place-items: center; background: var(--sa-tile); color: var(--sa-heading); }
+.sa-homescreen__title { margin: 0; color: var(--sa-heading); font-size: var(--sa-text-base); font-weight: 600; line-height: 26px; }
+.sa-homescreen__lead,
+.sa-homescreen__note { margin: 0; font-size: var(--sa-text-md); line-height: 20px; color: var(--sa-quiet); }
 .sa-homescreen__actions { display: flex; flex-wrap: wrap; gap: var(--sa-space-3); }
-.sa-homescreen__actions > * { flex: 1 1 8rem; }
-.sa-homescreen__actions .sa-button { width: 100%; }
+.sa-homescreen__actions form { margin: 0; }
 .sa-homescreen__how[open] { flex-basis: 100%; }
 .sa-homescreen__how > summary { list-style: none; }
 .sa-homescreen__how > summary::-webkit-details-marker { display: none; }
 .sa-homescreen__how > summary::marker { content: ""; }
-.sa-homescreen__steps {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sa-space-4);
-  margin-top: var(--sa-space-4);
-  padding: var(--sa-space-4) var(--sa-space-5);
-  background: var(--sa-surface);
-  border-radius: var(--sa-radius-small);
-}
-.sa-homescreen__platform { margin: 0 0 var(--sa-space-2); color: var(--sa-navy); font-size: var(--sa-text-base); font-weight: 800; }
-.sa-homescreen__steps ol { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--sa-space-2); line-height: 1.5; }
-.sa-homescreen__steps strong { color: var(--sa-navy); }
-.sa-homescreen__glyph { vertical-align: -4px; color: var(--sa-navy); }
+.sa-homescreen__steps { display: flex; flex-direction: column; gap: 20px; margin-top: 20px; }
+.sa-homescreen__platform { margin: 0 0 var(--sa-space-2); color: var(--sa-quiet); font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; }
+.sa-homescreen__steps ol { display: flex; flex-direction: column; gap: var(--sa-space-3); margin: 0; padding: 0; list-style: none; counter-reset: sa-step; }
+.sa-homescreen__steps li { position: relative; padding-left: 36px; counter-increment: sa-step; }
+.sa-homescreen__steps li::before { content: counter(sa-step); position: absolute; top: 1px; left: 0; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--sa-heading); color: var(--sa-heading); font-size: var(--sa-text-md); font-weight: 600; line-height: 1; }
+.sa-homescreen__steps strong { font-weight: 600; color: var(--sa-heading); }
+.sa-homescreen__glyph { vertical-align: -4px; color: var(--sa-heading); }

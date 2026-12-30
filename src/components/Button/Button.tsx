@@ -13,14 +13,19 @@ export type ButtonVariant =
   | "on-dark"
   | "outline-on-dark";
 
+export type ButtonSize = "small" | "medium" | "large";
+
 interface CommonProps {
   /**
-   * primary: the one main action on a screen. secondary: other actions.
-   * blue: a strong second action. outline and text: quieter actions.
-   * danger: something that removes or refuses. on-dark and outline-on-dark:
-   * on a navy background.
+   * primary: the one main action on a screen. secondary: other actions, in
+   * soft blue. outline and text: quieter actions. danger: something that
+   * removes or refuses. blue is an earlier name for secondary. on-dark and
+   * outline-on-dark are for navy bands an app draws itself; inside
+   * sa-on-navy, use primary and outline.
    */
   variant?: ButtonVariant;
+  /** small: 36px, beside filters. medium: 44px (the default). large: 52px, beside fields. */
+  size?: ButtonSize;
   /** Fill the width, for the main action on a phone. */
   block?: boolean;
   /**
@@ -33,7 +38,7 @@ interface CommonProps {
   loading?: boolean;
   /** Words shown while loading. Defaults to "Saving". */
   loadingLabel?: string;
-  /** The label, in Title Case with small words in lower case: "Submit Application", "Save and Finish Later". */
+  /** The label, in sentence case, starting with a verb: "Save changes", "Add person". */
   children: ReactNode;
 }
 
@@ -41,11 +46,11 @@ export type ButtonProps = CommonProps & Omit<ButtonHTMLAttributes<HTMLButtonElem
 export type ButtonLinkProps = Omit<CommonProps, "loading" | "loadingLabel"> &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children">;
 
-const classesFor = (variant: ButtonVariant, block: boolean, extra?: string) =>
-  ["sa-button", `sa-button--${variant}`, block && "sa-button--block", extra].filter(Boolean).join(" ");
+const classesFor = (variant: ButtonVariant, size: ButtonSize, block: boolean, extra?: string) =>
+  ["sa-button", `sa-button--${variant}`, size !== "medium" && `sa-button--${size}`, block && "sa-button--block", extra].filter(Boolean).join(" ");
 
 /**
- * A rounded button, at least 48px tall, with hover, pressed, focus, disabled
+ * A rounded button, 44px tall, with hover, pressed, focus, disabled
  * and loading states. For going somewhere, use ButtonLink, which renders a
  * link styled the same. Given an href anyway, Button renders that link
  * rather than a button with an href.
@@ -53,6 +58,7 @@ const classesFor = (variant: ButtonVariant, block: boolean, extra?: string) =>
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
     variant = "secondary",
+    size = "medium",
     block = false,
     disabled = false,
     loading = false,
@@ -69,7 +75,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   if (typeof href === "string") {
     const { href: _href, ...linkRest } = rest as typeof rest & { href?: string };
     return (
-      <ButtonLink variant={variant} block={block} disabled={disabled} className={className} href={href} {...(linkRest as object)}>
+      <ButtonLink variant={variant} size={size} block={block} disabled={disabled} className={className} href={href} {...(linkRest as object)}>
         {children}
       </ButtonLink>
     );
@@ -89,7 +95,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <button
       ref={ref}
       type={type}
-      className={classesFor(variant, block, className)}
+      className={classesFor(variant, size, block, className)}
       aria-disabled={inactive || undefined}
       aria-busy={loading || undefined}
       data-loading={loading || undefined}
@@ -110,13 +116,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
 /** A link that looks like a button, for going somewhere rather than doing something. */
 export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(function ButtonLink(
-  { variant = "secondary", block = false, disabled = false, className, href, children, ...rest },
+  { variant = "secondary", size = "medium", block = false, disabled = false, className, href, children, ...rest },
   ref,
 ) {
   return (
     <a
       ref={ref}
-      className={classesFor(variant, block, className)}
+      className={classesFor(variant, size, block, className)}
       // A disabled link has no href, so it goes nowhere. It keeps the link
       // role and is marked disabled.
       href={disabled ? undefined : safeHref(href)}
@@ -140,10 +146,10 @@ export interface ButtonRowProps {
 }
 
 /**
- * A row of buttons: 24px above, 8px apart, wrapping on a phone, all lined up
- * on their centres. An action that changes data, such as Cancel Booking or
- * Sign Out, goes in its own form POST inside the row; the form adds no box,
- * so its 48px button lines up with the links beside it. With `stack`, the
+ * A row of buttons: 24px above, 12px apart, wrapping on a phone, all lined up
+ * on their centres. An action that changes data, such as Cancel booking or
+ * Sign out, goes in its own form POST inside the row; the form adds no box,
+ * so its button lines up with the links beside it. With `stack`, the
  * buttons fill the width one above the other, and the row has no space
  * above when it's the first thing in a card.
  *

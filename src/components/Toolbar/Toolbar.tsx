@@ -6,7 +6,9 @@ export interface ToolbarProps {
   views?: ReactNode;
   /** Buttons, ButtonLinks and LinkMenus, at most three. Put several downloads in one LinkMenu. */
   children?: ReactNode;
-  /** A Filters part. On a phone its button gets its own row under the actions, so its fields open straight underneath it; on a computer the fields sit underneath. */
+  /** A FilterPills row. It sits beside the views on a computer and under them on a phone. */
+  pills?: ReactNode;
+  /** A Filters part. On a phone its button sits beside a single action, or on its own row with more; on a computer the fields sit underneath. */
   filters?: ReactNode;
 }
 
@@ -27,12 +29,13 @@ export interface ToolbarProps {
  * </div>
  * ```
  */
-export function Toolbar({ views, children, filters }: ToolbarProps) {
+export function Toolbar({ views, pills, children, filters }: ToolbarProps) {
   const cells = Children.toArray(children).length;
-  const style = { "--sa-toolbar-cols": Math.max(1, Math.min(cells, 2)) } as CSSProperties;
+  const style = { "--sa-toolbar-cols": filters && cells === 1 ? 2 : Math.max(1, Math.min(cells, 2)) } as CSSProperties;
   return (
-    <div className="sa-toolbar" style={style}>
+    <div className={filters && cells === 1 ? "sa-toolbar sa-toolbar--pair" : "sa-toolbar"} style={style}>
       {views ? <div className="sa-toolbar__views">{views}</div> : null}
+      {pills ? <div className="sa-toolbar__pills">{pills}</div> : null}
       {children ? <div className="sa-toolbar__actions">{children}</div> : null}
       {filters ? <div className="sa-toolbar__filters">{filters}</div> : null}
     </div>

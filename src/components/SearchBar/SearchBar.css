@@ -1,0 +1,19 @@
+/* SearchBar: the main search on a page, 56px tall. It keeps its white fill on
+   a photo, and follows the page everywhere else. */
+.sa-searchbar { box-sizing: border-box; display: flex; align-items: center; width: 460px; max-width: 100%; height: 56px; margin: 0; padding: 0 var(--sa-space-2) 0 20px; border: 1px solid var(--sa-line-field); border-radius: var(--sa-radius-pill); background: var(--sa-surface); color: var(--sa-content); font-family: var(--sa-font-sans); }
+.sa-searchbar:hover { border-color: var(--sa-soft); }
+.sa-searchbar:has(input:focus-visible) { outline: 3px solid var(--sa-focus); outline-offset: 2px; }
+.sa-searchbar__find { display: flex; flex: 1; align-items: center; gap: var(--sa-space-3); min-width: 0; height: 100%; color: var(--sa-soft); cursor: text; }
+.sa-searchbar__find > svg { flex: none; }
+.sa-searchbar input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; background: none; color: var(--sa-heading); font: 400 var(--sa-text-base)/24px var(--sa-font-sans); text-overflow: ellipsis; appearance: none; -webkit-appearance: none; }
+.sa-searchbar input:focus-visible { outline: none; }
+.sa-searchbar input::placeholder { color: var(--sa-soft); opacity: 1; text-overflow: ellipsis; }
+.sa-searchbar input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.sa-searchbar__kind { position: relative; display: flex; flex: none; align-items: center; max-width: 45%; color: var(--sa-heading); }
+.sa-searchbar__kind::before { content: ""; width: 1px; height: 24px; margin-right: 4px; background: var(--sa-line-outline); }
+.sa-searchbar select { appearance: none; -webkit-appearance: none; min-width: 0; height: 44px; margin: 0; padding: 0 36px 0 14px; border: 0; border-radius: var(--sa-radius-pill); background: none; color: inherit; font: 600 var(--sa-text-control)/20px var(--sa-font-sans); text-overflow: ellipsis; field-sizing: content; cursor: pointer; }
+.sa-searchbar select option { background: var(--sa-raised); color: var(--sa-content); }
+.sa-searchbar select:hover { background: var(--sa-hover); }
+.sa-searchbar select:focus-visible { outline: 3px solid var(--sa-focus); outline-offset: -2px; }
+.sa-searchbar__kind > svg { position: absolute; right: 12px; pointer-events: none; }
+@media (max-width: 599.98px) { .sa-searchbar { padding-left: var(--sa-space-4); } }

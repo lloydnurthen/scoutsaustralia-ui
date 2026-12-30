@@ -194,7 +194,6 @@ export function DateField({
       <label className="sa-field__label" htmlFor={controlId}>
         {label}
       </label>
-      {hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
       <div className="sa-date__box">
         <input
           id={controlId}
@@ -227,7 +226,7 @@ export function DateField({
         </button>
         ) : null}
       </div>
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+      {error ? <FieldError id={errorId}>{error}</FieldError> : hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
 
       {open ? (
         <div
@@ -309,7 +308,7 @@ export function DateField({
               <tr>
                 {DAYS.map((d) => (
                   <th key={d} scope="col" abbr={d}>
-                    {d.slice(0, 2)}
+                    {d.slice(0, 1)}
                   </th>
                 ))}
               </tr>
@@ -356,7 +355,7 @@ export function DateField({
           <div className="sa-date__foot">
             <button
               type="button"
-              className="sa-button sa-button--secondary"
+              className="sa-button sa-button--secondary sa-button--small"
               aria-disabled={blocked(today) || undefined}
               onClick={() => choose(today)}
             >
@@ -364,7 +363,7 @@ export function DateField({
             </button>
             <button
               type="button"
-              className="sa-button sa-button--text"
+              className="sa-button sa-button--text sa-button--small"
               onClick={() => close()}
             >
               Close

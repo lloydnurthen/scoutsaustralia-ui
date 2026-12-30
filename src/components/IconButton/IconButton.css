@@ -1,4 +1,4 @@
-/* IconButton: a 48px circle holding one 24px icon. */
+/* IconButton: a 44px circle holding one 20px icon. */
 .sa-icon-button {
   box-sizing: border-box;
   display: inline-flex;
@@ -8,22 +8,28 @@
   width: var(--sa-touch);
   height: var(--sa-touch);
   padding: 0;
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   border-radius: 50%;
-  color: var(--sa-navy);
+  background: none;
+  color: var(--sa-on-tonal);
   cursor: pointer;
-  transition: background-color 120ms ease;
+  transition: background-color var(--sa-fast) var(--sa-ease), scale var(--sa-base) var(--sa-settle);
 }
+.sa-icon-button:active { scale: 0.96; }
 .sa-icon-button--secondary { background: var(--sa-tonal); }
 .sa-icon-button--secondary:hover { background: var(--sa-tonal-hover); }
-.sa-icon-button--secondary:active { background: var(--sa-calendar-hover); }
-.sa-icon-button--outline { background: var(--sa-surface); border-color: var(--sa-navy); }
-.sa-icon-button--outline:hover { background: var(--sa-hover); }
-.sa-icon-button--outline:active { background: var(--sa-selected); }
-.sa-icon-button:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .sa-icon-button { transition: none; } }
+.sa-icon-button--secondary:active { background: var(--sa-tonal-press); }
+.sa-icon-button--outline { background: var(--sa-surface); border-color: var(--sa-line-control); color: var(--sa-heading); }
+.sa-icon-button--outline:hover { background: var(--sa-hover); border-color: var(--sa-heading); }
+.sa-icon-button--outline:active { background: var(--sa-press); }
+.sa-icon-button--text:hover { background: var(--sa-hover); }
+.sa-icon-button--text:active { background: var(--sa-press); }
+.sa-icon-button--over { background: var(--sa-on-brand-navy); color: var(--sa-brand-navy); box-shadow: var(--sa-shadow-segment); }
+.sa-icon-button:disabled { background: var(--sa-disabled); border-color: transparent; color: var(--sa-off); cursor: not-allowed; scale: none; }
+.sa-icon-button[aria-busy="true"] { cursor: progress; }
+@media (prefers-reduced-motion: reduce) { .sa-icon-button:active { scale: none; } }
 
 /* SectionHeading: a heading with round icon buttons on the right. */
-.sa-section-heading { display: flex; align-items: center; gap: var(--sa-space-3); margin: var(--sa-space-6) 0 var(--sa-space-4); }
-.sa-section-heading > :first-child { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--sa-navy); }
-.sa-section-heading__actions { display: flex; flex: none; gap: var(--sa-space-2); }
+.sa-section-heading { display: flex; align-items: center; gap: var(--sa-space-3); margin: var(--sa-space-8) 0 var(--sa-space-3); }
+.sa-section-heading > :first-child { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--sa-heading); }
+.sa-section-heading__actions { display: flex; flex: none; gap: var(--sa-space-3); }

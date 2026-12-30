@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { IconCalendar, IconPeople, IconSettings } from "../../icons/icons";
 import { ManageMenu } from "./ManageMenu";
 import type { ManageSection } from "./ManageMenu";
 
@@ -53,8 +54,8 @@ const meta = {
       description: {
         component:
           "The side menu on Manage pages. Group labels are in sentence case (decided 7 December, in place of small capitals). " +
-          "Only the area you're in starts open; a single-page area has no arrow. The page you're on is a white row in Black weight with a yellow bar, " +
-          "so it isn't shown by colour alone. Red counts show things waiting; a folded area shows its total. From 900px it is 16rem wide; under that it fills the width.",
+          "Only the area you're in starts open; a single-page area has no arrow. The page you're on is a soft blue row in semibold, and marked for screen readers, " +
+          "so it isn't shown by colour alone. Counts show things waiting; a folded area shows its total. From 900px it is 264px wide; under that it fills the width.",
       },
     },
   },
@@ -75,6 +76,20 @@ export const SinglePageCurrent: Story = {
             areas: s.areas.map((a) => (a.links ? { ...a, links: a.links.map((l) => ({ ...l, current: false })) } : a)),
           },
     ),
+  },
+};
+export const WithIcons: Story = {
+  args: {
+    sections: [
+      {
+        label: "Wattle Creek Jamboree",
+        areas: [
+          { label: "Events", icon: IconCalendar, href: "#events" },
+          { label: "People", icon: IconPeople, links: [{ label: "Applications", href: "#applications", current: true, count: 24 }, { label: "Leaders", href: "#leaders" }] },
+          { label: "Settings", icon: IconSettings, href: "#settings" },
+        ],
+      },
+    ],
   },
 };
 export const Hover: Story = { parameters: { pseudo: { hover: ["a[href='#overview']"] } } };

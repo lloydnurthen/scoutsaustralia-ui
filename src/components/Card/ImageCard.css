@@ -1,0 +1,30 @@
+/* ImageCard: a 16:9 image to the edges, then two lines. */
+.sa-image-card { box-sizing: border-box; position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--sa-line-outline); border-radius: var(--sa-radius); background: var(--sa-surface); box-shadow: var(--sa-shadow-card); color: var(--sa-content); font-family: var(--sa-font-sans); transition: translate var(--sa-slow) var(--sa-glide), box-shadow var(--sa-slow) var(--sa-glide); }
+.sa-image-card__image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--sa-tile); }
+.sa-image-card__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sa-image-card__none { display: grid; place-items: center; height: 100%; color: var(--sa-quiet); }
+.sa-image-card__split { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; height: 100%; }
+.sa-image-card__split > * { min-width: 0; min-height: 0; }
+.sa-image-card__split > :first-child { grid-row: span 2; }
+.sa-image-card__split > :last-child:nth-child(2) { grid-row: span 2; }
+.sa-image-card__more { display: grid; place-items: center; background: var(--sa-brand-navy); color: var(--sa-on-brand-navy); font-size: var(--sa-text-xl); font-weight: 600; }
+.sa-image-card__words { padding: var(--sa-space-4) var(--sa-space-4) 18px; }
+.sa-image-card__name { margin: 0; color: var(--sa-heading); font-size: var(--sa-text-base); font-weight: 600; line-height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-image-card__name a { color: inherit; text-decoration: none; }
+/* The whole card is the target, but it's one link with one name. */
+.sa-image-card__name a::after, .sa-image-card__name label::after { content: ""; position: absolute; inset: 0; border-radius: var(--sa-radius); }
+.sa-image-card__name label { cursor: pointer; }
+.sa-image-card__facts { display: flex; align-items: center; gap: 5px; margin: var(--sa-space-1) 0 0; color: var(--sa-quiet); font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; }
+.sa-image-card__facts > svg { flex: none; }
+.sa-image-card__corner { position: absolute; top: var(--sa-space-3); right: var(--sa-space-3); z-index: 1; }
+.sa-image-card--link:hover { translate: 0 -4px; box-shadow: var(--sa-shadow-lift); }
+.sa-image-card--link:active { translate: 0 -2px; box-shadow: var(--sa-shadow-press); }
+.sa-image-card:has(.sa-image-card__name a:focus-visible), .sa-image-card:has(.sa-image-card__tick:focus-visible) { outline: 3px solid var(--sa-focus); outline-offset: 2px; }
+.sa-image-card__name a:focus-visible, .sa-image-card__tick:focus-visible { outline: none; }
+/* To choose: a round tick box in the corner. */
+.sa-image-card__tick { appearance: none; -webkit-appearance: none; display: grid; place-items: center; box-sizing: border-box; width: 28px; height: 28px; margin: 0; border: 1.5px solid var(--sa-quiet); border-radius: 50%; background: var(--sa-on-brand-navy); cursor: pointer; }
+.sa-image-card__tick:checked { border-color: var(--sa-on-brand-navy); background: var(--sa-primary); }
+.sa-image-card__tick:checked::after { content: ""; width: 12px; height: 7px; margin-top: -4px; border: solid var(--sa-on-primary); border-width: 0 0 2px 2px; rotate: -45deg; }
+.sa-image-card:has(.sa-image-card__tick:checked) { border-color: var(--sa-primary); box-shadow: 0 0 0 1px var(--sa-primary); }
+@media (prefers-reduced-motion: reduce) { .sa-image-card { transition: none; } .sa-image-card--link:is(:hover, :active) { translate: none; } }
+@media (forced-colors: active) { .sa-image-card__tick:checked { background: Highlight; } }

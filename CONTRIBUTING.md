@@ -10,7 +10,7 @@ Anyone building a Scout app can raise a problem or ask for a new part here. You 
    - **New component or change** for a part we don't have yet, or a new state on one we do.
 3. Fill it in and add screenshots if they help. Use made-up names in every example and screenshot, never a real member's details.
 
-Before raising a new component, check [Storybook](https://lloydnurthen.github.io/scoutsaustralia-ui/) and the [Scouts Design System](https://claude.ai/code/artifact/69e32647-30cd-468d-a0ae-c53fc6a08a82) in case it already exists.
+Before raising a new component, check [Storybook](https://lloydnurthen.github.io/scoutsaustralia-ui/) and the [Shared component set](https://claude.ai/artifact/GMAWrjQVrjH7pvrdCBtQcW) in case it already exists.
 
 ## Labels
 

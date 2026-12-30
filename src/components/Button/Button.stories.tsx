@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
+import { IconChevronDown, IconDownload, IconPlus } from "../../icons/icons";
 import { Button, ButtonLink, ButtonRow } from "./Button";
 import type { ButtonVariant } from "./Button";
 
@@ -11,10 +12,10 @@ const meta = {
     docs: {
       description: {
         component:
-          "Rounded buttons, at least 48px tall, with labels in Title Case: every word capitalised except a, an, and, as, at, but, by, for, from, in, of, on, or, the, to and with, unless first or part of the verb (Sign In with Passkey, Save and Finish Later). " +
-          "Everything else on the page is sentence case; see Foundations, Writing guide. " +
-          "Use **primary** for the one main action on a screen, **secondary** for other actions, **blue** for a strong second action, " +
-          "**outline** and **text** for quieter actions, **danger** for something that removes or refuses, and **on-dark** or **outline-on-dark** on navy. " +
+          "Rounded buttons with sentence case labels that start with a verb: Sign in with passkey, Save and finish later. Three sizes: 44px for most, 36px beside filters and 52px beside fields. " +
+          "" +
+          "Use **primary** for the one main action on a screen, **secondary** for other actions, " +
+          "**outline** and **text** for quieter actions, **danger** for something that removes or refuses, and wrap a navy band in `sa-on-navy`, where every button changes to suit. **blue**, **on-dark** and **outline-on-dark** are earlier names that still work. " +
           "Never more than one primary button in a group. " +
           "A disabled button stays in the keyboard order and turns solid grey: say why nearby and link the reason with `aria-describedby`. " +
           "While an action is under way, set `loading` to show a spinner and Saving.",
@@ -27,23 +28,23 @@ const meta = {
       options: ["primary", "secondary", "blue", "outline", "text", "danger", "on-dark", "outline-on-dark"],
     },
   },
-  args: { variant: "primary", children: "Submit Application" },
+  args: { variant: "primary", children: "Submit application" },
 } satisfies Meta<typeof Button>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 const light: [ButtonVariant, string][] = [
-  ["primary", "Submit Application"],
-  ["secondary", "Save and Finish Later"],
-  ["blue", "Sign In with Passkey"],
-  ["outline", "Add Emergency Contact"],
+  ["primary", "Submit application"],
+  ["secondary", "Save and finish later"],
+  ["blue", "Sign in with passkey"],
+  ["outline", "Add emergency contact"],
   ["text", "Cancel"],
-  ["danger", "Remove from Team"],
+  ["danger", "Remove from team"],
 ];
 const dark: [ButtonVariant, string][] = [
-  ["on-dark", "Register Your Interest"],
-  ["outline-on-dark", "Read the Handbook"],
+  ["on-dark", "Register your interest"],
+  ["outline-on-dark", "Read the handbook"],
 ];
 
 const states = ["Rest", "Hover", "Pressed", "Keyboard focus", "Disabled", "Saving"] as const;
@@ -94,26 +95,53 @@ export const AllStates: Story = {
   ),
 };
 
-export const Primary: Story = { args: { variant: "primary", children: "Submit Application" } };
-export const Secondary: Story = { args: { variant: "secondary", children: "Save and Finish Later" } };
-export const Blue: Story = { args: { variant: "blue", children: "Sign In with Passkey" } };
-export const Outline: Story = { args: { variant: "outline", children: "Add Emergency Contact" } };
+export const Primary: Story = { args: { variant: "primary", children: "Submit application" } };
+export const Secondary: Story = { args: { variant: "secondary", children: "Save and finish later" } };
+export const Outline: Story = { args: { variant: "outline", children: "Add emergency contact" } };
 export const Text: Story = { args: { variant: "text", children: "Cancel" } };
-export const Danger: Story = { args: { variant: "danger", children: "Remove from Team" } };
+export const Danger: Story = { args: { variant: "danger", children: "Remove from team" } };
+
+/** Small is 36px to look at and 44px to press. Large matches a 52px field. */
+export const Sizes: Story = {
+  render: () => (
+    <ButtonRow>
+      <Button size="small">Small</Button>
+      <Button>Medium</Button>
+      <Button size="large" variant="primary">
+        Large
+      </Button>
+    </ButtonRow>
+  ),
+};
+export const WithAnIcon: Story = {
+  render: () => (
+    <ButtonRow>
+      <Button variant="primary">
+        <IconPlus size={20} />
+        Add event
+      </Button>
+      <Button>
+        <IconDownload size={20} />
+        Download
+        <IconChevronDown size={20} />
+      </Button>
+    </ButtonRow>
+  ),
+};
 
 export const Hover: Story = {
-  args: { variant: "primary", children: "Submit Application" },
+  args: { variant: "primary", children: "Submit application" },
   parameters: { pseudo: { hover: true } },
 };
 
 export const Pressed: Story = {
-  args: { variant: "primary", children: "Submit Application" },
+  args: { variant: "primary", children: "Submit application" },
   parameters: { pseudo: { active: true } },
 };
 
 export const KeyboardFocus: Story = {
-  args: { variant: "primary", children: "Submit Application" },
-  parameters: { pseudo: { focusVisible: true } },
+  args: { variant: "primary", children: "Submit application" },
+  parameters: { pseudo: { focusVisible: ["button", "a"] } },
 };
 
 /** Disabled buttons say why nearby. The reason is linked with aria-describedby so screen readers read it too. */
@@ -121,7 +149,7 @@ export const Disabled: Story = {
   render: () => (
     <div className="sb-stack">
       <Button variant="primary" disabled aria-describedby="pay-reason">
-        Pay Now
+        Pay now
       </Button>
       <p id="pay-reason" className="sa-type-small" style={{ margin: 0 }}>
         You can pay once Taylor Brooks has approved your application.
@@ -132,11 +160,11 @@ export const Disabled: Story = {
 
 /** While saving, the button shows a spinner and Saving, and ignores more clicks. */
 export const Saving: Story = {
-  args: { variant: "primary", loading: true, children: "Save Changes" },
+  args: { variant: "primary", loading: true, children: "Save changes" },
 };
 
 export const SavingWithOwnWords: Story = {
-  args: { variant: "secondary", loading: true, loadingLabel: "Sending", children: "Send Reminder" },
+  args: { variant: "secondary", loading: true, loadingLabel: "Sending", children: "Send reminder" },
 };
 
 /** A link that looks like a button, for going to another page. */
@@ -144,10 +172,10 @@ export const AsALink: Story = {
   render: () => (
     <ButtonRow>
       <ButtonLink variant="primary" href="#apply">
-        Start Your Application
+        Start your application
       </ButtonLink>
       <ButtonLink variant="outline" href="#handbook">
-        Read the Handbook
+        Read the handbook
       </ButtonLink>
     </ButtonRow>
   ),
@@ -159,10 +187,10 @@ export const FullWidthOnPhone: Story = {
   render: () => (
     <div className="sb-stack">
       <Button variant="primary" block>
-        Submit Application
+        Submit application
       </Button>
       <Button variant="secondary" block>
-        Save and Finish Later
+        Save and finish later
       </Button>
     </div>
   ),
@@ -172,8 +200,8 @@ export const FullWidthOnPhone: Story = {
 export const Row: Story = {
   render: () => (
     <ButtonRow>
-      <Button variant="primary">Save Changes</Button>
-      <Button variant="secondary">Save and Finish Later</Button>
+      <Button variant="primary">Save changes</Button>
+      <Button variant="secondary">Save and finish later</Button>
       <Button variant="text">Cancel</Button>
     </ButtonRow>
   ),
@@ -188,21 +216,21 @@ export const WithAFormButton: Story = {
   render: () => (
     <ButtonRow>
       <ButtonLink variant="secondary" href="#edit">
-        Edit Booking
+        Edit booking
       </ButtonLink>
       <form method="post" action="/bookings/hd-1042/cancel">
         <Button variant="danger" type="submit">
-          Cancel Booking
+          Cancel booking
         </Button>
       </form>
       <ButtonLink variant="text" href="#back">
-        Back to Bookings
+        Back to bookings
       </ButtonLink>
     </ButtonRow>
   ),
 };
 
-/** The same row on a phone, where it wraps and every button stays 48px tall. */
+/** The same row on a phone, where it wraps and every button stays 44px tall. */
 export const WithAFormButtonOnPhone: Story = {
   name: "With a form button on phone",
   globals: { viewport: { value: "phone" } },
@@ -215,11 +243,11 @@ export const Stacked: Story = {
     <div style={{ maxWidth: "24rem" }}>
       <ButtonRow stack>
         <ButtonLink variant="primary" href="#join">
-          Join the Event
+          Join the event
         </ButtonLink>
         <form method="post" action="/events/in-2207/save">
           <Button variant="secondary" type="submit">
-            Save for Later
+            Save for later
           </Button>
         </form>
       </ButtonRow>
@@ -231,16 +259,16 @@ function Navy({ children }: { children: ReactNode }) {
   return <div className="sb-navy">{children}</div>;
 }
 
-/** On a navy hero. Keyboard focus shows a yellow ring. */
+/** On a navy hero. The parts inside change to their on-navy colours. */
 export const OnNavy: Story = {
   render: () => (
     <Navy>
       <ButtonRow>
         <ButtonLink variant="on-dark" href="#interest">
-          Register Your Interest
+          Register your interest
         </ButtonLink>
         <ButtonLink variant="outline-on-dark" href="#handbook">
-          Read the Handbook
+          Read the handbook
         </ButtonLink>
       </ButtonRow>
     </Navy>

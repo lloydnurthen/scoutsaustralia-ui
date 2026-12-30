@@ -8,16 +8,16 @@ These are the shared parts for Scout apps such as Campfire, the National Directo
 
 ## How it fits together
 
-- **The Scouts Design System** is the rulebook: brand, words, tokens and when to use each part.
+- **The [Shared component set](https://claude.ai/artifact/GMAWrjQVrjH7pvrdCBtQcW)** is the design: how every part looks, what it's called and when to use it.
 - **This Storybook** is the working code. Every part is shown in every state, and each one is checked against WCAG 2.2 AA.
-- **Colours, sizes and type** come only from the Design System's `tokens.json`, so the two can't drift apart.
+- **Colours, sizes and type** come only from `tokens/tokens.json`, which holds the set's values, so the two can't drift apart.
 
 ## Rules every part follows
 
-- Scouts Australia Brand Guidelines and the Scouts Design System. No invented colours or tints.
+- The Shared component set and the Scouts Australia Brand Guidelines. No invented colours or tints.
 - WCAG 2.2 AA: 4.5:1 for text, 3:1 for control edges, focus rings and icons.
-- Phone first, with tap targets at least 48px tall.
-- Australian English and plain language. Made-up names in every example.
+- Phone first, with tap targets at least 44px tall.
+- Australian English, plain language and sentence case, buttons included. Made-up names in every example.
 - **Works with no page scripts.** Some apps, such as server-rendered pages with a strict Content Security Policy, block scripts. Every part works from its HTML alone: links, forms, and details and summary for anything that opens. React only adds to that, such as closing a menu with Escape.
 - **Shows its markup.** Every docs page has a Markup section with the exact HTML the part renders, so any app can copy it. Start every page with `<!DOCTYPE html>`, or browsers use quirks mode and the spacing breaks.
 - **Tokens only**, with BEM class names that start with `sa-`.
@@ -34,7 +34,7 @@ People can pick Automatic, Light or Dark under Appearance in the account menu (t
 
 ## Icons
 
-Icons come from the Hugeicons free set (MIT licence), drawn at 2px strokes in the colour of the words beside them. Only the icons the library uses are bundled.
+Icons come from the Hugeicons free set (MIT licence), drawn at 1.5px strokes in the colour of the words beside them. Only the icons the library uses are bundled.
 
 ## The app shell
 

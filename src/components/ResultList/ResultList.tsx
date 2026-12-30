@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { IconChevronRight } from "../../icons/icons";
+import { safeHref } from "../../hooks/safeUrl";
 
 export interface ResultListProps {
   /** Names the list for screen readers: "Search results" or "Team members". */
@@ -35,6 +36,8 @@ export interface ResultRowProps {
   imageSrc?: string;
   /** Something on the right before the chevron, such as a status pill. */
   aside?: ReactNode;
+  /** The row that's open beside the list. */
+  current?: boolean;
 }
 
 const initialsOf = (name: string) =>
@@ -48,12 +51,12 @@ const initialsOf = (name: string) =>
     .toUpperCase();
 
 /** One row: photo or initials, a bold name, one line of detail and a chevron. The whole row is the link. */
-export function ResultRow({ href, title, detail, imageSrc, aside }: ResultRowProps) {
+export function ResultRow({ href, title, detail, imageSrc, aside, current }: ResultRowProps) {
   return (
     <li className="sa-results__item">
-      <a className="sa-results__row" href={href}>
+      <a className="sa-results__row" href={safeHref(href)} aria-current={current ? "true" : undefined}>
         {imageSrc ? (
-          <img className="sa-results__avatar" src={imageSrc} alt="" width={48} height={48} />
+          <img className="sa-results__avatar" src={imageSrc} alt="" width={44} height={44} />
         ) : (
           <span className="sa-results__avatar sa-results__avatar--initials" aria-hidden="true">
             {initialsOf(title)}

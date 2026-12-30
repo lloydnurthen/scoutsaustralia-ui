@@ -4,7 +4,13 @@ import { IconError, IconSuccess } from "../icons/icons";
 import { Button, ButtonRow } from "../components/Button/Button";
 import { EmptyState } from "../components/EmptyState/EmptyState";
 import { Notice } from "../components/Notice/Notice";
+import { Select } from "../components/Select/Select";
 import { TextField } from "../components/TextField/TextField";
+
+const meetingTypes = [
+  { value: "in-person", label: "In person" },
+  { value: "online", label: "Online" },
+];
 
 /** A Do or Don't panel. The word and icon say which, not only the colour. */
 function Example({ kind, children, why }: { kind: "do" | "dont"; children: ReactNode; why: ReactNode }) {
@@ -38,7 +44,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "The Design System's writing rules with examples. Write for a parent on a phone, not a developer: Australian English, plain words, short sentences. " +
+          "The writing rules with examples. Write for a parent on a phone, not a developer: Australian English, plain words, short sentences. " +
           "Talk to the person as \"you\"; the app or team is \"we\". No middle dots as separators, no emoji, and made-up names in every example.",
       },
     },
@@ -65,7 +71,7 @@ export const SentenceCaseAndSections: Story = {
   render: () => (
     <Pair
       title="Sentence case, and Section names in full"
-      intro="Everything except button words is sentence case: headings, labels, table headings, navigation menus, tabs, links, tags and messages. Use the full Section names every time: Joey Scouts, Cub Scouts, Scouts, Venturer Scouts, Rover Scouts."
+      intro="Everything is sentence case: buttons, headings, labels, table headings, navigation menus, tabs, links, tags and messages. Use the full Section names every time: Joey Scouts, Cub Scouts, Scouts, Venturer Scouts, Rover Scouts."
     >
       <Example kind="do" why="Sentence case heading, full Section name.">
         <h3 className="sb-guide__h">Emergency contacts for Venturer Scouts</h3>
@@ -82,36 +88,27 @@ export const ButtonLabels: Story = {
     <>
       <Pair
         title="Button labels"
-        intro="Button words are Title Case and say exactly what they do, verb first. Avoid OK, Submit or Yes on their own. This covers buttons, links drawn as buttons, icon button tooltips and action menu items."
+        intro="Button words are sentence case and say exactly what they do, verb first. Avoid OK, Submit or Yes on their own."
       >
-        <Example kind="do" why="Title Case, and the label says what will happen.">
+        <Example kind="do" why="Sentence case, and the label says what will happen.">
           <ButtonRow>
-            <Button variant="primary">Save Emergency Contact</Button>
+            <Button variant="primary">Save emergency contact</Button>
             <Button variant="text">Cancel</Button>
           </ButtonRow>
         </Example>
-        <Example kind="dont" why="Vague, and not Title Case.">
+        <Example kind="dont" why="Vague, and in Title Case.">
           <ButtonRow>
             <Button variant="primary">OK</Button>
-            <Button variant="text">Go back</Button>
+            <Button variant="text">Go Back</Button>
           </ButtonRow>
         </Example>
       </Pair>
-      <Pair
-        title="Small words in button labels"
-        intro="Capitalise every word except a, an, and, as, at, but, by, for, from, in, of, on, or, the, to and with. Capitalise those too when they come first or belong to the verb, as in Sign In, Turn On or Fill In."
-      >
-        <Example kind="do" why="Small words lower case, verb words capitalised.">
-          <ButtonRow>
-            <Button variant="primary">Sign In with Passkey</Button>
-            <Button variant="secondary">Remove from Team</Button>
-          </ButtonRow>
+      <Pair title="Short, plain labels" intro="Use the fewest words that are still clear. If a label needs explaining, choose a plainer one.">
+        <Example kind="do" why="Two plain words.">
+          <Select label="Meeting type" options={meetingTypes} />
         </Example>
-        <Example kind="dont" why="Every small word capitalised.">
-          <ButtonRow>
-            <Button variant="primary">Sign In With Passkey</Button>
-            <Button variant="secondary">Remove From Team</Button>
-          </ButtonRow>
+        <Example kind="dont" why="Long, and people have to work out what it means.">
+          <Select label="How and where it happens" options={meetingTypes} />
         </Example>
       </Pair>
     </>
@@ -158,7 +155,7 @@ export const EmptyStates: Story = {
         <EmptyState
           heading="No applications yet"
           headingLevel={3}
-          action={<Button variant="primary">Share Event Link</Button>}
+          action={<Button variant="primary">Share event link</Button>}
         >
           When people apply for Wattle Creek Jamboree, they'll show here.
         </EmptyState>
@@ -172,7 +169,7 @@ export const EmptyStates: Story = {
 
 export const Dates: Story = {
   render: () => (
-    <Pair title="Dates" intro='Write dates in full: "14 March 2027". Typed dates are DD/MM/YYYY. Ranges use "to".'>
+    <Pair title="Dates" intro='Write dates in full: "14 March 2027". Typed dates are DD/MM/YYYY. Ranges use "to". Only the short dates in EventList use a dash, to save space.'>
       <Example kind="do" why="Clear in every country, and easy to read aloud.">
         <p>Applications close on 14 March 2027.</p>
         <p>The camp runs from 3 to 12 January 2027.</p>

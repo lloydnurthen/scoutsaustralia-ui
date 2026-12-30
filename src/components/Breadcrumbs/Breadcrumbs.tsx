@@ -35,13 +35,13 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
       <ol className="sa-crumbs__trail">
         {items.map((item, i) => (
           <li key={item.href}>
-            {i > 0 ? <IconChevronRight size={16} className="sa-crumbs__sep" /> : null}
+            {i > 0 ? <IconChevronRight size={14} className="sa-crumbs__sep" /> : null}
             <a href={item.href}>{item.label}</a>
           </li>
         ))}
       </ol>
       <a className="sa-crumbs__back" href={parent.href}>
-        <IconChevronLeft size={20} />
+        <IconChevronLeft size={18} />
         <span className="sa-visually-hidden">Back to </span>
         {parent.label}
       </a>

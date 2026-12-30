@@ -36,8 +36,8 @@ const meta = {
     docs: {
       description: {
         component:
-          "Filters above a list or table. On a computer the fields sit in a row on the soft grey panel. Under 768px they fold into one Filters button, " +
-          "which says how many are set. Clear Filters appears once anything is set, and the number of results is read out politely when it changes.",
+          "Filters above a list or table. On a computer the fields sit in a row on a white card. Under 768px they fold into one Filters button, " +
+          "which says how many are set. Clear filters appears once anything is set, and the number of results is read out politely when it changes.",
       },
     },
   },
@@ -64,6 +64,6 @@ const asForm = (open?: boolean) => (
     <Select label="Committee or team" name="body" options={[{ value: "pc", label: "Program Committee" }, { value: "nyc", label: "Youth Council" }]} />
   </Filters>
 );
-/** For apps with no page scripts: the fields are a GET form with Show Results, and the server filters. */
+/** For apps with no page scripts: the fields are a GET form with Show results, and the server filters. */
 export const AsAForm: Story = { name: "As a form, no scripts", render: () => asForm() };
 export const AsAFormOnPhone: Story = { name: "As a form, on phone, open", globals: { viewport: { value: "phone" } }, render: () => asForm(true) };

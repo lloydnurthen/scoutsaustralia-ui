@@ -14,7 +14,7 @@ const meta = {
       description: {
         component:
           "A member's name, avatar, role, Section and Group. Write the Section in full (Venturer Scouts, never Venturers). " +
-          "A Section badge will join the card once the badge colours are decided. Show only what the person looking needs, and only made-up members in examples.",
+          "The circle matches the Section: a dot on a photo, or tinted initials. Show only what the person looking needs, and only made-up members in examples.",
       },
     },
   },
@@ -40,8 +40,8 @@ export const WithStatusAndActions: Story = {
         label="Actions"
         context="for Jordan Ellis"
         items={[
-          { label: "View Profile", onSelect: fn() },
-          { label: "Remove from Patrol", onSelect: fn(), danger: true },
+          { label: "View profile", onSelect: fn() },
+          { label: "Remove from patrol", onSelect: fn(), danger: true },
         ]}
       />
     ),
@@ -49,6 +49,8 @@ export const WithStatusAndActions: Story = {
 };
 export const Linked: Story = { args: { href: "#jordan" } };
 export const LinkedHover: Story = { args: { href: "#jordan" }, parameters: { pseudo: { hover: [".sa-member"] } } };
+export const LinkedFocus: Story = { args: { href: "#jordan" }, parameters: { pseudo: { focusVisible: ["a"] } } };
+export const WithAPhoto: Story = { args: { photo: "sample-photo.svg" } };
 export const LongNames: Story = {
   args: {
     name: "Alexandra Okafor-Whitlock-Montgomery",

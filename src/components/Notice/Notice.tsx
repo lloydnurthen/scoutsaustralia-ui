@@ -2,7 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { IconError, IconInfo, IconSuccess, IconWarning } from "../../icons/icons";
 
-export type NoticeTone = "success" | "error" | "warning" | "info";
+export type NoticeTone = "success" | "error" | "warning" | "info" | "neutral";
 
 export interface NoticeProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   /** What kind of notice this is. Sets the colour, the icon and the word read out first. */
@@ -13,8 +13,8 @@ export interface NoticeProps extends Omit<HTMLAttributes<HTMLDivElement>, "title
   children?: ReactNode;
   /**
    * The word read out before the notice by screen readers, so the tone never
-   * relies on colour or the icon alone. Defaults to Success, Error, Warning or
-   * Information.
+   * relies on colour or the icon alone. Defaults to Success, Error, Warning,
+   * Information or Note.
    */
   toneLabel?: string;
   /**
@@ -30,6 +30,7 @@ const icons = {
   error: IconError,
   warning: IconWarning,
   info: IconInfo,
+  neutral: IconInfo,
 } as const;
 
 const defaultToneLabels: Record<NoticeTone, string> = {
@@ -37,12 +38,13 @@ const defaultToneLabels: Record<NoticeTone, string> = {
   error: "Error",
   warning: "Warning",
   info: "Information",
+  neutral: "Note",
 };
 
 /**
  * Default live-region role for each tone. A success or error notice usually
- * appears after something the person did, so it is announced. Warning and
- * info notices are usually part of the page from the start, so they are not.
+ * appears after something the person did, so it is announced. Warning,
+ * info and neutral notices are usually part of the page from the start, so they are not.
  */
 const defaultRoles: Partial<Record<NoticeTone, string>> = {
   success: "status",
@@ -78,7 +80,7 @@ export const Notice = forwardRef<HTMLDivElement, NoticeProps>(function Notice(
       tabIndex={tabIndex ?? (focusOnMount ? -1 : undefined)}
       {...rest}
     >
-      <Icon className="sa-notice__icon" size={24} />
+      <Icon className="sa-notice__icon" size={22} />
       <div className="sa-notice__content">
         {title ? (
           <p className="sa-notice__title">

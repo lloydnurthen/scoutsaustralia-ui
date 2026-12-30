@@ -12,9 +12,9 @@ const meta = {
     docs: {
       description: {
         component:
-          "A soft grey panel holding one topic, with no outline and no shadow. Start every card with a heading. Text boxes inside stay white. " +
+          "A white surface with a soft outline, on the pale grey page, holding one topic. Start every card with a heading. " +
           "Keep a card to a title, at most two actions and one short line of help (`sa-card__hint`). Two actions go in a stacked ButtonRow, one above the other. " +
-          "CardGrid gives one column on a phone, two from 768px and three from 1280px. With href, the whole card is one link through its heading.",
+          "CardGrid gives one column on a phone, two from 600px and three (or four) from 960px. With href, the whole card is one link through its heading, and it lifts under the pointer.",
       },
     },
   },
@@ -30,7 +30,7 @@ export const WithAction: Story = {
       <>
         <p>Two conditions and one allergy recorded. Last checked 28 October 2026.</p>
         <ButtonLink href="#medical" variant="secondary">
-          Update Medical Details
+          Update medical details
         </ButtonLink>
       </>
     ),
@@ -44,11 +44,11 @@ export const WithStackedActions: Story = {
       <>
         <ButtonRow stack>
           <ButtonLink href="#apply" variant="primary">
-            Start Your Application
+            Start your application
           </ButtonLink>
           <form method="post" action="/events/in-2207/save">
             <Button type="submit" variant="secondary">
-              Save for Later
+              Save for later
             </Button>
           </form>
         </ButtonRow>

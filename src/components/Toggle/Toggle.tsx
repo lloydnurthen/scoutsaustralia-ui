@@ -10,15 +10,13 @@ export interface ToggleProps {
   defaultChecked?: boolean;
   onChange?: (checked: boolean) => void;
   disabled?: boolean;
-  /** Words shown beside the switch. Default "On" and "Off", so the state is never shown by colour alone. */
-  onLabel?: string;
-  offLabel?: string;
   className?: string;
 }
 
 /**
  * A switch for a setting that takes effect straight away. For a choice that
- * is saved with a form, use a Checkbox instead.
+ * is saved with a form, use a Checkbox instead. The knob moves across as well
+ * as the colour changing, so the state is never shown by colour alone.
  */
 export function Toggle({
   label,
@@ -27,8 +25,6 @@ export function Toggle({
   defaultChecked = false,
   onChange,
   disabled = false,
-  onLabel = "On",
-  offLabel = "Off",
   className,
 }: ToggleProps) {
   const base = `sa-toggle-${useId().replace(/:/g, "")}`;
@@ -63,9 +59,6 @@ export function Toggle({
         aria-disabled={disabled || undefined}
         onClick={flip}
       >
-        <span className="sa-toggle__word" aria-hidden="true">
-          {on ? onLabel : offLabel}
-        </span>
         <span className="sa-toggle__track" aria-hidden="true">
           <span className="sa-toggle__knob" />
         </span>

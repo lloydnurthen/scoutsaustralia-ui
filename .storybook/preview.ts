@@ -25,8 +25,8 @@ const preview: Preview = {
     },
     backgrounds: {
       options: {
-        page: { name: "Page (sa-page)", value: "var(--sa-page)" },
-        panel: { name: "Card (sa-panel)", value: "var(--sa-panel)" },
+        page: { name: "Page (sa-ground)", value: "var(--sa-ground)" },
+        panel: { name: "Card (sa-surface)", value: "var(--sa-surface)" },
       },
     },
   },

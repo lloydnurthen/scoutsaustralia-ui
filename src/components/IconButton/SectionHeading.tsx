@@ -12,13 +12,13 @@ export interface SectionHeadingProps {
 
 /**
  * A section heading with its small actions on the right, such as Sort and
- * Add Person, so they sit next to the list they change.
+ * Add person, so they sit next to the list they change.
  *
  * ```html
  * <div class="sa-section-heading">
  *   <h2 class="sa-type-heading-2">Members</h2>
  *   <div class="sa-section-heading__actions">
- *     <a class="sa-icon-button sa-icon-button--secondary" href="/people/new" aria-label="Add Person" title="Add Person">...</a>
+ *     <a class="sa-icon-button sa-icon-button--secondary" href="/people/new" aria-label="Add person" title="Add person">...</a>
  *   </div>
  * </div>
  * ```

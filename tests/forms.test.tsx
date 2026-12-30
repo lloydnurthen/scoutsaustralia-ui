@@ -175,7 +175,7 @@ describe("FileUpload", () => {
 
   it("names the file input by the label and the button words", () => {
     render(<FileUpload label="Copy of your passport" />);
-    expect(screen.getByLabelText("Copy of your passport Choose File")).toHaveAttribute("type", "file");
+    expect(screen.getByLabelText("Copy of your passport Choose a file, or drop it here")).toHaveAttribute("type", "file");
   });
 
   it("has no axe violations", async () => {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { IconPeople, IconSearch } from "../../icons/icons";
+import { IconCalendar, IconPeople, IconSearch } from "../../icons/icons";
 import { Button, ButtonLink } from "../Button/Button";
 import { EmptyState, ErrorPage } from "./EmptyState";
 
@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Shown when a list or search has nothing in it: an 88px icon tile, a heading, one sentence and one action. " +
+          "Shown when a list or search has nothing in it: an icon, a heading, one sentence and one action. " +
           "Say what's empty and what to do next. Use it on search, team, register and checks pages. " +
           "**ErrorPage** is the same part as a whole page, for when a page can't load.",
       },
@@ -28,7 +28,7 @@ export const NoSearchResults: Story = {
     icon: IconSearch,
     heading: "No one matches your search",
     children: "Check the spelling, or search by membership number instead.",
-    action: <Button variant="secondary">Clear Search</Button>,
+    action: <Button variant="secondary">Clear search</Button>,
   },
 };
 
@@ -37,7 +37,16 @@ export const EmptyTeam: Story = {
     icon: IconPeople,
     heading: "No one is on this team yet",
     children: "Add leaders and youth members so they can see the team's plans.",
-    action: <Button variant="primary">Add Team Member</Button>,
+    action: <Button variant="primary">Add team member</Button>,
+  },
+};
+
+export const FirstUse: Story = {
+  args: {
+    icon: IconCalendar,
+    heading: "No events yet",
+    children: "Events you join appear here.",
+    action: <Button variant="primary">Find an event</Button>,
   },
 };
 
@@ -64,9 +73,9 @@ export const PageCouldNotLoad: Story = {
     <ErrorPage
       action={
         <div className="sa-button-row" style={{ marginTop: 0, justifyContent: "center" }}>
-          <Button variant="primary">Try Again</Button>
+          <Button variant="primary">Try again</Button>
           <ButtonLink variant="secondary" href="#home">
-            Go to Home
+            Go to home
           </ButtonLink>
         </div>
       }
@@ -75,10 +84,10 @@ export const PageCouldNotLoad: Story = {
 };
 
 export const Offline: Story = {
-  render: () => <ErrorPage offline action={<Button variant="primary">Try Again</Button>} />,
+  render: () => <ErrorPage offline action={<Button variant="primary">Try again</Button>} />,
 };
 
 export const PageOnPhone: Story = {
   globals: { viewport: { value: "phone" } },
-  render: () => <ErrorPage action={<Button variant="primary" block>Try Again</Button>} />,
+  render: () => <ErrorPage action={<Button variant="primary" block>Try again</Button>} />,
 };

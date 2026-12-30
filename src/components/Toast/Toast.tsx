@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { IconClose, IconError, IconInfo, IconSuccess } from "../../icons/icons";
+import { IconClose, IconError, IconSuccess } from "../../icons/icons";
 import { safeHref } from "../../hooks/safeUrl";
 
 export type ToastTone = "success" | "error" | "info";
 
 export interface ToastOptions {
+  /** success and error have an icon and a close button. info is a plain line, with only its action. */
   tone?: ToastTone;
   /** What happened and what to do next: "Saved. Your Contingent Leader can see your changes now." */
   message: ReactNode;
@@ -38,8 +39,8 @@ export function useToast(): ToastApi {
   return api;
 }
 
-const icons = { success: IconSuccess, error: IconError, info: IconInfo };
-const words = { success: "Done", error: "Error", info: "Note" };
+const icons = { success: IconSuccess, error: IconError, info: null };
+const words = { success: "Done: ", error: "Error: ", info: "" };
 
 function Toast({ toast, onDismiss }: { toast: ToastItem; onDismiss: () => void }) {
   const tone = toast.tone ?? "success";
@@ -65,9 +66,9 @@ function Toast({ toast, onDismiss }: { toast: ToastItem; onDismiss: () => void }
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <Icon className="sa-toast__icon" size={22} />
+      {Icon ? <Icon className="sa-toast__icon" size={20} /> : null}
       <p className="sa-toast__message">
-        <span className="sa-visually-hidden">{words[tone]}: </span>
+        {Icon ? <span className="sa-visually-hidden">{words[tone]}</span> : null}
         {toast.message}
       </p>
       {toast.action ? (
@@ -82,9 +83,11 @@ function Toast({ toast, onDismiss }: { toast: ToastItem; onDismiss: () => void }
           {toast.action.label}
         </button>
       ) : null}
-      <button type="button" className="sa-toast__close" aria-label="Close message" onClick={onDismiss}>
-        <IconClose size={20} />
-      </button>
+      {Icon ? (
+        <button type="button" className="sa-toast__close" aria-label="Close message" onClick={onDismiss}>
+          <IconClose size={18} />
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -92,8 +95,7 @@ function Toast({ toast, onDismiss }: { toast: ToastItem; onDismiss: () => void }
 /**
  * Put once around the app. Toasts are short messages that something saved
  * or failed. They're announced to screen readers (errors straight away,
- * others politely), sit at the bottom on a phone and the bottom right on a
- * computer, and never vanish while someone is reading them: the clock stops
+ * others politely), sit at the bottom of the screen, and never vanish while someone is reading them: the clock stops
  * under the pointer or focus, and errors stay until closed.
  */
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -162,13 +164,13 @@ export function StaticToast({ tone = "success", message, closeHref }: StaticToas
     <div className="sa-toasts">
       <div className="sa-toasts__region" {...region}>
         <div className={`sa-toast sa-toast--${tone}`}>
-          <Icon className="sa-toast__icon" size={22} />
+          {Icon ? <Icon className="sa-toast__icon" size={20} /> : null}
           <p className="sa-toast__message">
-            <span className="sa-visually-hidden">{words[tone]}: </span>
+            {Icon ? <span className="sa-visually-hidden">{words[tone]}</span> : null}
             {message}
           </p>
           <a className="sa-toast__close" href={safeHref(closeHref)} aria-label="Close message">
-            <IconClose size={20} />
+            <IconClose size={18} />
           </a>
         </div>
       </div>

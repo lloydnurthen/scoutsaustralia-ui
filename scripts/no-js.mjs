@@ -3,7 +3,7 @@
 // be. Fails if any of these is wrong:
 //   - the markup holds a script
 //   - the account menu doesn't open, or makes the page scroll sideways at 360 or 390px
-//   - Sign Out doesn't post a form
+//   - Sign out doesn't post a form
 //   - a link doesn't go where it says
 //   - the tab order isn't skip link, logo, menu, account
 //   - PhoneTabs isn't floating at phone width, or the footer sits under it
@@ -12,7 +12,7 @@
 //   - the Download LinkMenu doesn't open, or goes off screen at 360px
 //   - the Toolbar makes the page scroll sideways
 //   - Filters doesn't open on a phone, or doesn't show its fields on a computer
-//   - the home screen card's steps don't open, or Not Now doesn't post
+//   - the home screen card's steps don't open, or Not now doesn't post
 //   - the bell doesn't go to the notifications page
 //   - notification settings don't post, or a device's Remove doesn't
 //   - a server toast sits on the phone tabs, or its Close link doesn't work
@@ -160,7 +160,7 @@ function settings() {
 }
 
 function parts() {
-  const entry = (month, d, extra = {}) => ({ key: `${month}-${d}`, month, text: `${d} Sat`, label: `Program Committee, ${d}/${month}/2027`, href: `/m/${month}-${d}`, ...extra });
+  const entry = (month, d, extra = {}) => ({ key: `${month}-${d}`, month, text: `Sat ${d}`, label: `Program Committee, ${d}/${month}/2027`, href: `/m/${month}-${d}`, ...extra });
   const body = renderToStaticMarkup(
     h(
       "div",
@@ -183,13 +183,13 @@ function parts() {
         }),
         h(DetailsList, { items: [{ label: "When", value: "Saturday 13 March 2027" }, { label: "Where", value: "Online" }] }),
         h(CopyField, { label: "All meetings", value: "https://calendar.example.org/feeds/abc/all.ics", action: { href: "webcal://calendar.example.org/feeds/abc/all.ics", label: "Subscribe" } }),
-        h("form", { method: "post", action: "/notes" }, h(TextArea, { label: "Notes", name: "notes", defaultValue: "Bring the budget." }), h("button", { type: "submit" }, "Save Notes")),
+        h("form", { method: "post", action: "/notes" }, h(TextArea, { label: "Notes", name: "notes", defaultValue: "Bring the budget." }), h("button", { type: "submit" }, "Save notes")),
         h(
           ButtonRow,
           { className: "nojs-row" },
-          h(ButtonLink, { href: "/edit" }, "Edit Booking"),
-          h("form", { method: "post", action: "/cancel" }, h(Button, { variant: "danger", type: "submit" }, "Cancel Booking")),
-          h(ButtonLink, { variant: "text", href: "/bookings" }, "Back to Bookings"),
+          h(ButtonLink, { href: "/edit" }, "Edit booking"),
+          h("form", { method: "post", action: "/cancel" }, h(Button, { variant: "danger", type: "submit" }, "Cancel booking")),
+          h(ButtonLink, { variant: "text", href: "/bookings" }, "Back to bookings"),
         ),
         h(
           "section",
@@ -198,7 +198,7 @@ function parts() {
           h(
             "div",
             { className: "sa-card__body" },
-            h(ButtonRow, { stack: true, className: "nojs-stack" }, h(ButtonLink, { variant: "primary", href: "/apply" }, "Start Your Application"), h("form", { method: "post", action: "/save" }, h(Button, { type: "submit" }, "Save for Later"))),
+            h(ButtonRow, { stack: true, className: "nojs-stack" }, h(ButtonLink, { variant: "primary", href: "/apply" }, "Start your application"), h("form", { method: "post", action: "/save" }, h(Button, { type: "submit" }, "Save for later"))),
           ),
         ),
         h("div", { style: { height: 600 } }),
@@ -309,8 +309,8 @@ for (const width of [360, 390]) {
 {
   const { page, context } = await open(360);
   await page.click("summary.sa-account-menu__button");
-  await page.click("text=Sign Out");
-  if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /sign-out") fail("Sign Out didn't post to /sign-out");
+  await page.click("text=Sign out");
+  if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /sign-out") fail("Sign out didn't post to /sign-out");
   await context.close();
 }
 {
@@ -327,8 +327,8 @@ for (const width of [360, 390]) {
   if ((await sideways(page)) > 0) fail("360px: the open Filters make the page scroll sideways");
   await page.click(".sa-homescreen summary");
   if (!(await page.locator(".sa-homescreen__steps").isVisible())) fail("360px: the home screen steps didn't open");
-  await page.click("text=Not Now");
-  if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /home-screen/not-now") fail("Not Now didn't post");
+  await page.click("text=Not now");
+  if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /home-screen/not-now") fail("Not now didn't post");
   await context.close();
 }
 {
@@ -340,7 +340,7 @@ for (const width of [360, 390]) {
 {
   const { page, context } = await open(360, "/settings");
   if ((await sideways(page)) > 0) fail("360px: notification settings scroll sideways");
-  await page.click("text=Save Settings");
+  await page.click("text=Save settings");
   const data = await page.locator("#data").textContent().catch(() => "");
   if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /settings/notifications" || !data.includes("push=approvals") || !data.includes("summary=each"))
     fail(`Notification settings didn't post their choices (${data})`);
@@ -361,26 +361,27 @@ for (const width of [360, 390]) {
 {
   const { page, context } = await open(360, "/parts");
   if ((await sideways(page)) > 0) fail("360px parts: the page scrolls sideways");
+  await page.waitForTimeout(600); // Let the toast finish sliding in.
   const toast = await page.locator(".sa-toast").boundingBox();
   const tabs = await page.locator(".sa-phonetabs").boundingBox();
   if (!toast || !tabs || toast.y + toast.height > tabs.y) fail(`360px: the server toast overlaps the phone tabs (toast ends ${toast?.y + toast?.height}, tabs start ${tabs?.y})`);
   if (await page.locator(".sa-year__box").isVisible()) fail("360px: the year table shows on a phone");
-  if (!(await page.locator(".sa-year__cards").isVisible())) fail("360px: the year cards don't show on a phone");
+  if (!(await page.locator(".sa-year__list").isVisible())) fail("360px: the year cards don't show on a phone");
   if (await page.locator(".sa-copy button").count()) fail("The copy-a-link row shows a Copy button with no scripts");
   if ((await page.locator(".sa-copy__input").getAttribute("readonly")) === null) fail("The copy-a-link box isn't read-only");
   await page.click("summary.sa-filters__toggle");
-  await page.click("text=Show Results");
+  await page.click("text=Show results");
   if ((await page.locator("#landed").textContent().catch(() => "")) !== "/year/2027?group=committees") fail("Filters as a form didn't send its choice in the address");
   await context.close();
 }
 for (const width of [360, 1280]) {
   const { page, context } = await open(width, "/parts");
   const boxes = await page.locator(".nojs-row .sa-button").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ top: Math.round(r.top), height: Math.round(r.height) })));
-  if (boxes.some((b) => b.height !== 48)) fail(`${width}px: a ButtonRow button isn't 48px tall (${JSON.stringify(boxes)})`);
+  if (boxes.some((b) => b.height !== 44)) fail(`${width}px: a ButtonRow button isn't 44px tall (${JSON.stringify(boxes)})`);
   if (width === 1280 && new Set(boxes.map((b) => b.top)).size !== 1) fail(`1280px: the form button in a ButtonRow doesn't line up (${JSON.stringify(boxes)})`);
   const stack = await page.locator(".nojs-stack").boundingBox();
   const stacked = await page.locator(".nojs-stack .sa-button").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ top: r.top, bottom: r.bottom, width: Math.round(r.width), height: Math.round(r.height) })));
-  if (stacked.some((b) => b.width !== Math.round(stack.width) || b.height < 48)) fail(`${width}px: stacked ButtonRow buttons don't fill the width (${JSON.stringify(stacked)})`);
+  if (stacked.some((b) => b.width !== Math.round(stack.width) || b.height < 44)) fail(`${width}px: stacked ButtonRow buttons don't fill the width (${JSON.stringify(stacked)})`);
   if (!(stacked[1].top > stacked[0].bottom)) fail(`${width}px: stacked ButtonRow buttons aren't one above the other`);
   const gap = await page.evaluate(() => { const b = document.querySelector(".nojs-stack").getBoundingClientRect().top; const t = document.querySelector(".nojs-stack").closest(".sa-card").querySelector(".sa-card__title").getBoundingClientRect().bottom; return Math.round(b - t); });
   if (gap > 16) fail(`${width}px: the stacked ButtonRow keeps its top margin in a card (${gap}px below the title)`);
@@ -396,14 +397,14 @@ for (const width of [360, 1280]) {
 }
 {
   const { page, context } = await open(360, "/parts");
-  await page.click(".sa-year__cards a[href='/m/3-13']");
+  await page.click(".sa-year__list a[href='/m/3-13']");
   if ((await page.locator("#landed").textContent().catch(() => "")) !== "/m/3-13") fail("360px: a year card entry didn't go to its page");
   await context.close();
 }
 {
   const { page, context } = await open(1280, "/parts");
   if (!(await page.locator(".sa-year__box").isVisible())) fail("1280px: the year table doesn't show on a computer");
-  if (await page.locator(".sa-year__cards").isVisible()) fail("1280px: the year cards show on a computer");
+  if (await page.locator(".sa-year__list").isVisible()) fail("1280px: the year cards show on a computer");
   if ((await sideways(page)) > 0) fail("1280px parts: the page scrolls sideways");
   await page.click(".sa-year__box a[href='/m/11-13']");
   if ((await page.locator("#landed").textContent().catch(() => "")) !== "/m/11-13") fail("1280px: a year grid entry didn't go to its page");
@@ -438,8 +439,8 @@ for (const [width, summary, details] of [
 {
   const { page, context } = await open(360, "/signed-out");
   if ((await sideways(page)) > 0) fail("360px signed out: the page scrolls sideways");
-  await page.click("text=Sign In");
-  if ((await page.locator("#landed").textContent().catch(() => "")) !== "/sign-in") fail("Sign In didn't go to its page");
+  await page.click("text=Sign in");
+  if ((await page.locator("#landed").textContent().catch(() => "")) !== "/sign-in") fail("Sign in didn't go to its page");
   await context.close();
 }
 {
@@ -455,7 +456,7 @@ for (const [width, summary, details] of [
       }),
     );
   }
-  const want = ["Skip to content", "Email Signature Generator, Scouts Australia, home", "Events", "Roles", "Manage", "Help", "Notifications, 3 new", "Your account, Jordan Ellis, JE"];
+  const want = ["Skip to main content", "Email Signature Generator, Scouts Australia, home", "Events", "Roles", "Manage", "Help", "Notifications, 3 new", "Your account, Jordan Ellis, JE"];
   if (order.join("|") !== want.join("|")) fail(`1280px: tab order is ${order.join(", ")}`);
   await page.click("summary.sa-account-menu__button");
   if ((await sideways(page)) > 0) fail("1280px: the open account menu makes the page scroll sideways");
@@ -520,4 +521,4 @@ if (problems.length) {
   console.error(problems.map((p) => `- ${p}`).join("\n"));
   process.exit(1);
 }
-console.log("No-scripts check passed: menu opens, Sign Out posts, links work, no sideways scroll at 360 and 390px, tab order right, PhoneTabs floating, drop-down, Download menu and Filters open, home screen card and notification settings post, server toast clear of the tabs, Filters form, year grid and copy-a-link row work, one place shows no tabs, ButtonRow form buttons line up and post, stacked ButtonRow fills the card, TopBar stays stuck, full width and solid with open menus above the page and no bounce.");
+console.log("No-scripts check passed: menu opens, Sign out posts, links work, no sideways scroll at 360 and 390px, tab order right, PhoneTabs floating, drop-down, Download menu and Filters open, home screen card and notification settings post, server toast clear of the tabs, Filters form, year grid and copy-a-link row work, one place shows no tabs, ButtonRow form buttons line up and post, stacked ButtonRow fills the card, TopBar stays stuck, full width and solid with open menus above the page and no bounce.");

@@ -1,34 +1,18 @@
-/* Filters: a row of fields on the soft grey panel; one button on a phone.
-   A details disclosure, so it opens with no page scripts. */
+/* Filters: one quiet button that opens the fields on a phone; the fields in
+   a row on a computer. A details disclosure, so it opens with no scripts. */
 .sa-filters { display: flex; flex-direction: column; gap: var(--sa-space-3); font-family: var(--sa-font-sans); }
 .sa-filters__drop { display: flex; flex-direction: column; gap: var(--sa-space-3); }
-.sa-filters__toggle { align-self: flex-start; gap: var(--sa-space-2); list-style: none; cursor: pointer; }
+.sa-filters__toggle { align-self: flex-start; list-style: none; }
 .sa-filters__toggle::-webkit-details-marker { display: none; }
 .sa-filters__toggle::marker { content: ""; }
-.sa-filters__chevron { flex: none; transition: transform 0.15s; }
+.sa-filters__chevron { flex: none; transition: transform var(--sa-base) var(--sa-glide); }
 .sa-filters__drop[open] .sa-filters__chevron { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .sa-filters__chevron { transition: none; } }
-.sa-filters__count { font-weight: 700; }
-.sa-filters__fields {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sa-space-4);
-  margin-top: var(--sa-space-3);
-  padding: var(--sa-space-5);
-  background: var(--sa-panel);
-  border-radius: var(--sa-radius);
-}
+.sa-filters__fields { box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; margin-top: var(--sa-space-3); padding: 20px; background: var(--sa-surface); border: 1px solid var(--sa-line-outline); border-radius: var(--sa-radius); }
 .sa-filters__clear { align-self: flex-start; }
-.sa-filters__result { margin: 0; font-size: var(--sa-text-md); font-weight: 700; color: var(--sa-text); }
-@media (min-width: 768px) {
-  .sa-filters__fields {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    align-items: end;
-    gap: var(--sa-space-4);
-  }
-}
+.sa-filters__go > .sa-filters__clear { align-self: center; }
+.sa-filters__result { margin: 0; font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; color: var(--sa-quiet); }
+@media (min-width: 768px) { .sa-filters__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-items: end; gap: var(--sa-space-4); } }
 /* On computers the fields always show, where the browser lets CSS open a
    details. Elsewhere the Filters button stays, so nothing is lost. */
 @supports selector(::details-content) {
@@ -40,4 +24,4 @@
 }
 .sa-filters__go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sa-space-2); }
 .sa-filters__go > .sa-button--primary { flex: 1 1 auto; }
-@media (min-width: 768px) { .sa-filters__go > .sa-button--primary { flex: none; } }
+@media (min-width: 768px) { .sa-filters__go { min-height: var(--sa-control-height); } .sa-filters__go > .sa-button--primary { flex: none; } }

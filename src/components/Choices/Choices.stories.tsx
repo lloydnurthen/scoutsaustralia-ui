@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Radio buttons and tick boxes as white boxes you can tap anywhere on. The chosen box turns blue with a pale blue fill, as well as showing the tick or dot. " +
+          "Radio buttons and tick boxes. The whole row is the target, words and all. Add `boxed` when each choice needs a line of explanation. " +
           "Use for two to six options; for more, use Select. **Checkbox** is one tick box on its own.",
       },
     },
@@ -64,6 +64,41 @@ export const DisabledChoice: Story = {
       { value: "team", label: "The event team adds them", disabled: true, hint: "Only for national events" },
     ],
   },
+};
+
+export const DisabledTicked: Story = {
+  name: "Disabled, ticked",
+  render: () => (
+    <div>
+      <Checkbox name="reminders" label="Event reminders" hint="Always on for leaders" defaultChecked disabled />
+      <Checkbox name="news" label="Weekly news" disabled />
+    </div>
+  ),
+};
+
+/** Boxes, for choices that need a line of explanation. */
+export const Boxed: Story = {
+  args: {
+    boxed: true,
+    choices: [
+      { value: "self", label: "Members apply themselves", hint: "Best for most events" },
+      { value: "parent", label: "A parent applies for them", hint: "For Joey Scouts and Cub Scouts" },
+      { value: "team", label: "The event team adds them", hint: "Nobody else sees the form" },
+    ],
+  },
+};
+
+/** One box that stands for several others shows a dash when only some are ticked. */
+export const SomeChosen: Story = {
+  render: () => (
+    <div>
+      <Checkbox name="all" label="Every Section" mixed />
+      <div style={{ paddingLeft: 32 }}>
+        <Checkbox name="cubs" label="Cub Scouts" defaultChecked />
+        <Checkbox name="scouts" label="Scouts" />
+      </div>
+    </div>
+  ),
 };
 
 export const SingleCheckbox: Story = {

@@ -1,20 +1,35 @@
-/* Avatar: initials underneath, the photo on top. Every value is a token. */
+/* Avatar: a photo with a small dot in the Section's colour, or initials on a
+   tint of it. The initials sit under the photo, so a photo that doesn't load
+   shows them. */
 .sa-avatar {
   box-sizing: border-box;
   position: relative;
   display: inline-grid;
   place-items: center;
   flex: none;
-  overflow: hidden;
   border-radius: 50%;
   background: var(--sa-tonal);
-  color: var(--sa-navy);
+  color: var(--sa-on-tonal);
   font-family: var(--sa-font-sans);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1;
 }
-.sa-avatar--account { background: var(--sa-yellow); }
-.sa-avatar--32 { width: 32px; height: 32px; font-size: var(--sa-text-xs); }
-.sa-avatar--48 { width: var(--sa-touch); height: var(--sa-touch); font-size: var(--sa-text-md); }
-.sa-avatar--64 { width: 64px; height: 64px; font-size: var(--sa-text-lg); }
-.sa-avatar__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* 32 and 48 are earlier names for 28 and 44. */
+.sa-avatar--28, .sa-avatar--32 { width: 28px; height: 28px; font-size: var(--sa-text-xs); }
+.sa-avatar--36 { width: 36px; height: 36px; font-size: var(--sa-text-md); }
+.sa-avatar--44, .sa-avatar--48 { width: var(--sa-touch); height: var(--sa-touch); font-size: var(--sa-text-control); }
+.sa-avatar--64 { width: 64px; height: 64px; font-size: var(--sa-text-xl); }
+.sa-avatar--96 { width: 96px; height: 96px; font-size: 32px; font-weight: 300; }
+.sa-avatar__photo { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.sa-avatar--joeys { background: var(--sa-joey-tint); color: var(--sa-on-joey-tint); --sa-avatar-dot: var(--sa-joey); }
+.sa-avatar--cubs { background: var(--sa-cub-tint); color: var(--sa-on-cub-tint); --sa-avatar-dot: var(--sa-cub); }
+.sa-avatar--scouts { background: var(--sa-scout-tint); color: var(--sa-on-scout-tint); --sa-avatar-dot: var(--sa-scout); }
+.sa-avatar--venturers { background: var(--sa-venturer-tint); color: var(--sa-on-venturer-tint); --sa-avatar-dot: var(--sa-venturer); }
+.sa-avatar--rovers { background: var(--sa-rover-tint); color: var(--sa-on-rover-tint); --sa-avatar-dot: var(--sa-rover); }
+/* The ring is the colour behind the photo, so the dot looks cut in. */
+.sa-avatar__dot { position: absolute; right: 0; bottom: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--sa-avatar-dot); box-shadow: 0 0 0 2px var(--sa-avatar-ring, var(--sa-surface)); }
+:is(.sa-avatar--28, .sa-avatar--32) .sa-avatar__dot { width: 9px; height: 9px; }
+.sa-avatar--36 .sa-avatar__dot { width: 11px; height: 11px; }
+.sa-avatar--64 .sa-avatar__dot { right: 2px; bottom: 2px; width: 16px; height: 16px; }
+.sa-avatar--96 .sa-avatar__dot { right: 4px; bottom: 4px; width: 20px; height: 20px; }
+.sa-topbar:not(.sa-topbar--white) .sa-account-menu__button, .sa-on-navy { --sa-avatar-ring: var(--sa-on-brand-navy); }

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { safeHref } from "../../hooks/safeUrl";
 import { Avatar } from "../Avatar/Avatar";
 import { SectionBadge, toSection } from "../SectionBadge/SectionBadge";
 
@@ -23,7 +24,8 @@ export interface MemberCardProps {
 }
 
 /**
- * A member's name, avatar, role, Section and Group on a soft grey card.
+ * A member's name, avatar, role, Section and Group on a white card. The
+ * circle matches the Section: a dot on a photo, or tinted initials.
  * The Section shows as its SectionBadge. Examples use made-up members only.
  */
 export function MemberCard({ name, photo, section, role, group, level = 3, href, status, actions }: MemberCardProps) {
@@ -31,27 +33,16 @@ export function MemberCard({ name, photo, section, role, group, level = 3, href,
   const sectionKey = section ? toSection(section) : undefined;
   return (
     <article className={["sa-member", href && "sa-member--link"].filter(Boolean).join(" ")}>
-      <Avatar name={name} photoUrl={photo} size={64} decorative />
+      <Avatar name={name} photoUrl={photo} size={44} section={sectionKey} decorative />
       <div className="sa-member__main">
-        <H className="sa-member__name">{href ? <a href={href}>{name}</a> : name}</H>
-        {role ? <p className="sa-member__role">{role}</p> : null}
-        {section || group ? (
-          <dl className="sa-member__facts">
-            {section ? (
-              <div>
-                <dt>Section</dt>
-                <dd>{sectionKey ? <SectionBadge section={sectionKey} /> : section}</dd>
-              </div>
-            ) : null}
-            {group ? (
-              <div>
-                <dt>Group</dt>
-                <dd>{group}</dd>
-              </div>
-            ) : null}
-          </dl>
+        <H className="sa-member__name">{href ? <a href={safeHref(href)}>{name}</a> : name}</H>
+        {role || group ? <p className="sa-member__role">{[role, group].filter(Boolean).join(", ")}</p> : null}
+        {section || status ? (
+          <div className="sa-member__facts">
+            {sectionKey ? <SectionBadge section={sectionKey} /> : section ? <span>{section}</span> : null}
+            {status}
+          </div>
         ) : null}
-        {status ? <div className="sa-member__status">{status}</div> : null}
       </div>
       {actions ? <div className="sa-member__actions">{actions}</div> : null}
     </article>

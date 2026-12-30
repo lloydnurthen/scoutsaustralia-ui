@@ -24,13 +24,13 @@ describe("StaticToast", () => {
 });
 
 describe("TextArea", () => {
-  it("links the hint and counts down to its limit", async () => {
+  it("links the hint and counts up to its limit", async () => {
     const { container } = render(<TextArea label="Notes" hint="For the committee" maxLength={20} defaultValue="Hello" />);
     const box = screen.getByRole("textbox", { name: "Notes" });
     expect(box.tagName).toBe("TEXTAREA");
-    expect(box).toHaveAccessibleDescription("For the committee 15 characters left");
+    expect(box).toHaveAccessibleDescription("For the committee 5 of 20 characters");
     fireEvent.change(box, { target: { value: "Hello there, friends" } });
-    expect(screen.getByText("0 characters left")).toBeInTheDocument();
+    expect(box).toHaveAccessibleDescription("For the committee 20 of 20 characters");
     expect(await axeViolations(container)).toEqual([]);
   });
   it("marks an error", () => {
@@ -61,7 +61,7 @@ describe("DetailsList", () => {
 });
 
 describe("CopyField", () => {
-  it("shows a read-only link and an action, and Copy Link only where the browser can copy", async () => {
+  it("shows a read-only link and an action, and Copy only where the browser can copy", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.assign(navigator, { clipboard: { writeText } });
     const { container } = render(
@@ -71,7 +71,7 @@ describe("CopyField", () => {
     expect(screen.getByText("Subscribe").closest("a")).toHaveAttribute("href", "webcal://example.org/feed.ics");
     expect(screen.getByText("Subscribe").closest("a")).toHaveTextContent("Subscribe to All meetings");
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Copy Link" }));
+      fireEvent.click(screen.getByRole("button", { name: "Copy" }));
     });
     expect(writeText).toHaveBeenCalledWith("https://example.org/feed.ics");
     expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
@@ -105,15 +105,15 @@ describe("YearGrid", () => {
     const cells = within(row).getAllByRole("cell");
     expect(cells).toHaveLength(12);
     expect(within(cells[2]!).getByRole("link")).toHaveTextContent("Program Committee, Saturday 13 March 2027: 13 SatLocation TBC");
-    expect(within(cells[5]!).getByRole("link")).toHaveTextContent("Program Committee, Saturday 5 June 2027: 5 SatCancelled");
-    expect(screen.getByText("No 2027 dates yet.")).toBeInTheDocument();
+    expect(within(cells[5]!).getByRole("link")).toHaveTextContent("Program Committee, Saturday 5 June 2027, cancelled: 5 Sat");
+    expect(screen.getByText("No meetings this year")).toBeInTheDocument();
     expect(screen.getByText("* Tentative")).toBeInTheDocument();
     expect(await axeViolations(container)).toEqual([]);
   });
 });
 
 describe("Filters as a form", () => {
-  it("is a GET form with Show Results and a Clear Filters link", () => {
+  it("is a GET form with Show results and a Clear filters link", () => {
     const { container } = render(
       <Filters label="Filter meetings" action="/year/2027" clearHref="/year/2027" activeCount={1}>
         <label>
@@ -124,8 +124,8 @@ describe("Filters as a form", () => {
     const form = container.querySelector("form.sa-filters__fields")!;
     expect(form.getAttribute("method")).toBe("get");
     expect(form.getAttribute("action")).toBe("/year/2027");
-    expect(within(form as HTMLElement).getByRole("button", { name: "Show Results" })).toHaveAttribute("type", "submit");
-    expect(screen.getByRole("link", { name: "Clear Filters" })).toHaveAttribute("href", "/year/2027");
+    expect(within(form as HTMLElement).getByRole("button", { name: "Show results" })).toHaveAttribute("type", "submit");
+    expect(screen.getByRole("link", { name: "Clear filters" })).toHaveAttribute("href", "/year/2027");
   });
 });
 

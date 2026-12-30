@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Tag } from "./Tag";
 
 const meta = {
-  title: "Lists and data/Tag",
+  title: "Lists/Tag",
   component: Tag,
   tags: ["autodocs"],
   parameters: {
@@ -39,3 +39,14 @@ export const EveryTone: Story = {
   ),
 };
 export const WithScreenReaderLabel: Story = { args: { srLabel: "Status: approved" } };
+export const OnNavy: Story = {
+  render: () => (
+    <div className="sa-on-navy sb-navy" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      <Tag tone="success">Approved</Tag>
+      <Tag tone="info">Online</Tag>
+      <Tag tone="amber">Waiting</Tag>
+      <Tag tone="danger">Cancelled</Tag>
+      <Tag tone="neutral">Draft</Tag>
+    </div>
+  ),
+};

@@ -6,7 +6,7 @@ export type { ButtonProps, ButtonLinkProps, ButtonVariant } from "./components/B
 export { TextField } from "./components/TextField/TextField";
 export type { TextFieldProps } from "./components/TextField/TextField";
 export { Table } from "./components/Table/Table";
-export type { TableProps, TableColumn } from "./components/Table/Table";
+export type { TableProps, TableColumn, TableSort } from "./components/Table/Table";
 export { EmptyState, ErrorPage } from "./components/EmptyState/EmptyState";
 export type { EmptyStateProps, ErrorPageProps } from "./components/EmptyState/EmptyState";
 export { ResultList, ResultRow } from "./components/ResultList/ResultList";
@@ -22,8 +22,8 @@ export type { ToggleProps } from "./components/Toggle/Toggle";
 export { DateField } from "./components/DateField/DateField";
 export type { DateFieldProps } from "./components/DateField/DateField";
 export { parseDate, formatDate } from "./components/DateField/dates";
-export { FileUpload } from "./components/FileUpload/FileUpload";
-export type { FileUploadProps } from "./components/FileUpload/FileUpload";
+export { ChosenImage, FileRow, FileUpload } from "./components/FileUpload/FileUpload";
+export type { ChosenImageProps, FileRowProps, FileUploadProps } from "./components/FileUpload/FileUpload";
 export { Form, FormSection, ErrorSummary } from "./components/Form/Form";
 export type { ErrorSummaryProps, FormError } from "./components/Form/Form";
 export {
@@ -56,6 +56,26 @@ export {
   IconDelete,
   IconClock,
   IconApps,
+  IconCopy,
+  IconEdit,
+  IconShare,
+  IconPin,
+  IconMail,
+  IconPhoto,
+  IconStar,
+  IconSettings,
+  IconLock,
+  IconMinus,
+  IconPlus,
+  IconHome,
+  IconGrip,
+  IconArrowRight,
+  IconFilter,
+  IconChevronUp,
+  IconLink,
+  IconGlobe,
+  IconView,
+  IconViewOff,
 } from "./icons/icons";
 export type { IconProps } from "./icons/icons";
 export { tokens, cssVar } from "./tokens/tokens";
@@ -109,12 +129,12 @@ export { Pill } from "./components/Pill/Pill";
 export type { PillProps, PillTone } from "./components/Pill/Pill";
 export { Avatar, initialsFrom } from "./components/Avatar/Avatar";
 export type { AvatarProps } from "./components/Avatar/Avatar";
-export { PersonChip, PersonChipList } from "./components/PersonChip/PersonChip";
-export type { PersonChipProps, PersonChipListProps } from "./components/PersonChip/PersonChip";
+export { PersonChip, PersonChipList, AddChip } from "./components/PersonChip/PersonChip";
+export type { PersonChipProps, PersonChipListProps, AddChipProps } from "./components/PersonChip/PersonChip";
 export { Filters } from "./components/Filters/Filters";
 export type { FiltersProps } from "./components/Filters/Filters";
-export { Pagination } from "./components/Pagination/Pagination";
-export type { PaginationProps } from "./components/Pagination/Pagination";
+export { Pagination, ShowMore } from "./components/Pagination/Pagination";
+export type { PaginationProps, ShowMoreProps } from "./components/Pagination/Pagination";
 export { Tabs } from "./components/Tabs/Tabs";
 export type { TabsProps, TabItem } from "./components/Tabs/Tabs";
 export { Card, CardGrid } from "./components/Card/Card";
@@ -157,3 +177,51 @@ export { YearGrid } from "./components/YearGrid/YearGrid";
 export type { YearGridProps, YearGroup, YearRow, YearEntry } from "./components/YearGrid/YearGrid";
 export { TimeField } from "./components/TimeField/TimeField";
 export type { TimeFieldProps } from "./components/TimeField/TimeField";
+
+export { TextLink } from "./components/TextLink/TextLink";
+export type { TextLinkProps } from "./components/TextLink/TextLink";
+export { SkipLink } from "./components/SkipLink/SkipLink";
+export type { SkipLinkProps } from "./components/SkipLink/SkipLink";
+export { PageSection, SectionGroups, SectionGroup } from "./components/PageSection/PageSection";
+export type { PageSectionProps } from "./components/PageSection/PageSection";
+export { PageFrame } from "./components/PageFrame/PageFrame";
+export type { PageFrameProps } from "./components/PageFrame/PageFrame";
+export { SectionLinks } from "./components/SectionLinks/SectionLinks";
+export type { SectionLinksProps, SectionLink } from "./components/SectionLinks/SectionLinks";
+export { FeatureBanner } from "./components/FeatureBanner/FeatureBanner";
+export type { FeatureBannerProps } from "./components/FeatureBanner/FeatureBanner";
+export { EventList, monthId } from "./components/EventList/EventList";
+export type { EventListProps, EventItem } from "./components/EventList/EventList";
+export { History } from "./components/History/History";
+export type { HistoryItem } from "./components/History/History";
+export { ExpandableRow } from "./components/ExpandableRow/ExpandableRow";
+export type { ExpandableRowProps } from "./components/ExpandableRow/ExpandableRow";
+export { AvatarGroup } from "./components/AvatarGroup/AvatarGroup";
+export type { AvatarGroupProps } from "./components/AvatarGroup/AvatarGroup";
+export { AnnouncementBar } from "./components/AnnouncementBar/AnnouncementBar";
+export type { AnnouncementBarProps } from "./components/AnnouncementBar/AnnouncementBar";
+export { PhoneField } from "./components/PhoneField/PhoneField";
+export type { PhoneFieldProps, PhoneValue } from "./components/PhoneField/PhoneField";
+export { phoneProblem, wholePhoneNumber } from "./components/PhoneField/phone";
+export { TimeZoneField } from "./components/TimeZoneField/TimeZoneField";
+export type { TimeZoneFieldProps } from "./components/TimeZoneField/TimeZoneField";
+export { EventTime } from "./components/TimeZoneField/EventTime";
+export type { EventTimeProps, PlaceTime } from "./components/TimeZoneField/EventTime";
+export { NumberField } from "./components/NumberField/NumberField";
+export type { NumberFieldProps } from "./components/NumberField/NumberField";
+export { PasswordField } from "./components/PasswordField/PasswordField";
+export type { PasswordFieldProps } from "./components/PasswordField/PasswordField";
+export { TagPicker } from "./components/TagPicker/TagPicker";
+export type { TagPickerProps, TagOption } from "./components/TagPicker/TagPicker";
+export { SearchBar } from "./components/SearchBar/SearchBar";
+export type { SearchBarProps } from "./components/SearchBar/SearchBar";
+export { FilterPills, FilterPill } from "./components/FilterPills/FilterPills";
+export type { FilterPillsProps, FilterPillProps } from "./components/FilterPills/FilterPills";
+export { ReorderList } from "./components/ReorderList/ReorderList";
+export type { ReorderListProps, ReorderItem } from "./components/ReorderList/ReorderList";
+export { Popover, GlossaryTerm, Tooltip } from "./components/Popover/Popover";
+export type { PopoverProps, GlossaryTermProps, TooltipProps } from "./components/Popover/Popover";
+export { Key, SelectionBar } from "./components/Toolbar/Key";
+export type { KeyItem, SelectionBarProps } from "./components/Toolbar/Key";
+export { ImageCard, ImageCardSkeleton } from "./components/Card/ImageCard";
+export type { ImageCardProps } from "./components/Card/ImageCard";

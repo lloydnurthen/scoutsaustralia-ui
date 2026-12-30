@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { themeScript, themeScriptHash } from "../../theme/theme";
+import { IconSettings, IconUser } from "../../icons/icons";
 import { AccountMenu } from "./AccountMenu";
 
 const meta = {
@@ -11,11 +12,11 @@ const meta = {
     docs: {
       description: {
         component:
-          "The round button on the right of the TopBar: the person's photo or yellow initials. It opens a panel with their name and email, the app's own links and Sign Out. " +
-          "Built on details and summary, so it opens with no page scripts; Sign Out posts a form, never a plain link. With React, Escape and a tap outside close it " +
-          "and focus goes back to the button. The panel is 360px wide at most and, on a phone, fixed between the page edges just under the TopBar, " +
+          "The round button on the right of the TopBar: the person's photo with a dot in their Section's colour, or their initials on a tint of it. It opens a panel with their name and email, the app's own links and Sign out. " +
+          "Built on details and summary, so it opens with no page scripts; Sign out posts a form, never a plain link. With React, Escape and a tap outside close it " +
+          "and focus goes back to the button. The panel is 332px wide at most and, on a phone, fixed between the page edges just under the TopBar, " +
           "so it never makes the page scroll sideways.\n\n" +
-          "**Appearance.** Above Sign Out, three radio buttons: Automatic (follows the device, the default), Light and Dark. " +
+          "**Appearance.** Above Sign out, one switch: Automatic (follows the device, the default), Light or Dark. " +
           "The choice is kept on this device only, in localStorage under `sa-theme`, and nothing goes to a server. " +
           "Light and Dark set `data-theme` on the html element; Automatic removes it, so the system setting decides. " +
           "Every Scout App uses the same key, so a choice made in one app on the same site carries to the others. " +
@@ -67,15 +68,37 @@ type Story = StoryObj<typeof meta>;
 export const Closed: Story = {};
 export const Open: Story = { args: { defaultOpen: true } };
 export const OpenWithPhoto: Story = { args: { defaultOpen: true, photoUrl: "sample-photo.svg" } };
+/** Initials take a tint of the person's Section, and the open menu names it. */
+export const BySection: Story = {
+  render: (args) => (
+    <div style={{ display: "flex", gap: 12 }}>
+      {(["joeys", "cubs", "scouts", "venturers", "rovers", undefined] as const).map((section) => (
+        <AccountMenu key={section ?? "none"} {...args} section={section} />
+      ))}
+    </div>
+  ),
+};
+export const WithAName: Story = { name: "With a name", args: { showName: true, section: "scouts" } };
+export const WithIcons: Story = {
+  args: {
+    defaultOpen: true,
+    section: "scouts",
+    links: [
+      { href: "#profile", title: "My profile", icon: IconUser },
+      { href: "#settings", title: "Settings", icon: IconSettings },
+    ],
+  },
+};
 export const OpenNoLinks: Story = { args: { defaultOpen: true, links: [] } };
 export const LongEmail: Story = { args: { defaultOpen: true, name: "Sam Okafor-Whitlock", email: "sam.okafor-whitlock.group-leader@wattlecreekscouts.example.org" } };
 export const OpenOnPhone: Story = { args: { defaultOpen: true }, globals: { viewport: { value: "phone" } } };
 export const OpenOnPhone390: Story = { args: { defaultOpen: true }, globals: { viewport: { value: "phoneLarge" } } };
+export const Hover: Story = { parameters: { pseudo: { hover: ["summary"] } } };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["summary"] } } };
 
 /** Appearance, with Automatic chosen until the person picks Light or Dark. */
 export const Appearance: Story = { args: { defaultOpen: true } };
-/** Appearance on a phone: each choice is a full-width 48px row. */
+/** Appearance on a phone: one switch across the panel. */
 export const AppearanceOnPhone: Story = { args: { defaultOpen: true }, globals: { viewport: { value: "phone" } } };
 /** Keyboard focus on Automatic: arrow keys move between Automatic, Light and Dark. */
 export const AppearanceKeyboardFocus: Story = {

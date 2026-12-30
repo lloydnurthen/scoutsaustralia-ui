@@ -18,6 +18,6 @@ Closes #
 - [ ] `npm run check`, `npm run a11y`, `npm run a11y:dark` and `npm run no-js` pass
 - [ ] Works with no page scripts (links, forms, details and summary)
 - [ ] Security: `npm run security` passes, no new packages without asking, no HTML strings, `href` and `src` props reject `javascript:`
-- [ ] Checked at 360px and 1280px, with 48px touch targets
+- [ ] Checked at 360px and 1280px, with 44px touch targets
 - [ ] Screenshots above, phone and computer, light and dark
-- [ ] Plain Australian English, sentence case, with button words in Title Case
+- [ ] Plain Australian English, sentence case, buttons included

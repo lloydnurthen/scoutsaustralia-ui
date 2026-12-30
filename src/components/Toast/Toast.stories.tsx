@@ -14,7 +14,7 @@ const meta = {
       description: {
         component:
           "A short message that something saved or failed. Put ToastProvider around the app once, then call useToast().show(). " +
-          "Success and info toasts go after 10 seconds, but the clock stops while the pointer or keyboard focus is on them; errors stay until closed. " +
+          "A plain message is only words, or words and one action such as Undo. Success and error have an icon and a close button. Success and plain toasts go after 10 seconds, but the clock stops while the pointer or keyboard focus is on them; errors stay until closed. " +
           "Say what happened and what to do next. For anything that must not be missed, use a Notice on the page instead.",
       },
       story: { inline: false, iframeHeight: 360 },
@@ -34,7 +34,8 @@ function Show({ toasts }: { toasts: ToastOptions[] }) {
 }
 
 const saved: ToastOptions = { tone: "success", message: "Saved. Your Contingent Leader can see your changes now." };
-const failed: ToastOptions = { tone: "error", message: "We couldn't save your changes. Check your connection and try again." };
+const failed: ToastOptions = { tone: "error", message: "Not saved. Check your connection.", action: { label: "Try again", onClick: () => {} } };
+const plain: ToastOptions = { tone: "info", message: "Changes saved" };
 const removed: ToastOptions = {
   tone: "info",
   message: "Avery Nguyen was removed from Patrol 3.",
@@ -48,6 +49,20 @@ export const AllTones: Story = {
     </ToastProvider>
   ),
 };
+export const Plain: Story = {
+  render: () => (
+    <ToastProvider>
+      <Show toasts={[plain]} />
+    </ToastProvider>
+  ),
+};
+export const WithUndo: Story = {
+  render: () => (
+    <ToastProvider>
+      <Show toasts={[removed]} />
+    </ToastProvider>
+  ),
+};
 export const OnPhone: Story = { ...AllTones, globals: { viewport: { value: "phone" } } };
 
 function Buttons() {
@@ -55,13 +70,13 @@ function Buttons() {
   return (
     <ButtonRow>
       <Button variant="primary" onClick={() => show(saved)}>
-        Save Changes
+        Save changes
       </Button>
       <Button variant="secondary" onClick={() => show(removed)}>
-        Remove from Patrol
+        Remove from patrol
       </Button>
       <Button variant="danger" onClick={() => show(failed)}>
-        Fail to Save
+        Fail to save
       </Button>
     </ButtonRow>
   );

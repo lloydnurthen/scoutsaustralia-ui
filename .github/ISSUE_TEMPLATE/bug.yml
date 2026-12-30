@@ -50,10 +50,10 @@ body:
       label: Does it affect any of these?
       description: Tick any that apply. They help us put the right labels on it.
       options:
-        - label: Accessibility (contrast, keyboard, screen reader, focus ring, touch target smaller than 48px)
+        - label: Accessibility (contrast, keyboard, screen reader, focus ring, touch target smaller than 44px)
         - label: Phone width (crowded, cut off or scrolling sideways at 360px)
         - label: Drop-down arrow or icon spacing (browser arrow showing, or an icon off the shared right-hand line)
-        - label: Colours, fonts or wording that don't match the Scouts Design System
+        - label: Colours, fonts or wording that don't match the Shared component set
   - type: textarea
     id: screenshots
     attributes:

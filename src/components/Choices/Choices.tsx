@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import type { ChangeEvent, InputHTMLAttributes, ReactNode } from "react";
 import { FieldError, FieldHint } from "../Field/Field";
 
@@ -7,6 +7,8 @@ export interface Choice {
   label: ReactNode;
   /** A short line under the choice's words. */
   hint?: ReactNode;
+  /** Shown at the end of the row, such as how many match: 12. */
+  end?: ReactNode;
   disabled?: boolean;
 }
 
@@ -26,14 +28,15 @@ export interface ChoiceGroupProps {
   defaultValue?: string | string[];
   onChange?: (value: string | string[], event: ChangeEvent<HTMLInputElement>) => void;
   required?: boolean;
+  /** Draws each choice as a box, for choices that need a line of explanation. */
+  boxed?: boolean;
   className?: string;
 }
 
 const asArray = (v: string | string[] | undefined) => (v === undefined ? undefined : Array.isArray(v) ? v : [v]);
 
 /**
- * Radio buttons or tick boxes as white boxes you can tap anywhere on. The
- * chosen box turns blue with a pale blue fill. Use for two to six options;
+ * Radio buttons or tick boxes. The whole row is the target. Use for two to six options;
  * for more, use Select.
  */
 export function ChoiceGroup({
@@ -47,10 +50,11 @@ export function ChoiceGroup({
   defaultValue,
   onChange,
   required,
+  boxed,
   className,
 }: ChoiceGroupProps) {
   const base = `sa-choices-${useId().replace(/:/g, "")}`;
-  const hintId = hint ? `${base}-hint` : undefined;
+  const hintId = hint && !error ? `${base}-hint` : undefined;
   const errorId = error ? `${base}-error` : undefined;
   const describedBy = [errorId, hintId].filter(Boolean).join(" ") || undefined;
   const selected = asArray(value);
@@ -65,13 +69,11 @@ export function ChoiceGroup({
 
   return (
     <fieldset
-      className={["sa-choices", error && "sa-choices--error", className].filter(Boolean).join(" ")}
+      className={["sa-choices", error && "sa-choices--error", boxed && "sa-choices--boxed", className].filter(Boolean).join(" ")}
       aria-describedby={describedBy}
       aria-invalid={type === "radio" && error ? true : undefined}
     >
       <legend className="sa-choices__legend">{legend}</legend>
-      {hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
       <div className="sa-choices__list">
         {choices.map((c, i) => {
           const id = `${base}-${i}`;
@@ -98,10 +100,12 @@ export function ChoiceGroup({
                   </span>
                 ) : null}
               </span>
+              {c.end !== undefined ? <span className="sa-choice__end">{c.end}</span> : null}
             </label>
           );
         })}
       </div>
+      {error ? <FieldError id={errorId}>{error}</FieldError> : hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
     </fieldset>
   );
 }
@@ -111,19 +115,26 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
   label: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
+  /** For a box that stands for several others: some are ticked, not all. Shows a dash. */
+  mixed?: boolean;
 }
 
 /** One tick box on its own, such as agreeing to something. */
-export function Checkbox({ label, hint, error, id, className, ...rest }: CheckboxProps) {
+export function Checkbox({ label, hint, error, mixed = false, id, className, ...rest }: CheckboxProps) {
+  const input = useRef<HTMLInputElement>(null);
+  // Browsers only take "some are ticked" from a script, not from the HTML.
+  useEffect(() => {
+    if (input.current) input.current.indeterminate = mixed;
+  }, [mixed]);
   const autoId = `sa-check-${useId().replace(/:/g, "")}`;
   const inputId = id ?? autoId;
   const hintId = hint ? `${inputId}-hint` : undefined;
   const errorId = error ? `${inputId}-error` : undefined;
   return (
     <div className={["sa-choices", error && "sa-choices--error", className].filter(Boolean).join(" ")}>
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
       <label className="sa-choice" htmlFor={inputId}>
         <input
+          ref={input}
           id={inputId}
           type="checkbox"
           className="sa-choice__input"
@@ -140,6 +151,7 @@ export function Checkbox({ label, hint, error, id, className, ...rest }: Checkbo
           ) : null}
         </span>
       </label>
+      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
     </div>
   );
 }

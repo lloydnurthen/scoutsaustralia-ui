@@ -25,7 +25,7 @@ export type PushState = "on" | "off" | "blocked" | "needs-home-screen" | "unsupp
 export interface NotificationSettingsProps {
   /** The app's name: "National Directory". */
   appName: string;
-  /** Where Save Settings posts the form. */
+  /** Where Save settings posts the form. */
   action: string;
   topics: NotificationTopic[];
   /**
@@ -33,7 +33,7 @@ export interface NotificationSettingsProps {
    * script, leave it out and the section isn't shown.
    */
   pushState?: PushState;
-  /** Called by Turn On when push is off. It should ask the browser for permission. */
+  /** Called by Turn on when push is off. It should ask the browser for permission. */
   onTurnOnPush?: MouseEventHandler<HTMLButtonElement>;
   /** Where the iPhone note links to: the home screen steps. */
   homeScreenHref?: string;
@@ -86,12 +86,12 @@ const times = Array.from({ length: 24 }, (_, h) => {
  *       <legend>Appointments waiting for you</legend>
  *       <p class="sa-notify__hint" id="t1-hint">When someone in your team asks for an appointment</p>
  *       <div class="sa-notify__channels">
- *         <label class="sa-notify__channel"><input type="checkbox" name="push" value="approvals" aria-describedby="t1-hint"> Push</label>
- *         <label class="sa-notify__channel"><input type="checkbox" name="email" value="approvals" aria-describedby="t1-hint"> Email</label>
+ *         <label class="sa-notify__channel"><input className="sa-choice__input" type="checkbox" name="push" value="approvals" aria-describedby="t1-hint"><span>Push</span></label>
+ *         <label class="sa-notify__channel"><input class="sa-choice__input" type="checkbox" name="email" value="approvals" aria-describedby="t1-hint"><span>Email</span></label>
  *       </div>
  *     </fieldset>
  *   </section>
- *   <button class="sa-button sa-button--primary">Save Settings</button>
+ *   <button class="sa-button sa-button--primary">Save settings</button>
  * </form>
  * ```
  */
@@ -128,17 +128,18 @@ export function NotificationSettings({
                   {hintId ? (
                     <p className="sa-notify__hint" id={hintId}>
                       {t.hint}
-                      {t.hint && t.emailAlways ? " " : null}
+                      {t.hint && t.emailAlways ? <br /> : null}
                       {t.emailAlways ? <strong className="sa-notify__always">Always sent by email.</strong> : null}
                     </p>
                   ) : null}
                   <div className="sa-notify__channels">
                     <label className="sa-notify__channel">
-                      <input type="checkbox" name="push" value={t.key} defaultChecked={t.push} />
+                      <input className="sa-choice__input" type="checkbox" name="push" value={t.key} defaultChecked={t.push} />
                       <span>Push</span>
                     </label>
                     <label className="sa-notify__channel">
                       <input
+                        className="sa-choice__input"
                         type="checkbox"
                         name="email"
                         value={t.key}
@@ -185,7 +186,7 @@ export function NotificationSettings({
         </section>
         <div className="sa-notify__save">
           <button type="submit" className="sa-button sa-button--primary">
-            Save Settings
+            Save settings
           </button>
         </div>
       </form>
@@ -213,7 +214,7 @@ export function PushStatus({ appName, state, onTurnOn, homeScreenHref }: PushSta
         {onTurnOn ? (
           <p>
             <button type="button" className="sa-button sa-button--primary" onClick={onTurnOn}>
-              Turn On Notifications
+              Turn on notifications
             </button>
           </p>
         ) : null}
@@ -269,7 +270,7 @@ export function DeviceList({ devices, action, hiddenFields }: DeviceListProps) {
       <ul className="sa-devices">
         {devices.map((d) => (
           <li key={d.id} className="sa-devices__item">
-            <IconPhone className="sa-devices__icon" size={24} />
+            <IconPhone className="sa-devices__icon" size={44} />
             <span className="sa-devices__text">
               <span className="sa-devices__name">
                 {d.name} {d.thisDevice ? <Tag tone="info">This device</Tag> : null}
@@ -280,7 +281,7 @@ export function DeviceList({ devices, action, hiddenFields }: DeviceListProps) {
               <form method="post" action={safeAction(action)} className="sa-devices__remove">
                 {hiddenFields}
                 <input type="hidden" name="device" value={d.id} />
-                <button type="submit" className="sa-button sa-button--outline" aria-label={`Remove ${d.name}`}>
+                <button type="submit" className="sa-button sa-button--outline sa-button--small" aria-label={`Remove ${d.name}`}>
                   Remove
                 </button>
               </form>

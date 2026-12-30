@@ -25,5 +25,6 @@ export const Empty: Story = {};
 export const Filled: Story = { args: { defaultValue: "14:30" } };
 export const Error: Story = { args: { error: "Enter a start time, such as 2:30 pm." } };
 export const Disabled: Story = { args: { disabled: true, defaultValue: "09:00" } };
+export const Hover: Story = { parameters: { pseudo: { hover: ["input"] } } };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["input"], focus: ["input"] } } };
 export const OnPhone: Story = { args: { defaultValue: "18:00" }, globals: { viewport: { value: "phone" } } };

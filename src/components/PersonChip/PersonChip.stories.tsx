@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { PersonChip, PersonChipList } from "./PersonChip";
+import { AddChip, PersonChip, PersonChipList } from "./PersonChip";
 
 const people = [
   { id: "1", name: "Jordan Ellis" },
@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Chips show people you've chosen, each with a 48px remove button that names the person (\"Remove Avery Nguyen\"). They wrap onto new lines on a phone. " +
+          "Chips show people or tags you've chosen, each with a remove button that's 44px to press and that names the person (\"Remove Avery Nguyen\"). They wrap onto new lines on a phone. " +
           "After a remove, move focus somewhere sensible, such as the next chip or the field used to add people.",
       },
     },
@@ -39,3 +39,14 @@ export const RemoveHover: Story = { ...Removable, parameters: { pseudo: { hover:
 export const RemoveFocus: Story = { ...Removable, parameters: { pseudo: { focusVisible: ["[aria-label='Remove Avery Nguyen']"] } } };
 export const OnPhone: Story = { ...Removable, globals: { viewport: { value: "phone" } } };
 export const OneChip: Story = { render: () => <PersonChip name="Jordan Ellis" onRemove={() => {}} /> };
+/** Tags have no circle. Add a tag opens whatever the app uses to choose one. */
+export const TagsWithAdd: Story = {
+  name: "Tags, with Add",
+  render: () => (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      <PersonChip plain name="Outdoor" onRemove={() => {}} />
+      <PersonChip plain name="At night" onRemove={() => {}} />
+      <AddChip>Add a tag</AddChip>
+    </div>
+  ),
+};

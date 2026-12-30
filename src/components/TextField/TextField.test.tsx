@@ -22,11 +22,11 @@ describe("TextField", () => {
     expect(screen.getByLabelText("Preferred name")).toHaveAccessibleDescription("What people call you at Scouts");
   });
 
-  it("marks the box invalid and reads the error before the hint", () => {
+  it("marks the box invalid and reads the error in the hint's place", () => {
     render(<TextField label="Mobile number" hint="Starts with 04" error="Enter a 10-digit Australian mobile number." />);
     const input = screen.getByLabelText("Mobile number");
     expect(input).toHaveAttribute("aria-invalid", "true");
-    expect(input).toHaveAccessibleDescription(/^Error: ?Enter a 10-digit Australian mobile number\. Starts with 04$/);
+    expect(input).toHaveAccessibleDescription(/^Error: ?Enter a 10-digit Australian mobile number\.$/);
   });
 
   it("keeps an id it is given and extra describedby ids", () => {

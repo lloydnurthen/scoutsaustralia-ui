@@ -1,4 +1,7 @@
 import { useState } from "react";
+import type { Section } from "../SectionBadge/SectionBadge";
+
+export type AvatarSize = 28 | 32 | 36 | 44 | 48 | 64 | 96;
 
 export interface AvatarProps {
   /** The person's full name, used for the initials and the label. */
@@ -8,11 +11,17 @@ export interface AvatarProps {
    * https: address or a path on the app's own site. Keep it in the session only, never in a database.
    */
   photoUrl?: string;
-  /** 32, 48 (default, and in the TopBar) or 64 pixels. */
-  size?: 32 | 48 | 64;
   /**
-   * "account" is the signed-in person: navy initials on sa-yellow, as in the
-   * TopBar. "person" (default) is anyone else: initials on sa-tonal.
+   * 28 for chips, 36 for the top bar and lists, 44 (default) for cards and
+   * the account menu, 64 and 96 for a person's own page. 32 and 48 are earlier
+   * names for 28 and 44.
+   */
+  size?: AvatarSize;
+  /** Their Section: a dot on a photo, or tinted initials. Name the Section in words nearby. */
+  section?: Section;
+  /**
+   * An earlier choice that made the signed-in person's initials yellow. Both
+   * now look the same; use `section` for colour.
    */
   tone?: "person" | "account";
   /** Set when the name is written beside the avatar or on its button, so it isn't read twice. */
@@ -37,18 +46,19 @@ const isSafePhoto = (url?: string) => !!url && (/^https:\/\//i.test(url) || /^(\
  * removed.
  *
  * ```html
- * <span class="sa-avatar sa-avatar--48 sa-avatar--account" role="img" aria-label="Jordan Ellis">
+ * <span class="sa-avatar sa-avatar--44 sa-avatar--person sa-avatar--tinted sa-avatar--scouts" role="img" aria-label="Jordan Ellis">
  *   <span class="sa-avatar__initials" aria-hidden="true">JE</span>
  *   <img class="sa-avatar__photo" src="https://…" alt="" referrerpolicy="no-referrer">
+ *   <span class="sa-avatar__dot"></span>
  * </span>
  * ```
  */
-export function Avatar({ name, photoUrl, size = 48, tone = "person", decorative = false }: AvatarProps) {
+export function Avatar({ name, photoUrl, size = 44, section, tone = "person", decorative = false }: AvatarProps) {
   const [failed, setFailed] = useState(false);
   const showPhoto = isSafePhoto(photoUrl) && !failed;
   return (
     <span
-      className={`sa-avatar sa-avatar--${size} sa-avatar--${tone}`}
+      className={["sa-avatar", `sa-avatar--${size}`, `sa-avatar--${tone}`, section && `sa-avatar--tinted sa-avatar--${section}`].filter(Boolean).join(" ")}
       role={decorative ? undefined : "img"}
       aria-label={decorative ? undefined : name}
       aria-hidden={decorative || undefined}
@@ -59,6 +69,7 @@ export function Avatar({ name, photoUrl, size = 48, tone = "person", decorative 
       {showPhoto ? (
         <img className="sa-avatar__photo" src={photoUrl} alt="" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
       ) : null}
+      {showPhoto && section ? <span className="sa-avatar__dot" /> : null}
     </span>
   );
 }

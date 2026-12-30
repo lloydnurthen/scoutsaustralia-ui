@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { IconPin } from "../../icons/icons";
 import { TextField } from "./TextField";
 
 const meta = {
@@ -23,8 +24,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Rest: Story = {};
 export const Hover: Story = { parameters: { pseudo: { hover: true } } };
-export const Focus: Story = { parameters: { pseudo: { focus: true, focusVisible: true } } };
+export const Focus: Story = { parameters: { pseudo: { focus: ["input"], focusVisible: ["input"] } } };
 export const Filled: Story = { args: { defaultValue: "Jordan" } };
+
+export const Optional: Story = { args: { label: "Nickname", optional: true, hint: undefined } };
+export const WithLimit: Story = { name: "With a limit", args: { label: "Short title", hint: "Shown on the card", maxLength: 60, showCount: true, defaultValue: "Autumn camp" } };
+export const WithIcon: Story = { name: "With an icon", args: { label: "Place", hint: undefined, icon: IconPin, placeholder: "Suburb or postcode" } };
 
 export const Error: Story = {
   name: "Error",
@@ -57,9 +62,6 @@ export const AllStates: Story = {
       <TextField label="Preferred name" hint="What people call you at Scouts" />
       <div className="pseudo-hover-all">
         <TextField label="Hover" defaultValue="Jordan" />
-      </div>
-      <div className="pseudo-focus-all pseudo-focus-visible-all">
-        <TextField label="Focus" defaultValue="Jordan" />
       </div>
       <TextField label="Mobile number" type="tel" defaultValue="0412 34" error="Enter a 10-digit Australian mobile number, starting with 04." />
       <TextField label="Full name" disabled defaultValue="Avery Nguyen" />

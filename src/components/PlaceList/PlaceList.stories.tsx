@@ -51,6 +51,7 @@ export const Grouped: Story = {
     ],
   },
 };
+export const Hover: Story = { parameters: { pseudo: { hover: ["a[href='#terms']"] } } };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["a[href='#terms']"] } } };
 export const OnPhone: Story = { globals: { viewport: { value: "phone" } } };
 

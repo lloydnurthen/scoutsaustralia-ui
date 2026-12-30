@@ -17,6 +17,8 @@ export interface DialogProps {
    * the backdrop doesn't close it and there's no corner Close button.
    */
   kind?: "dialog" | "alert";
+  /** "side" slides in from the right on a computer, with more room. On a phone both are a sheet from the bottom. */
+  placement?: "centre" | "side";
   /** What gets focus first. Defaults to the dialog itself, so its heading is read. */
   initialFocus?: RefObject<HTMLElement | null>;
 }
@@ -27,14 +29,14 @@ export interface DialogProps {
  * page behind doesn't scroll. Centred on a computer; on a phone it's a
  * sheet that fills the screen width from the bottom.
  */
-export function Dialog({ open, onClose, title, children, actions, kind = "dialog", initialFocus }: DialogProps) {
+export function Dialog({ open, onClose, title, children, actions, kind = "dialog", placement = "centre", initialFocus }: DialogProps) {
   const id = useId().replace(/:/g, "");
   const panel = useRef<HTMLDivElement>(null);
   const onKeyDown = useModal(open, panel, onClose, initialFocus);
   if (!open) return null;
 
   return (
-    <div className="sa-dialog">
+    <div className={placement === "side" ? "sa-dialog sa-dialog--side" : "sa-dialog"}>
       <div className="sa-dialog__backdrop" aria-hidden="true" onClick={kind === "alert" ? undefined : onClose} />
       <div
         ref={panel}
@@ -52,7 +54,7 @@ export function Dialog({ open, onClose, title, children, actions, kind = "dialog
           </h2>
           {kind === "dialog" ? (
             <button type="button" className="sa-dialog__close" aria-label="Close" onClick={onClose}>
-              <IconClose size={22} />
+              <IconClose size={20} />
             </button>
           ) : null}
         </div>

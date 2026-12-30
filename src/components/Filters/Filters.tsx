@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import type { ReactNode } from "react";
-import { IconChevronDown, IconSliders } from "../../icons/icons";
+import { IconChevronDown, IconFilter } from "../../icons/icons";
 import { safeAction, safeHref } from "../../hooks/safeUrl";
 
 export interface FiltersProps {
@@ -10,7 +10,7 @@ export interface FiltersProps {
   children: ReactNode;
   /** How many filters are set, shown on the phone button: "Filters (2 set)". */
   activeCount?: number;
-  /** Shows Clear Filters when anything is set. */
+  /** Shows Clear filters when anything is set. */
   onClear?: () => void;
   /** How many results match, read out politely when it changes: "18 applications". */
   resultText?: string;
@@ -18,13 +18,13 @@ export interface FiltersProps {
   defaultOpen?: boolean;
   /**
    * For apps with no page scripts: the fields become a GET form to this
-   * address, with a Show Results button, so the filters go in the page's
+   * address, with a Show results button, so the filters go in the page's
    * address and the server does the filtering.
    */
   action?: string;
-  /** The form's button. Defaults to "Show Results". */
+  /** The form's button. Defaults to "Show results". */
   submitLabel?: string;
-  /** Clear Filters as a link, such as the page with no filters in its address. Used with action. */
+  /** Clear filters as a link, such as the page with no filters in its address. Used with action. */
   clearHref?: string;
 }
 
@@ -32,7 +32,7 @@ const COMPUTER = "(min-width: 768px)";
 
 /**
  * Filters above a list or table. On a computer the fields sit in a row on
- * the soft grey panel. Under 768px they fold into one Filters button that
+ * a white card. Under 768px they fold into one Filters button that
  * opens them, so the list stays near the top of the screen.
  *
  * Built on details and summary, so the button opens with no page scripts.
@@ -40,7 +40,7 @@ const COMPUTER = "(min-width: 768px)";
  * contents show them with CSS alone, and with React the details is opened.
  * Older browsers with no scripts keep the Filters button on computers too.
  *
- * With `action`, the fields are a GET form with a Show Results button, for
+ * With `action`, the fields are a GET form with a Show results button, for
  * apps whose server does the filtering and that run no page scripts.
  *
  * ```html
@@ -62,7 +62,7 @@ export function Filters({
   resultText,
   defaultOpen,
   action,
-  submitLabel = "Show Results",
+  submitLabel = "Show results",
   clearHref,
 }: FiltersProps) {
   const id = useId().replace(/:/g, "");
@@ -87,7 +87,7 @@ export function Filters({
       </h2>
       <details ref={ref} className="sa-filters__drop" open={defaultOpen || undefined}>
         <summary className="sa-button sa-button--secondary sa-filters__toggle">
-          <IconSliders size={20} />
+          <IconFilter size={20} />
           Filters
           {activeCount ? <span className="sa-filters__count">({activeCount} set)</span> : null}
           <IconChevronDown className="sa-filters__chevron" size={20} />
@@ -101,7 +101,7 @@ export function Filters({
               </button>
               {clearHref && activeCount ? (
                 <a className="sa-button sa-button--text sa-filters__clear" href={safeHref(clearHref)}>
-                  Clear Filters
+                  Clear filters
                 </a>
               ) : null}
             </div>
@@ -111,7 +111,7 @@ export function Filters({
             {children}
             {onClear && activeCount ? (
               <button type="button" className="sa-button sa-button--text sa-filters__clear" onClick={onClear}>
-                Clear Filters
+                Clear filters
               </button>
             ) : null}
           </div>

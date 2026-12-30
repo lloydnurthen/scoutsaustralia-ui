@@ -12,8 +12,8 @@ export interface TagProps {
 }
 
 /**
- * A short label that describes a thing: its status, type or Section. Tags
- * describe; Pills are for counts and on or off. The words carry the meaning,
+ * A short label that describes a thing: its status or type. Pill looks the
+ * same, with its own tone names; use Tag in new work. The words carry the meaning,
  * so the colour is never the only signal.
  *
  * ```html

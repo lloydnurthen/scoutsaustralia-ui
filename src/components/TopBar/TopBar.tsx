@@ -1,11 +1,12 @@
 import { useRef } from "react";
 import type { ComponentType } from "react";
-import logo from "../../brand/sa-horizontal-full-colour-reversed.png";
+import logoOnLight from "../../brand/sa-horizontal-on-light.svg";
+import logoOnNavy from "../../brand/sa-horizontal-on-navy.svg";
 import { useDetailsMenu } from "../../hooks/useDetailsMenu";
 import { IconBell, IconChevronDown } from "../../icons/icons";
 import type { IconProps } from "../../icons/icons";
 import { AccountMenu } from "../AccountMenu/AccountMenu";
-import { AppSwitcher } from "../AppSwitcher/AppSwitcher";
+import { AppSwitcher, switcherKind } from "../AppSwitcher/AppSwitcher";
 import type { AppSwitcherProps } from "../AppSwitcher/AppSwitcher";
 import type { AccountMenuProps } from "../AccountMenu/AccountMenu";
 import { safeHref } from "../../hooks/safeUrl";
@@ -17,6 +18,8 @@ export interface TopBarPage {
   href: string;
   /** In sentence case: "Approvals", "Annual check". */
   label: string;
+  /** How many things are waiting there, shown at the end of its row. Nothing shows for 0. */
+  count?: number;
 }
 
 export interface TopBarItem {
@@ -55,8 +58,14 @@ function DropDown({ item, current }: { item: TopBarItem; current?: string }) {
       <ul className="sa-topbar__panel">
         {item.pages!.map((page) => (
           <li key={page.key}>
-            <a href={page.href} aria-current={page.key === current ? "page" : undefined}>
+            <a href={safeHref(page.href)} aria-current={page.key === current ? "page" : undefined}>
               {page.label}
+              {page.count ? (
+                <span className="sa-topbar__count">
+                  <span aria-hidden="true">{page.count}</span>
+                  <span className="sa-visually-hidden">{`, ${page.count} waiting`}</span>
+                </span>
+              ) : null}
             </a>
           </li>
         ))}
@@ -72,15 +81,15 @@ export interface TopBarProps {
   homeHref?: string;
   /** Places to go, shown as words from 768px. PhoneTabs shows them on phones. */
   items?: TopBarItem[];
-  /** The key of the page you're on. It gets aria-current="page" and the yellow bar. */
+  /** The key of the page you're on. It gets aria-current="page" and a line under it. */
   current?: string;
-  /** The signed-in person. Leave out when signed out to show Sign In. */
+  /** The signed-in person. Leave out when signed out to show Sign in. */
   account?: AccountMenuProps | null;
-  /** Where Sign In goes when signed out. */
+  /** Where Sign in goes when signed out. */
   signInHref?: string;
   /** The id of the page's main content, for the skip link. Defaults to "main". */
   mainId?: string;
-  /** Swap the logo for a Branch logo. Defaults to the official national logo. */
+  /** Swap the logo for a Branch logo that suits the bar's colour. Defaults to the official national logo. */
   logoSrc?: string;
   /**
    * A bell beside the photo that opens your notifications page, with the
@@ -88,11 +97,20 @@ export interface TopBarProps {
    */
   notifications?: TopBarNotifications;
   /**
-   * The app switcher: a button with four squares, left of the bell and the
-   * photo, listing other Scout Apps. Every Scout App shows it, signed in or
-   * not, so people can always get to another app.
+   * The app switcher. The app's name opens a list of other Scout Apps, or a
+   * button with four squares does when there are more than eight. Every Scout
+   * App shows it, signed in or not, so people can always get to another app.
    */
   apps?: AppSwitcherProps;
+  /** navy (the default) or white. White turns dark with the page. */
+  tone?: "navy" | "white";
+  /**
+   * Which side the places sit from 768px. Left out, a small app with two to
+   * four places and only the account beside them has them on the right, and
+   * every other app on the left. Set it if that would change from page to
+   * page, as places keep the same side across an app.
+   */
+  placesSide?: "left" | "right";
 }
 
 export interface TopBarNotifications {
@@ -105,17 +123,18 @@ export interface TopBarNotifications {
 }
 
 /**
- * The navy top bar: a skip link, the official Scouts Australia logo, a thin
- * divider and the app name, places to go as words from 768px, and the
- * account menu. Signed out, Sign In takes the account menu's place.
+ * The top bar, navy or white: a skip link, the official Scouts Australia
+ * logo, a thin line and the app name, places to go as words from 768px, and
+ * the account menu. The current place has a line under it. Signed out, Sign
+ * in takes the account menu's place.
  *
  * Plain links and details disclosures only, so it works with no page
- * scripts. Under 768px the words move to PhoneTabs, the logo drops to 36px
- * tall and the app name may wrap onto two lines.
+ * scripts. Under 768px the words move to PhoneTabs and the app name may wrap
+ * onto two lines.
  *
- * The app switcher (four squares) sits left of the bell and the photo, signed
- * in or out, and lists other Scout Apps. It's how people move between apps;
- * the logo still goes to the app's own home page.
+ * With `apps`, the app name opens the AppSwitcher and the logo alone goes
+ * home. When people have more than about eight apps, a button with four
+ * squares sits left of the bell and the photo instead.
  *
  * Apps that send notifications can add a bell beside the photo. It opens
  * your notifications page and shows how many are new; notification settings
@@ -128,6 +147,19 @@ export interface TopBarNotifications {
  * you. My profile, sign-in and email settings live only in the account menu.
  *
  * ```html
+ * <header class="sa-topbar">
+ *   <a class="sa-skip-link" href="#main">Skip to main content</a>
+ *   <div class="sa-topbar__inner">
+ *     <a class="sa-topbar__home" href="/" aria-label="Campfire, Scouts Australia, home">
+ *       <img class="sa-topbar__logo" src="logo.svg" alt="" width="123" height="42">
+ *       <span class="sa-topbar__divider" aria-hidden="true"></span>
+ *       <span class="sa-topbar__name">Campfire</span>
+ *     </a>
+ *     <nav>...</nav>
+ *     <div class="sa-topbar__end">...</div>
+ *   </div>
+ * </header>
+ *
  * <nav class="sa-topbar__nav" aria-label="Main">
  *   <ul>
  *     <li><a href="/teams">Teams</a></li>
@@ -135,7 +167,7 @@ export interface TopBarNotifications {
  *       <details class="sa-topbar__drop sa-topbar__drop--current">
  *         <summary>Roles <span class="sa-visually-hidden">, you're here</span> <svg>...</svg></summary>
  *         <ul class="sa-topbar__panel">
- *           <li><a href="/approvals" aria-current="page">Approvals</a></li>
+ *           <li><a href="/approvals" aria-current="page">Approvals <span class="sa-topbar__count"><span aria-hidden="true">4</span><span class="sa-visually-hidden">, 4 waiting</span></span></a></li>
  *           <li><a href="/terms">Terms</a></li>
  *         </ul>
  *       </details>
@@ -152,23 +184,53 @@ export function TopBar({
   account,
   signInHref,
   mainId = "main",
-  logoSrc = logo,
+  logoSrc,
   notifications,
   apps,
+  tone = "navy",
+  placesSide,
 }: TopBarProps) {
+  const kind = apps ? switcherKind(apps) : undefined;
+  const bell = !!notifications && !!account;
+  const side = placesSide ?? (items && items.length > 1 && items.length < 5 && !bell && kind !== "grid" ? "right" : "left");
+  const nav = ["sa-topbar__nav", items?.length === 1 && "sa-topbar__nav--single", side === "right" && "sa-topbar__nav--right"].filter(Boolean).join(" ");
+  const image = (
+    <>
+      {logoSrc ? (
+        <img className="sa-topbar__logo" src={logoSrc} alt="" width={123} height={42} />
+      ) : tone === "white" ? (
+        <>
+          <img className="sa-topbar__logo sa-topbar__logo--light" src={logoOnLight} alt="" width={123} height={42} />
+          <img className="sa-topbar__logo sa-topbar__logo--dark" src={logoOnNavy} alt="" width={123} height={42} />
+        </>
+      ) : (
+        <img className="sa-topbar__logo" src={logoOnNavy} alt="" width={123} height={42} />
+      )}
+    </>
+  );
   return (
-    <header className="sa-topbar">
+    <header className={tone === "white" ? "sa-topbar sa-topbar--white" : "sa-topbar"}>
       <a className="sa-skip-link" href={`#${mainId}`}>
-        Skip to content
+        Skip to main content
       </a>
       <div className="sa-topbar__inner">
-        <a className="sa-topbar__home" href={homeHref} aria-label={`${appName}, Scouts Australia, home`}>
-          <img className="sa-topbar__logo" src={logoSrc} alt="" width={123} height={42} />
-          <span className="sa-topbar__divider" aria-hidden="true" />
-          <span className="sa-topbar__name">{appName}</span>
-        </a>
+        {apps && kind === "name" ? (
+          <div className="sa-topbar__home">
+            <a href={safeHref(homeHref)} aria-label={`${appName}, Scouts Australia, home`}>
+              {image}
+            </a>
+            <span className="sa-topbar__divider" aria-hidden="true" />
+            <AppSwitcher {...apps} from="name" appName={appName} />
+          </div>
+        ) : (
+          <a className="sa-topbar__home" href={safeHref(homeHref)} aria-label={`${appName}, Scouts Australia, home`}>
+            {image}
+            <span className="sa-topbar__divider" aria-hidden="true" />
+            <span className="sa-topbar__name">{appName}</span>
+          </a>
+        )}
         {items?.length ? (
-          <nav className={items.length === 1 ? "sa-topbar__nav sa-topbar__nav--single" : "sa-topbar__nav"} aria-label="Main">
+          <nav className={nav} aria-label="Main">
             <ul>
               {items.map((item) => {
                 const pages = item.pages ?? [];
@@ -183,7 +245,7 @@ export function TopBar({
                 const href = only ? only.href : item.href;
                 return (
                   <li key={item.key}>
-                    <a href={href} aria-current={isCurrentPlace(item, current) ? "page" : undefined}>
+                    <a href={safeHref(href)} aria-current={isCurrentPlace(item, current) ? "page" : undefined}>
                       {item.label}
                     </a>
                   </li>
@@ -193,13 +255,13 @@ export function TopBar({
           </nav>
         ) : null}
         <div className="sa-topbar__end">
-          {apps ? <AppSwitcher {...apps} /> : null}
+          {apps && kind === "grid" ? <AppSwitcher {...apps} from="grid" /> : null}
           {notifications && account ? <Bell {...notifications} /> : null}
           {account ? (
             <AccountMenu {...account} />
           ) : signInHref ? (
-            <a className="sa-button sa-button--on-dark sa-topbar__signin" href={signInHref}>
-              Sign In
+            <a className="sa-button sa-button--outline sa-topbar__signin" href={safeHref(signInHref)}>
+              Sign in
             </a>
           ) : null}
         </div>
@@ -213,7 +275,7 @@ function Bell({ href, count = 0, current }: TopBarNotifications) {
   const label = count > 0 ? `Notifications, ${shown} new` : "Notifications";
   return (
     <a className="sa-topbar__bell" href={safeHref(href)} aria-label={label} title="Notifications" aria-current={current ? "page" : undefined}>
-      <IconBell size={24} />
+      <IconBell size={22} />
       {count > 0 ? (
         <span className="sa-topbar__bell-count" aria-hidden="true">
           {shown}

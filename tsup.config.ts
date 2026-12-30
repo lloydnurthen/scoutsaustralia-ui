@@ -9,6 +9,6 @@ export default defineConfig({
   external: ["react", "react-dom", "react/jsx-runtime"],
   // Lets Next.js server components import the package. Ignored elsewhere.
   banner: { js: "\"use client\";" },
-  // The official logo ships inside the package as a data URI, unedited.
-  loader: { ".png": "dataurl" },
+  // The official logos ship inside the package as data URIs, unedited.
+  loader: { ".svg": "dataurl" },
 });

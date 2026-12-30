@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import darkCss from "../theme-dark.css?raw";
 import source from "../../tokens/tokens.json";
 import { Button, ButtonRow } from "../components/Button/Button";
 import { Card } from "../components/Card/Card";
@@ -9,30 +8,8 @@ import { Tag } from "../components/Tag/Tag";
 import { TextField } from "../components/TextField/TextField";
 import { TopBar } from "../components/TopBar/TopBar";
 
-/** The brand or Design System name of each colour the dark set uses. */
-const brandName: Record<string, string> = {
-  "#28265C": "Australian Navy Blue",
-  "#1C4270": "Scouts Dark Blue",
-  "#3D5C93": "Scouts Medium Blue",
-  "#FFFFFF": "White",
-  "#DCDDF0": "Design System lilac",
-  "#FFC62E": "Cub Scouts yellow",
-  "#9A9CAA": "Design System grey (sa-off)",
-  "#00674B": "Scouts Dark Green",
-  "#A4262C": "Design System danger red",
-  "#7AB344": "Scouts light green (Scout Section)",
-  "#F59D24": "Scouts NT orange yellow",
-  "#8ED8F8": "Scouts NSW light cyan",
-};
-
-const start = darkCss.indexOf(":root:not");
-const block = darkCss.slice(start, darkCss.indexOf("}", start));
-const dark = [...block.matchAll(/--([a-z0-9-]+):\s*(#[0-9A-Fa-f]{6});/g)].map(
-  (m) => ({ name: m[1]!, value: m[2]!.toUpperCase() }),
-);
-const light = Object.fromEntries(
-  source.color.tokens.map((t) => [t.name, t.value.toUpperCase()]),
-);
+/** Every colour that changes in dark mode, or on a navy band. */
+const roles = source.color.tokens.filter((t) => t.dark !== t.value);
 
 const meta = {
   title: "Foundations/Dark mode",
@@ -42,8 +19,8 @@ const meta = {
       description: {
         component:
           'Dark mode follows the person\'s system setting, unless the person picks Light or Dark under Appearance in the account menu, which sets data-theme on the html element. Apps don\'t build their own switch or pin data-theme. ' +
-          "Every dark colour is already a brand or Design System colour, and every pair meets WCAG 2.2 AA. Navy text becomes white, and navy fills " +
-          "(main buttons, the current page) become white with navy words. The TopBar stays navy. Use the Theme menu in the toolbar to compare.",
+          "Each colour has one role and two values: one on a light page, and one on navy. The dark page is Scouts navy, and a card is a little lighter than the page. " +
+          "The same dark values are used on a navy band in a light page. Every pair meets WCAG 2.2 AA. Use the Theme menu in the toolbar to compare.",
       },
     },
   },
@@ -59,7 +36,7 @@ const swatch = (value: string) => ({
   height: 40,
   borderRadius: "var(--sa-radius-control)",
   background: value,
-  border: "1px solid var(--sa-control-border)",
+  border: "1px solid var(--sa-line-field)",
 });
 
 /** Each token, its light value and its dark value. */
@@ -75,30 +52,21 @@ export const Palette: Story = {
           </tr>
         </thead>
         <tbody>
-          {dark.map(({ name, value }) => (
-            <tr key={name}>
-              <th scope="row" style={{ fontWeight: 700 }}>
-                {name}
+          {roles.map((t) => (
+            <tr key={t.name}>
+              <th scope="row">
+                {t.name}
+                <br />
+                <span style={{ fontWeight: 400 }}>{t.usage}</span>
               </th>
-              <td>
-                <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                  <span
-                    aria-hidden="true"
-                    style={swatch(light[name] ?? "transparent")}
-                  />
-                  {light[name]}
-                </span>
-              </td>
-              <td>
-                <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                  <span aria-hidden="true" style={swatch(value)} />
-                  <span>
+              {[t.value, t.dark].map((value, i) => (
+                <td key={i}>
+                  <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                    <span aria-hidden="true" style={swatch(value)} />
                     {value}
-                    <br />
-                    {brandName[value] ?? ""}
                   </span>
-                </span>
-              </td>
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>
@@ -128,7 +96,7 @@ export const SampleScreen: Story = {
       <main id="main" className="sb-stack" style={{ padding: 16 }}>
         <h1
           className="sa-type-heading-1-phone"
-          style={{ color: "var(--sa-navy)", margin: 0 }}
+          style={{ color: "var(--sa-heading)", margin: 0 }}
         >
           Wattle Creek Jamboree
         </h1>
@@ -154,8 +122,8 @@ export const SampleScreen: Story = {
           defaultValue="avery"
         />
         <ButtonRow>
-          <Button variant="primary">Send Application</Button>
-          <Button variant="secondary">Save Draft</Button>
+          <Button variant="primary">Send application</Button>
+          <Button variant="secondary">Save draft</Button>
           <Button variant="danger">Withdraw</Button>
         </ButtonRow>
       </main>

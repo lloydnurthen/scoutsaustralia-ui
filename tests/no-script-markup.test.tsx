@@ -19,7 +19,7 @@ const parts: [string, ReactElement][] = [
   ["Button", <ui.Button>Save</ui.Button>],
   ["Button with href", <ui.Button {...({ href: "/next" } as object)}>Next</ui.Button>],
   ["ButtonLink", <ui.ButtonLink href="/next">Next</ui.ButtonLink>],
-  ["ButtonRow with a form button", <ui.ButtonRow><ui.ButtonLink href="/edit">Edit</ui.ButtonLink><form method="post" action="/cancel"><ui.Button variant="danger" type="submit">Cancel Booking</ui.Button></form></ui.ButtonRow>],
+  ["ButtonRow with a form button", <ui.ButtonRow><ui.ButtonLink href="/edit">Edit</ui.ButtonLink><form method="post" action="/cancel"><ui.Button variant="danger" type="submit">Cancel booking</ui.Button></form></ui.ButtonRow>],
   ["ButtonRow stacked", <ui.ButtonRow stack><ui.ButtonLink variant="primary" href="/join">Join</ui.ButtonLink><ui.ButtonLink href="/later">Later</ui.ButtonLink></ui.ButtonRow>],
   ["TextField", <ui.TextField label="Name" name="name" />],
   ["TextArea", <ui.TextArea label="Notes" name="notes" maxLength={100} />],

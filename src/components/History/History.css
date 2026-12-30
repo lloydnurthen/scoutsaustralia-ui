@@ -1,0 +1,7 @@
+/* History: who did what and when, joined by a thin line. */
+.sa-history { margin: 0; padding: 0; list-style: none; color: var(--sa-content); font: 400 var(--sa-text-base)/22px var(--sa-font-sans); }
+.sa-history li { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--sa-space-3); padding-bottom: var(--sa-space-6); }
+.sa-history li:last-child { padding-bottom: 0; }
+.sa-history li:not(:last-child)::before { content: ""; position: absolute; top: 42px; bottom: 6px; left: 17.5px; width: 1px; background: var(--sa-line); }
+.sa-history__what { margin: 0; padding-top: 7px; overflow-wrap: anywhere; }
+.sa-history__when { margin: 2px 0 0; color: var(--sa-quiet); font-size: var(--sa-text-md); line-height: 20px; }

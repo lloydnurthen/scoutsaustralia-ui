@@ -13,9 +13,9 @@ function DialogHarness({ kind }: { kind?: "dialog" | "alert" }) {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)}>
-        Add Leader
+        Add leader
       </button>
-      <Dialog open={open} onClose={() => setOpen(false)} title="Add a leader" kind={kind} actions={<button type="button">Send Invitation</button>}>
+      <Dialog open={open} onClose={() => setOpen(false)} title="Add a leader" kind={kind} actions={<button type="button">Send invitation</button>}>
         <p>We'll send them an invitation.</p>
       </Dialog>
     </>
@@ -25,7 +25,7 @@ function DialogHarness({ kind }: { kind?: "dialog" | "alert" }) {
 describe("Dialog", () => {
   it("is a labelled modal that takes focus, stops the page scrolling, and returns focus on Escape", async () => {
     const { container } = render(<DialogHarness />);
-    const opener = screen.getByRole("button", { name: "Add Leader" });
+    const opener = screen.getByRole("button", { name: "Add leader" });
     opener.focus();
     fireEvent.click(opener);
     const dialog = screen.getByRole("dialog", { name: "Add a leader" });
@@ -41,16 +41,16 @@ describe("Dialog", () => {
   });
   it("keeps Tab inside", () => {
     render(<DialogHarness />);
-    fireEvent.click(screen.getByRole("button", { name: "Add Leader" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add leader" }));
     const dialog = screen.getByRole("dialog");
-    const last = screen.getByRole("button", { name: "Send Invitation" });
+    const last = screen.getByRole("button", { name: "Send invitation" });
     last.focus();
     fireEvent.keyDown(dialog, { key: "Tab" });
     expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
   });
   it("as an alert, has no Close button and the backdrop doesn't close it", () => {
     const { container } = render(<DialogHarness kind="alert" />);
-    fireEvent.click(screen.getByRole("button", { name: "Add Leader" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add leader" }));
     expect(screen.getByRole("alertdialog", { name: "Add a leader" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
     fireEvent.click(container.querySelector(".sa-dialog__backdrop")!);

@@ -2,18 +2,22 @@
 
 One shared component package and Storybook for Scout apps: Campfire, the National Directory, the Activity Library, Formation Logo Maker, the Email Signature Generator and the apps that come after them. Every app imports this package instead of keeping its own styles, so they all look and behave the same, and a fix to one part lands in every app.
 
-- **The Scouts Design System** is the rulebook: brand, words, tokens and when to use each part.
+- **The [Shared component set](https://claude.ai/artifact/GMAWrjQVrjH7pvrdCBtQcW)** is the design: how every part looks, what it's called and when to use it.
 - **This repo** is the working code: React and TypeScript components, shown in every state in Storybook and checked against WCAG 2.2 AA.
-- **Tokens** come only from the Design System's `tokens.json`.
+- **Tokens** come only from `tokens/tokens.json`, which holds the set's values.
 
-## What's in it so far
+## What's in it
 
-| Part | Notes |
+| Group | Parts |
 |---|---|
-| Tokens | Colours, spacing, corners, shadows, sizes, text sizes and type styles, generated from `tokens/tokens.json` |
-| Nunito Sans | Light, Regular, Bold, ExtraBold and Black, under the SIL Open Font License (`src/fonts/OFL.txt`). ExtraBold (800, for headings) isn't in the Design System's font list yet, so it's added by `src/fonts-extra.css` |
-| Notice | Success, error, warning and info, with an icon and a bold first line |
-| Icons | Simple inline line icons for the notices |
+| Foundations | Colours for light and dark, spacing, corners, shadows, type and motion, generated from `tokens/tokens.json`. Nunito Sans as one variable font, under the SIL Open Font License (`src/fonts/OFL.txt`). Hugeicons line icons |
+| Actions | Button, IconButton, TextLink, ActionMenu, LinkMenu |
+| Forms | TextField, TextArea, Select, SearchField, SearchBar, Choices, Toggle, DateField, TimeField, TimeZoneField, PhoneField, NumberField, PasswordField, TagPicker, FileUpload, FileRow, ChosenImage, CopyField, Form, NotificationSettings |
+| Navigation | TopBar, AppSwitcher, AccountMenu, PhoneTabs, ManageMenu, PlaceList, Tabs, SegmentedSwitch, SectionLinks, Breadcrumbs, SkipLink, Footer |
+| Lists | EventList, YearGrid, ResultList, NotificationList, DetailsList, Table, Card, ImageCard, Filters, FilterPills, Toolbar, Key, ReorderList, ExpandableRow, History, Pagination, ShowMore, Tag, Pill |
+| Feedback | Notice, AnnouncementBar, Toast, Dialog, Popover, Tooltip, Progress, Skeleton, EmptyState, HomeScreenCard |
+| Layout | PageFrame, PageHeading, PageSection, FeatureBanner |
+| People | Avatar, AvatarGroup, MemberCard, PersonChip, SectionBadge |
 
 ## Using it in an app
 
@@ -54,17 +58,15 @@ While the version starts with `0.`, a change to the middle number (`0.3.0` to `0
 
 ## Tokens
 
-`tokens/tokens.json` is an unchanged copy of the Scouts Design System's `project/tokens.json`. Never edit it here, and never add a colour or size anywhere else.
+`tokens/tokens.json` holds the [Shared component set](https://claude.ai/artifact/GMAWrjQVrjH7pvrdCBtQcW)'s colours, sizes and type. Each colour has a light value and a dark one, which is also used on navy bands. Never add a colour or size anywhere else.
 
-When the Design System changes:
+When the set changes:
 
-1. Copy its `project/tokens.json` over `tokens/tokens.json`.
+1. Change the same values in `tokens/tokens.json`, and its `meta` version.
 2. Run `npm run tokens` to rebuild `src/tokens/tokens.css`, `fonts.css` and `tokens.ts`.
 3. Run `npm run check`, then open a pull request.
 
 The build fails if the generated files don't match `tokens.json`, and a test fails if a component has a hard-coded colour.
-
-Copied from the Design System version `1797215771-c614` (synced from Campfire on 3 November 2026).
 
 ## Raising an issue
 
@@ -102,8 +104,8 @@ Every pull request, every merge to `main` and a weekly run check the code with G
 
 ## Rules
 
-- Follow the Scouts Australia Brand Guidelines and the Scouts Design System. No invented colours or tints.
+- Follow the Shared component set and the Scouts Australia Brand Guidelines. No invented colours or tints.
 - WCAG 2.2 AA on every component and state: 4.5:1 text, 3:1 control edges, focus rings and icons.
-- Phone first, 48px touch targets.
-- Australian English, plain language. No middle dots as separators. No emoji.
+- Phone first, 44px touch targets.
+- Australian English, plain language, sentence case everywhere. No middle dots as separators. No emoji.
 - Made-up names in every example and test, never real people.

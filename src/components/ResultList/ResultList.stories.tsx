@@ -5,7 +5,7 @@ import { EmptyState } from "../EmptyState/EmptyState";
 import { ResultList, ResultRow } from "./ResultList";
 
 const meta = {
-  title: "Data/Result list",
+  title: "Lists/Result list",
   component: ResultList,
   tags: ["autodocs"],
   parameters: {
@@ -66,13 +66,24 @@ export const KeyboardFocus: Story = {
   render: SearchResults.render,
 };
 
+/** The row that's open beside the list. */
+export const Selected: Story = {
+  render: () => (
+    <ResultList label="Search results">
+      {people.map((p, i) => (
+        <ResultRow key={p.id} href={`#person-${p.id}`} title={p.name} detail={p.detail} current={i === 0} />
+      ))}
+    </ResultList>
+  ),
+};
+
 /** When nothing matches, show an empty state in place of the list. */
 export const NothingFound: Story = {
   render: () => (
     <EmptyState
       icon={IconSearch}
       heading="No one matches your search"
-      action={<Button variant="secondary">Clear Search</Button>}
+      action={<Button variant="secondary">Clear search</Button>}
     >
       Check the spelling, or search by membership number instead.
     </EmptyState>

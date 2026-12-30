@@ -79,7 +79,7 @@ describe("Appearance in the AccountMenu", () => {
     expect(radios.map((r) => (r as HTMLInputElement).value)).toEqual(["auto", "light", "dark"]);
     expect(within(group).getByRole("radio", { name: /Automatic/ })).toBeChecked();
     expect(within(group).getByRole("radio", { name: "Light" })).not.toBeChecked();
-    // It sits above Sign Out.
+    // It sits above Sign out.
     const signOut = container.querySelector(".sa-account-menu__signout")!;
     expect(group.compareDocumentPosition(signOut) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);
