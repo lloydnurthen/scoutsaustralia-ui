@@ -72,7 +72,7 @@ export const NothingFound: Story = {
     <EmptyState
       icon={IconSearch}
       heading="No one matches your search"
-      action={<Button variant="secondary">Clear Search</Button>}
+      action={<Button variant="secondary">Clear search</Button>}
     >
       Check the spelling, or search by membership number instead.
     </EmptyState>

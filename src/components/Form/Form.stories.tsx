@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Fields sit 20px apart in one column, phone first. Group related fields in a FormSection with a heading. " +
+          "Fields sit 24px apart in one column, phone first, and groups 32px apart. Group related fields in a FormSection with a heading. " +
           "After a failed submit, show an **ErrorSummary** at the top: it takes focus, lists each problem in the same words as the field's own error, and each link moves to its field.",
       },
     },
@@ -49,8 +49,8 @@ export const ApplicationForm: Story = {
       </FormSection>
       <Checkbox name="conduct" label="I've read the code of conduct" />
       <ButtonRow>
-        <Button variant="primary" type="submit">Submit Application</Button>
-        <Button variant="secondary">Save and Finish Later</Button>
+        <Button variant="primary" type="submit">Submit application</Button>
+        <Button variant="secondary">Save and finish later</Button>
       </ButtonRow>
     </Form>
   ),
@@ -69,7 +69,7 @@ export const WithErrors: Story = {
       <DateField id="dob2" label="Date of birth" hint="For example, 27/06/2012" defaultValue="14/13/2011" error="Enter your date of birth as DD/MM/YYYY" today={today} />
       <TextField id="mobile2" label="Mobile number" type="tel" defaultValue="0412 34" error="Enter a 10-digit Australian mobile number, starting with 04" />
       <ButtonRow>
-        <Button variant="primary" type="submit">Submit Application</Button>
+        <Button variant="primary" type="submit">Submit application</Button>
       </ButtonRow>
     </Form>
   ),

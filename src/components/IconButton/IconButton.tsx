@@ -12,6 +12,8 @@ export interface IconButtonProps {
   /** Defaults to secondary, the soft blue. text has no fill until hovered. over sits on a photo. */
   variant?: "secondary" | "outline" | "text" | "over";
   disabled?: boolean;
+  /** Leaves out the browser's own tooltip, for a button inside Tooltip. */
+  noTitle?: boolean;
 }
 
 /**
@@ -26,17 +28,17 @@ export interface IconButtonProps {
  * </a>
  * ```
  */
-export function IconButton({ label, icon: Icon, href, onClick, variant = "secondary", disabled }: IconButtonProps) {
+export function IconButton({ label, icon: Icon, href, onClick, variant = "secondary", disabled, noTitle }: IconButtonProps) {
   const className = `sa-icon-button sa-icon-button--${variant}`;
   if (href) {
     return (
-      <a className={className} href={safeHref(href)} aria-label={label} title={label}>
+      <a className={className} href={safeHref(href)} aria-label={label} title={noTitle ? undefined : label}>
         <Icon size={20} />
       </a>
     );
   }
   return (
-    <button type="button" className={className} aria-label={label} title={label} onClick={onClick} disabled={disabled}>
+    <button type="button" className={className} aria-label={label} title={noTitle ? undefined : label} onClick={onClick} disabled={disabled}>
       <Icon size={20} />
     </button>
   );

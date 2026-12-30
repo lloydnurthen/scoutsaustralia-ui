@@ -8,7 +8,7 @@ const meta = {
       description: {
         component:
           "ProgressBar for uploads and long jobs, always with the label and amount in words. StepList for step-by-step forms such as My profile: " +
-          "a green tick when done, yellow when started, an outline when not started. On a phone the list folds to one line, \"Step 2 of 4: Medical\".",
+          "a green tick when done, a filled number for the step you're on, an outline for what's to come and a red mark for a problem. Down the side or across the top. On a phone the steps across become bars with one line, \"Step 2 of 4: Medical\".",
       },
     },
   },

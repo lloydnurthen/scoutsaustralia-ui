@@ -20,26 +20,26 @@ export function PageSection({ title, intro, id, children }: PageSectionProps) {
   const auto = useId();
   const titleId = `${id ?? auto}-title`;
   return (
-    <section className="sa-section" id={id} aria-labelledby={titleId}>
-      <h2 className="sa-section__title" id={titleId}>
+    <section className="sa-page-section" id={id} aria-labelledby={titleId}>
+      <h2 className="sa-page-section__title" id={titleId}>
         {title}
       </h2>
-      {intro ? <p className="sa-section__intro">{intro}</p> : null}
-      {children ? <div className="sa-section__body">{children}</div> : null}
+      {intro ? <p className="sa-page-section__intro">{intro}</p> : null}
+      {children ? <div className="sa-page-section__body">{children}</div> : null}
     </section>
   );
 }
 
 /** Groups in two columns, or one on a phone. Put SectionGroups in it. */
 export function SectionGroups({ children }: { children: ReactNode }) {
-  return <div className="sa-section__groups">{children}</div>;
+  return <div className="sa-page-section__groups">{children}</div>;
 }
 
 /** A small heading and what belongs under it. */
 export function SectionGroup({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
-    <div className="sa-section__group">
-      <h3 className="sa-section__group-title">{title}</h3>
+    <div className="sa-page-section__group">
+      <h3 className="sa-page-section__group-title">{title}</h3>
       {children}
     </div>
   );

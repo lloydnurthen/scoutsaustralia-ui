@@ -16,13 +16,13 @@ const violations = async (el: HTMLElement) =>
 describe("EmptyState", () => {
   it("shows a heading, a sentence and an action", () => {
     render(
-      <EmptyState icon={IconSearch} heading="No one matches your search" action={<Button>Clear Search</Button>}>
+      <EmptyState icon={IconSearch} heading="No one matches your search" action={<Button>Clear search</Button>}>
         Check the spelling.
       </EmptyState>,
     );
     expect(screen.getByRole("heading", { level: 2, name: "No one matches your search" })).toBeInTheDocument();
     expect(screen.getByText("Check the spelling.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Clear Search" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Clear search" })).toBeInTheDocument();
   });
 
   it("uses the heading level it is given", () => {
@@ -43,7 +43,7 @@ describe("EmptyState", () => {
 
 describe("ErrorPage", () => {
   it("is the page's h1, with plain words by default", () => {
-    render(<ErrorPage action={<Button>Try Again</Button>} />);
+    render(<ErrorPage action={<Button>Try again</Button>} />);
     expect(screen.getByRole("heading", { level: 1, name: "We couldn't load this page" })).toBeInTheDocument();
     expect(screen.getByText(/Try again in a moment/)).toBeInTheDocument();
   });
@@ -54,7 +54,7 @@ describe("ErrorPage", () => {
   });
 
   it("has no axe violations", async () => {
-    const { container } = render(<ErrorPage action={<Button>Try Again</Button>} />);
+    const { container } = render(<ErrorPage action={<Button>Try again</Button>} />);
     expect(await violations(container)).toEqual([]);
   });
 });

@@ -3,7 +3,7 @@
 // be. Fails if any of these is wrong:
 //   - the markup holds a script
 //   - the account menu doesn't open, or makes the page scroll sideways at 360 or 390px
-//   - Sign Out doesn't post a form
+//   - Sign out doesn't post a form
 //   - a link doesn't go where it says
 //   - the tab order isn't skip link, logo, menu, account
 //   - PhoneTabs isn't floating at phone width, or the footer sits under it
@@ -12,7 +12,7 @@
 //   - the Download LinkMenu doesn't open, or goes off screen at 360px
 //   - the Toolbar makes the page scroll sideways
 //   - Filters doesn't open on a phone, or doesn't show its fields on a computer
-//   - the home screen card's steps don't open, or Not Now doesn't post
+//   - the home screen card's steps don't open, or Not now doesn't post
 //   - the bell doesn't go to the notifications page
 //   - notification settings don't post, or a device's Remove doesn't
 //   - a server toast sits on the phone tabs, or its Close link doesn't work
@@ -183,13 +183,13 @@ function parts() {
         }),
         h(DetailsList, { items: [{ label: "When", value: "Saturday 13 March 2027" }, { label: "Where", value: "Online" }] }),
         h(CopyField, { label: "All meetings", value: "https://calendar.example.org/feeds/abc/all.ics", action: { href: "webcal://calendar.example.org/feeds/abc/all.ics", label: "Subscribe" } }),
-        h("form", { method: "post", action: "/notes" }, h(TextArea, { label: "Notes", name: "notes", defaultValue: "Bring the budget." }), h("button", { type: "submit" }, "Save Notes")),
+        h("form", { method: "post", action: "/notes" }, h(TextArea, { label: "Notes", name: "notes", defaultValue: "Bring the budget." }), h("button", { type: "submit" }, "Save notes")),
         h(
           ButtonRow,
           { className: "nojs-row" },
-          h(ButtonLink, { href: "/edit" }, "Edit Booking"),
-          h("form", { method: "post", action: "/cancel" }, h(Button, { variant: "danger", type: "submit" }, "Cancel Booking")),
-          h(ButtonLink, { variant: "text", href: "/bookings" }, "Back to Bookings"),
+          h(ButtonLink, { href: "/edit" }, "Edit booking"),
+          h("form", { method: "post", action: "/cancel" }, h(Button, { variant: "danger", type: "submit" }, "Cancel booking")),
+          h(ButtonLink, { variant: "text", href: "/bookings" }, "Back to bookings"),
         ),
         h(
           "section",
@@ -198,7 +198,7 @@ function parts() {
           h(
             "div",
             { className: "sa-card__body" },
-            h(ButtonRow, { stack: true, className: "nojs-stack" }, h(ButtonLink, { variant: "primary", href: "/apply" }, "Start Your Application"), h("form", { method: "post", action: "/save" }, h(Button, { type: "submit" }, "Save for Later"))),
+            h(ButtonRow, { stack: true, className: "nojs-stack" }, h(ButtonLink, { variant: "primary", href: "/apply" }, "Start your application"), h("form", { method: "post", action: "/save" }, h(Button, { type: "submit" }, "Save for later"))),
           ),
         ),
         h("div", { style: { height: 600 } }),
@@ -309,8 +309,8 @@ for (const width of [360, 390]) {
 {
   const { page, context } = await open(360);
   await page.click("summary.sa-account-menu__button");
-  await page.click("text=Sign Out");
-  if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /sign-out") fail("Sign Out didn't post to /sign-out");
+  await page.click("text=Sign out");
+  if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /sign-out") fail("Sign out didn't post to /sign-out");
   await context.close();
 }
 {
@@ -327,8 +327,8 @@ for (const width of [360, 390]) {
   if ((await sideways(page)) > 0) fail("360px: the open Filters make the page scroll sideways");
   await page.click(".sa-homescreen summary");
   if (!(await page.locator(".sa-homescreen__steps").isVisible())) fail("360px: the home screen steps didn't open");
-  await page.click("text=Not Now");
-  if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /home-screen/not-now") fail("Not Now didn't post");
+  await page.click("text=Not now");
+  if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /home-screen/not-now") fail("Not now didn't post");
   await context.close();
 }
 {
@@ -340,7 +340,7 @@ for (const width of [360, 390]) {
 {
   const { page, context } = await open(360, "/settings");
   if ((await sideways(page)) > 0) fail("360px: notification settings scroll sideways");
-  await page.click("text=Save Settings");
+  await page.click("text=Save settings");
   const data = await page.locator("#data").textContent().catch(() => "");
   if ((await page.locator("#posted").textContent().catch(() => "")) !== "POST /settings/notifications" || !data.includes("push=approvals") || !data.includes("summary=each"))
     fail(`Notification settings didn't post their choices (${data})`);
@@ -369,7 +369,7 @@ for (const width of [360, 390]) {
   if (await page.locator(".sa-copy button").count()) fail("The copy-a-link row shows a Copy button with no scripts");
   if ((await page.locator(".sa-copy__input").getAttribute("readonly")) === null) fail("The copy-a-link box isn't read-only");
   await page.click("summary.sa-filters__toggle");
-  await page.click("text=Show Results");
+  await page.click("text=Show results");
   if ((await page.locator("#landed").textContent().catch(() => "")) !== "/year/2027?group=committees") fail("Filters as a form didn't send its choice in the address");
   await context.close();
 }
@@ -438,8 +438,8 @@ for (const [width, summary, details] of [
 {
   const { page, context } = await open(360, "/signed-out");
   if ((await sideways(page)) > 0) fail("360px signed out: the page scrolls sideways");
-  await page.click("text=Sign In");
-  if ((await page.locator("#landed").textContent().catch(() => "")) !== "/sign-in") fail("Sign In didn't go to its page");
+  await page.click("text=Sign in");
+  if ((await page.locator("#landed").textContent().catch(() => "")) !== "/sign-in") fail("Sign in didn't go to its page");
   await context.close();
 }
 {
@@ -520,4 +520,4 @@ if (problems.length) {
   console.error(problems.map((p) => `- ${p}`).join("\n"));
   process.exit(1);
 }
-console.log("No-scripts check passed: menu opens, Sign Out posts, links work, no sideways scroll at 360 and 390px, tab order right, PhoneTabs floating, drop-down, Download menu and Filters open, home screen card and notification settings post, server toast clear of the tabs, Filters form, year grid and copy-a-link row work, one place shows no tabs, ButtonRow form buttons line up and post, stacked ButtonRow fills the card, TopBar stays stuck, full width and solid with open menus above the page and no bounce.");
+console.log("No-scripts check passed: menu opens, Sign out posts, links work, no sideways scroll at 360 and 390px, tab order right, PhoneTabs floating, drop-down, Download menu and Filters open, home screen card and notification settings post, server toast clear of the tabs, Filters form, year grid and copy-a-link row work, one place shows no tabs, ButtonRow form buttons line up and post, stacked ButtonRow fills the card, TopBar stays stuck, full width and solid with open menus above the page and no bounce.");

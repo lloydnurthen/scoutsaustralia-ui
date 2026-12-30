@@ -19,7 +19,7 @@ describe("MemberCard", () => {
     expect(screen.getByRole("heading", { level: 3, name: "Jordan Ellis" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Jordan Ellis" })).toHaveAttribute("href", "#jordan");
     expect(screen.getByText("Venturer Scouts")).toBeInTheDocument();
-    expect(screen.getByText("1st Wattle Creek Scout Group")).toBeInTheDocument();
+    expect(screen.getByText(/1st Wattle Creek Scout Group/)).toBeInTheDocument();
     expect(screen.queryByRole("img")).toBeNull();
     expect(await axeViolations(container)).toEqual([]);
   });

@@ -32,7 +32,7 @@ const COMPUTER = "(min-width: 768px)";
 
 /**
  * Filters above a list or table. On a computer the fields sit in a row on
- * the soft grey panel. Under 768px they fold into one Filters button that
+ * a white card. Under 768px they fold into one Filters button that
  * opens them, so the list stays near the top of the screen.
  *
  * Built on details and summary, so the button opens with no page scripts.

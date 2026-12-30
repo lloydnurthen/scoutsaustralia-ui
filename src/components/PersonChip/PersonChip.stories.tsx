@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Chips show people you've chosen, each with a 48px remove button that names the person (\"Remove Avery Nguyen\"). They wrap onto new lines on a phone. " +
+          "Chips show people or tags you've chosen, each with a remove button that's 44px to press and that names the person (\"Remove Avery Nguyen\"). They wrap onto new lines on a phone. " +
           "After a remove, move focus somewhere sensible, such as the next chip or the field used to add people.",
       },
     },

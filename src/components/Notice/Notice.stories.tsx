@@ -41,7 +41,7 @@ export const ErrorTone: Story = {
   args: {
     tone: "error",
     title: "Two things need fixing before you can submit",
-    children: "Check the fields marked below, then select Submit Application again.",
+    children: "Check the fields marked below, then select Submit application again.",
   },
 };
 

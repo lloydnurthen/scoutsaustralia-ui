@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Radio buttons and tick boxes as white boxes you can tap anywhere on. The chosen box turns blue with a pale blue fill, as well as showing the tick or dot. " +
+          "Radio buttons and tick boxes. The whole row is the target, words and all. Add `boxed` when each choice needs a line of explanation. " +
           "Use for two to six options; for more, use Select. **Checkbox** is one tick box on its own.",
       },
     },

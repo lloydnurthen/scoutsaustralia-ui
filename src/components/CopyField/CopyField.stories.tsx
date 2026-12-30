@@ -10,7 +10,7 @@ const meta = {
       description: {
         component:
           "A link people copy into another app, such as a calendar feed. With no page scripts it's a read-only box people select and copy; " +
-          "with React a Copy Link button appears and says Copied. An optional button opens the link another way, such as Subscribe.",
+          "with React a Copy button appears and says Copied. An optional button opens the link another way, such as Subscribe.",
       },
     },
   },

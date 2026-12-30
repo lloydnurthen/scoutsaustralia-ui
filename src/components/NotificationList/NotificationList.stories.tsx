@@ -11,8 +11,8 @@ const meta = {
       description: {
         component:
           "The page the bell in the TopBar opens: your notifications, newest first. A card can carry its own buttons, so people can act " +
-          "without leaving, such as Approve and Not Now on an appointment request. Each button is a small form, so it works with no page " +
-          "scripts. New ones have a yellow bar and are read out as New. Keep it to things that need the person.",
+          "without leaving, such as Approve and Not now on an appointment request. Each button is a small form, so it works with no page " +
+          "scripts. New ones have a blue dot and are read out as New. Keep it to things that need the person.",
       },
     },
   },
@@ -27,7 +27,7 @@ const meta = {
         unread: true,
         actions: [
           { label: "Approve", action: "#approve", primary: true },
-          { label: "Not Now", action: "#not-now" },
+          { label: "Not now", action: "#not-now" },
         ],
       },
       {
@@ -36,7 +36,7 @@ const meta = {
         detail: "Remind them to renew it.",
         when: "Yesterday",
         person: { name: "Riley Moana" },
-        actions: [{ label: "Review Details", href: "#riley" }],
+        actions: [{ label: "Review details", href: "#riley" }],
       },
       {
         id: "n3",

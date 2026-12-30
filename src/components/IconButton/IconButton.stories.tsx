@@ -11,12 +11,12 @@ const meta = {
     docs: {
       description: {
         component:
-          "A round 48px button with one icon and no words, for a small action beside a heading, such as Sort or Add Person. Its label is read out " +
+          "A round 44px button with one icon and no words, for a small action beside a heading, such as Sort or Add person. Its label is read out " +
           "and shown as a tooltip. Use a Button with words for anything people might not recognise from the icon. SectionHeading puts them beside a heading.",
       },
     },
   },
-  args: { label: "Add Person", icon: IconPeople, href: "#add" },
+  args: { label: "Add person", icon: IconPeople, href: "#add" },
 } satisfies Meta<typeof IconButton>;
 
 export default meta;
@@ -29,15 +29,15 @@ export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: true
 export const InASectionHeading: Story = {
   render: () => (
     <SectionHeading title="Members">
-      <IconButton label="Sort Members" icon={IconSliders} onClick={() => {}} />
-      <IconButton label="Add Person" icon={IconPeople} href="#add" />
+      <IconButton label="Sort members" icon={IconSliders} onClick={() => {}} />
+      <IconButton label="Add person" icon={IconPeople} href="#add" />
     </SectionHeading>
   ),
 };
 export const BackBesideAPageHeading: Story = {
   render: () => (
     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-      <IconButton label="Back to Settings" icon={IconChevronLeft} href="#settings" variant="outline" />
+      <IconButton label="Back to settings" icon={IconChevronLeft} href="#settings" variant="outline" />
       <h1 className="sa-type-heading-1-phone" style={{ margin: 0, color: "var(--sa-navy)" }}>Email settings</h1>
     </div>
   ),

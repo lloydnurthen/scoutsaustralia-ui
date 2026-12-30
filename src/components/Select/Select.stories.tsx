@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "A drop-down that looks like a text box, with our own navy chevron set 16px in from the edge so it looks the same in every browser. " +
+          "A drop-down that looks like a text box, with our own chevron set 16px in from the edge so it looks the same in every browser. " +
           "It starts on a short \"Select…\": the label already asks the question. Use it for more than six options; for two to six, use ChoiceGroup.",
       },
     },

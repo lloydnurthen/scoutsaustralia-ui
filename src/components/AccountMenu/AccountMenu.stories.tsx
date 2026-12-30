@@ -11,11 +11,11 @@ const meta = {
     docs: {
       description: {
         component:
-          "The round button on the right of the TopBar: the person's photo or yellow initials. It opens a panel with their name and email, the app's own links and Sign Out. " +
-          "Built on details and summary, so it opens with no page scripts; Sign Out posts a form, never a plain link. With React, Escape and a tap outside close it " +
-          "and focus goes back to the button. The panel is 360px wide at most and, on a phone, fixed between the page edges just under the TopBar, " +
+          "The round button on the right of the TopBar: the person's photo with a dot in their Section's colour, or their initials on a tint of it. It opens a panel with their name and email, the app's own links and Sign out. " +
+          "Built on details and summary, so it opens with no page scripts; Sign out posts a form, never a plain link. With React, Escape and a tap outside close it " +
+          "and focus goes back to the button. The panel is 332px wide at most and, on a phone, fixed between the page edges just under the TopBar, " +
           "so it never makes the page scroll sideways.\n\n" +
-          "**Appearance.** Above Sign Out, three radio buttons: Automatic (follows the device, the default), Light and Dark. " +
+          "**Appearance.** Above Sign out, one switch: Automatic (follows the device, the default), Light or Dark. " +
           "The choice is kept on this device only, in localStorage under `sa-theme`, and nothing goes to a server. " +
           "Light and Dark set `data-theme` on the html element; Automatic removes it, so the system setting decides. " +
           "Every Scout App uses the same key, so a choice made in one app on the same site carries to the others. " +
@@ -75,7 +75,7 @@ export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["su
 
 /** Appearance, with Automatic chosen until the person picks Light or Dark. */
 export const Appearance: Story = { args: { defaultOpen: true } };
-/** Appearance on a phone: each choice is a full-width 48px row. */
+/** Appearance on a phone: one switch across the panel. */
 export const AppearanceOnPhone: Story = { args: { defaultOpen: true }, globals: { viewport: { value: "phone" } } };
 /** Keyboard focus on Automatic: arrow keys move between Automatic, Light and Dark. */
 export const AppearanceKeyboardFocus: Story = {

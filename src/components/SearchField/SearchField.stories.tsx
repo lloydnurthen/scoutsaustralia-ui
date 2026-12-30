@@ -9,8 +9,8 @@ const meta = {
     docs: {
       description: {
         component:
-          "A text box with a navy search icon. The icon sits on the same centre line as the Select chevron (23px in from the right edge), " +
-          "so search boxes and drop-downs stacked in one form line up. The browser's own clear button is hidden so every browser looks the same.",
+          "A text box with a search icon at the start. `compact` makes it a small pill to sit beside filter pills. It's for searching inside a list or a form; " +
+          "for the main search on a page, use SearchBar. The browser's own clear button is hidden so every browser looks the same.",
       },
     },
   },

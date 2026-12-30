@@ -44,11 +44,11 @@ const account: AccountMenuProps = {
 const phone = { viewport: { value: "phone" } };
 const sampleIcon = (slug: string) => `sample-app-icons/${slug}.svg`;
 const quickTools = {
-  label: "Quick tools",
+  label: "For everyone",
   apps: [
     { key: "logos", name: "Logo Maker", href: "#logos", iconSrc: sampleIcon("logos") },
     { key: "signatures", name: "Signatures", href: "#signatures", iconSrc: sampleIcon("signatures") },
-    { key: "qr", name: "QR Codes", href: "#qr", iconSrc: sampleIcon("qr") },
+    { key: "qr", name: "QR codes", href: "#qr", iconSrc: sampleIcon("qr") },
   ],
 };
 const apps = {
@@ -74,8 +74,8 @@ const meta = {
     docs: {
       description: {
         component:
-          "The navy top bar: a skip link, the official logo (unedited), a thin divider and the app name, places to go as words from 768px, and the account menu. " +
-          "Plain links and a details disclosure, so it works with no page scripts. Under 768px the words move to PhoneTabs, the logo drops to 36px tall " +
+          "The top bar, navy or white: a skip link, the official logo (unedited), a thin divider and the app name, places to go as words from 768px, and the account menu. " +
+          "Plain links and a details disclosure, so it works with no page scripts. Under 768px the words move to PhoneTabs, the logo gets smaller " +
           "and the app name may wrap onto two lines. Give the page's main content id=\"main\" for the skip link. " +
           "A new app name beside the logo is new artwork: show the lockup to the National Brand Team. " +
           "Words are places, never you: My profile lives in the account menu. Two or more related pages can share one word that opens a drop-down " +
@@ -102,12 +102,18 @@ type Story = StoryObj<typeof meta>;
 
 export const SignedIn: Story = {};
 export const SignedOut: Story = { args: { account: null, signInHref: "#sign-in" } };
+/** White, for apps that want a lighter page. It turns dark with the page. */
+export const White: Story = { args: { tone: "white" } };
+export const WhiteSignedOut: Story = { args: { tone: "white", account: null, signInHref: "#sign-in" } };
+export const WhiteOnPhone: Story = { globals: { viewport: { value: "phone" } }, args: { tone: "white" } };
+/** Five or more places sit on the left. Two to four sit on the right, unless there's a bell or a grid button. */
+export const PlacesOnTheLeft: Story = { args: { placesSide: "left" } };
 export const WithPhoto: Story = { args: { account: { ...account, photoUrl: "sample-photo.svg" } } };
 /** The photo address fails, so the initials show. */
 export const BrokenPhoto: Story = { args: { account: { ...account, photoUrl: "https://photos.invalid/jordan.jpg" } } };
 export const MenuOpen: Story = { args: { account: { ...account, defaultOpen: true } }, parameters: { docs: { story: { height: "420px" } } } };
 export const Hover: Story = { parameters: { pseudo: { hover: ["a[href='#help']"] } } };
-/** You're on one of the drop-down's pages, so its word has the yellow bar. */
+/** You're on one of the drop-down's pages, so its word has the line under it. */
 export const WithDropDown: Story = { args: { appName: "National Directory", items: withDropDown, current: "approvals" } };
 export const DropDownOpen: Story = {
   args: { appName: "National Directory", items: withDropDown, current: "approvals" },
@@ -129,6 +135,12 @@ export const WithAppSwitcher: Story = { name: "With the app switcher", args: { a
 export const AppSwitcherOpen: Story = {
   name: "App switcher open",
   args: { appName: "National Calendar", apps: { ...apps, defaultOpen: true } },
+  parameters: { docs: { story: { height: "520px" } } },
+};
+/** More than about eight apps: a button with four squares opens tiles, and the name goes home with the logo. */
+export const AppSwitcherGrid: Story = {
+  name: "App switcher, many apps",
+  args: { appName: "National Calendar", apps: { ...apps, from: "grid", defaultOpen: true }, notifications: { href: "#notifications", count: 3 } },
   parameters: { docs: { story: { height: "520px" } } },
 };
 export const QuickToolWithAppSwitcher: Story = {

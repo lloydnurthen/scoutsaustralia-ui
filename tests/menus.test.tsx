@@ -27,7 +27,7 @@ describe("TopBar", () => {
   it("starts with a skip link, links home, marks the current page and has no axe problems", async () => {
     const { container } = render(<TopBar appName="Campfire" items={items} current="events" account={account} />);
     const links = container.querySelectorAll("a, summary");
-    expect(links[0]).toHaveTextContent("Skip to content");
+    expect(links[0]).toHaveTextContent("Skip to main content");
     expect(links[0]).toHaveAttribute("href", "#main");
     expect(screen.getByRole("link", { name: "Campfire, Scouts Australia, home" })).toHaveAttribute("href", "/");
     const nav = screen.getByRole("navigation", { name: "Main" });
@@ -37,15 +37,15 @@ describe("TopBar", () => {
     expect(container.querySelector(".sa-topbar__logo")).toHaveAttribute("alt", "");
     expect(await axeViolations(container)).toEqual([]);
   });
-  it("shows Sign In as a plain link when signed out", () => {
+  it("shows Sign in as a plain link when signed out", () => {
     render(<TopBar appName="Campfire" account={null} signInHref="/sign-in" />);
-    expect(screen.getByRole("link", { name: "Sign In" })).toHaveAttribute("href", "/sign-in");
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/sign-in");
     expect(document.querySelector("details")).toBeNull();
   });
 });
 
 describe("AccountMenu", () => {
-  it("is a details disclosure with a labelled summary, links and a Sign Out form", async () => {
+  it("is a details disclosure with a labelled summary, links and a Sign out form", async () => {
     const { container } = render(<AccountMenu {...account} />);
     const details = container.querySelector("details")!;
     const summary = details.querySelector("summary")!;
@@ -54,7 +54,7 @@ describe("AccountMenu", () => {
     const form = details.querySelector("form")!;
     expect(form).toHaveAttribute("method", "post");
     expect(form).toHaveAttribute("action", "/sign-out");
-    expect(within(form).getByRole("button", { name: "Sign Out" })).toHaveAttribute("type", "submit");
+    expect(within(form).getByRole("button", { name: "Sign out" })).toHaveAttribute("type", "submit");
     details.open = true;
     expect(screen.getByRole("link", { name: /My profile/ })).toHaveAttribute("href", "#profile");
     expect(await axeViolations(container)).toEqual([]);
@@ -176,9 +176,9 @@ describe("ActionMenu", () => {
       <ActionMenu
         label="Actions"
         items={[
-          { label: "Edit Event", onSelect: edit },
-          { label: "Copy Link", onSelect: () => {} },
-          { label: "Cancel Event", onSelect: remove, danger: true },
+          { label: "Edit event", onSelect: edit },
+          { label: "Copy link", onSelect: () => {} },
+          { label: "Cancel event", onSelect: remove, danger: true },
         ]}
       />,
     );
@@ -210,7 +210,7 @@ describe("ActionMenu", () => {
   it("ArrowUp on the button opens on the last item; choosing runs the action and closes", () => {
     const { button, remove } = make();
     fireEvent.keyDown(button, { key: "ArrowUp" });
-    const last = screen.getByRole("menuitem", { name: "Cancel Event" });
+    const last = screen.getByRole("menuitem", { name: "Cancel event" });
     expect(last).toHaveFocus();
     fireEvent.click(last);
     expect(remove).toHaveBeenCalledOnce();
@@ -247,10 +247,10 @@ describe("Breadcrumbs", () => {
 });
 
 describe("Footer", () => {
-  it("has the logo, links, Acknowledgement of Country and child safe line", async () => {
+  it("has the name, links, Acknowledgement of Country and child safe line", async () => {
     const { container } = render(<Footer links={[{ label: "Privacy", href: "/privacy" }]} note="Campfire is our events platform." />);
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Scouts Australia" })).toBeInTheDocument();
+    expect(screen.getByText("Scouts Australia")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
     expect(screen.getByText(/Traditional Custodians/)).toBeInTheDocument();
     expect(screen.getByText(/child safe organisation/)).toBeInTheDocument();

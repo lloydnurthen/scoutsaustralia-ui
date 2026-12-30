@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { safeHref } from "../../hooks/safeUrl";
 import { Avatar } from "../Avatar/Avatar";
 import { SectionBadge, toSection } from "../SectionBadge/SectionBadge";
 
@@ -34,7 +35,7 @@ export function MemberCard({ name, photo, section, role, group, level = 3, href,
     <article className={["sa-member", href && "sa-member--link"].filter(Boolean).join(" ")}>
       <Avatar name={name} photoUrl={photo} size={44} section={sectionKey} decorative />
       <div className="sa-member__main">
-        <H className="sa-member__name">{href ? <a href={href}>{name}</a> : name}</H>
+        <H className="sa-member__name">{href ? <a href={safeHref(href)}>{name}</a> : name}</H>
         {role || group ? <p className="sa-member__role">{[role, group].filter(Boolean).join(", ")}</p> : null}
         {section || status ? (
           <div className="sa-member__facts">

@@ -3,10 +3,10 @@ import { expect, fn, userEvent, within } from "storybook/test";
 import { ActionMenu } from "./ActionMenu";
 
 const items = [
-  { label: "Edit Event", onSelect: fn() },
-  { label: "Copy Link", onSelect: fn() },
-  { label: "Download Report", onSelect: fn() },
-  { label: "Cancel Event", onSelect: fn(), danger: true },
+  { label: "Edit event", onSelect: fn() },
+  { label: "Copy link", onSelect: fn() },
+  { label: "Download report", onSelect: fn() },
+  { label: "Cancel event", onSelect: fn(), danger: true },
 ];
 
 const meta = {
@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "A button that opens a short list of actions, each 48px tall. Something that removes or can't be undone is red; ask to confirm it after. " +
+          "A button that opens a short list of actions, each 44px tall. Something that removes or can't be undone is red; ask to confirm it after. " +
           "Keyboard: arrows move, Home and End jump, Escape closes and returns to the button. Use the three-dot button in table rows and cards, " +
           "with context so a screen reader knows which row it belongs to.",
       },
@@ -35,7 +35,7 @@ export const Open: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Actions" }));
-    await expect(canvas.getByRole("menuitem", { name: "Edit Event" })).toHaveFocus();
+    await expect(canvas.getByRole("menuitem", { name: "Edit event" })).toHaveFocus();
   },
 };
 export const ThreeDotsInARow: Story = {

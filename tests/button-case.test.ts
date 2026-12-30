@@ -3,16 +3,15 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 /**
- * Button words are Title Case, with small words in lower case unless they come
- * first or belong to the verb (AGENTS.md, rule 10). This checks the button
+ * Button words are sentence case: only the first word and names take a capital
+ * (AGENTS.md, rule 10). This checks the button
  * words written in the library's code, stories and tests, so the examples
  * apps copy never drift. The Writing guide is left out: its Don't examples
  * break the rule on purpose.
  */
 
-const SMALL = ["a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"];
-/** Verb words that take a capital even though they're on the small list. */
-const VERB_PARTS = /\b(Sign In|Log In|Fill In|Check In|Turn On|Log On|Carry On)\b/g;
+/** Names that keep their capitals wherever they fall. */
+const NAMES = ["Scout", "Scouts", "Joey", "Cub", "Venturer", "Rover", "Apps", "Australia", "Group", "Home", "Screen", "Section", "Campfire", "Sam", "Riley", "Priya"];
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -28,7 +27,7 @@ function files(dir: string): string[] {
  */
 function buttonWords(file: string, text: string): string[] {
   const found: string[] = [];
-  for (const m of text.matchAll(/<(Button|button)\b[^>]*>\s*([^<{]+?)\s*<\/\1>/g)) found.push(m[2] ?? "");
+  for (const m of text.matchAll(/<(Button|button)\b(?:=>|[^>])*>\s*([^<{]+?)\s*<\/\1>/g)) found.push(m[2] ?? "");
   if (file.includes("Button.stories")) {
     for (const m of text.matchAll(/\bchildren: "([^"]+)"/g)) found.push(m[1] ?? "");
     for (const m of text.matchAll(/\[\s*"[a-z-]+",\s*"([^"]+)"\s*\]/g)) found.push(m[1] ?? "");
@@ -39,28 +38,25 @@ function buttonWords(file: string, text: string): string[] {
 
 /** The words in a label that break the rule. */
 function problems(label: string): string[] {
-  const words = label.replace(VERB_PARTS, (m) => m.replace(" ", "_")).split(" ");
-  return words.slice(1).flatMap((word) => {
-    if (word.includes("_")) return [];
-    const bare = word.replace(/[^A-Za-z']/g, "");
-    const first = bare[0];
-    if (!first) return [];
-    const small = SMALL.includes(bare.toLowerCase());
-    if (small && first === first.toUpperCase()) return [`"${bare}" should be lower case`];
-    if (!small && first === first.toLowerCase()) return [`"${bare}" needs a capital`];
-    return [];
-  });
+  return label
+    .split(" ")
+    .slice(1)
+    .flatMap((word) => {
+      const bare = word.replace(/[^A-Za-z']/g, "");
+      if (!bare || NAMES.includes(bare) || bare === bare.toUpperCase()) return [];
+      return /^[A-Z]/.test(bare) ? [`"${bare}" should be lower case`] : [];
+    });
 }
 
 describe("button words", () => {
   it("knows the rule", () => {
-    expect(problems("Sign In with Passkey")).toEqual([]);
-    expect(problems("Save and Finish Later")).toEqual([]);
-    expect(problems("Remove From Team")).toEqual(['"From" should be lower case']);
-    expect(problems("Go back")).toEqual(['"back" needs a capital']);
+    expect(problems("Sign in with passkey")).toEqual([]);
+    expect(problems("All Scout Apps")).toEqual([]);
+    expect(problems("Download PDF")).toEqual([]);
+    expect(problems("Save Changes")).toEqual(['"Changes" should be lower case']);
   });
 
-  it("are Title Case everywhere in the library", () => {
+  it("are sentence case everywhere in the library", () => {
     const wrong = [...files("src"), ...files("tests")]
       .filter((file) => !file.includes("WritingGuide") && !file.endsWith("button-case.test.ts"))
       .flatMap((file) =>

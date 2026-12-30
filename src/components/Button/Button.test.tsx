@@ -17,13 +17,13 @@ async function axeViolations(container: HTMLElement) {
 describe("Button", () => {
   it("runs onClick", () => {
     const onClick = vi.fn();
-    render(<Button onClick={onClick}>Save Changes</Button>);
-    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    render(<Button onClick={onClick}>Save changes</Button>);
+    fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
   it("is type=button unless told otherwise, so it never submits a form by accident", () => {
-    render(<Button>Add Row</Button>);
+    render(<Button>Add row</Button>);
     expect(screen.getByRole("button")).toHaveAttribute("type", "button");
   });
 
@@ -37,10 +37,10 @@ describe("Button", () => {
       const onClick = vi.fn();
       render(
         <Button disabled onClick={onClick}>
-          Pay Now
+          Pay now
         </Button>,
       );
-      const button = screen.getByRole("button", { name: "Pay Now" });
+      const button = screen.getByRole("button", { name: "Pay now" });
       expect(button).toHaveAttribute("aria-disabled", "true");
       expect(button).not.toHaveAttribute("disabled");
       button.focus();
@@ -54,7 +54,7 @@ describe("Button", () => {
       render(
         <form onSubmit={(e) => onSubmit(e.nativeEvent)}>
           <Button type="submit" disabled>
-            Submit Application
+            Submit application
           </Button>
         </form>,
       );
@@ -68,7 +68,7 @@ describe("Button", () => {
       const onClick = vi.fn();
       const { container } = render(
         <Button loading onClick={onClick}>
-          Save Changes
+          Save changes
         </Button>,
       );
       const button = screen.getByRole("button", { name: "Saving" });
@@ -82,7 +82,7 @@ describe("Button", () => {
     it("can use other words", () => {
       render(
         <Button loading loadingLabel="Sending">
-          Send Reminder
+          Send reminder
         </Button>,
       );
       expect(screen.getByRole("button", { name: "Sending" })).toBeInTheDocument();
@@ -92,12 +92,12 @@ describe("Button", () => {
   it.each(variants)("%s has no axe violations in any state", async (variant) => {
     const { container } = render(
       <div>
-        <Button variant={variant}>Save Changes</Button>
+        <Button variant={variant}>Save changes</Button>
         <Button variant={variant} disabled>
-          Pay Now
+          Pay now
         </Button>
         <Button variant={variant} loading>
-          Save Changes
+          Save changes
         </Button>
       </div>,
     );
@@ -107,14 +107,14 @@ describe("Button", () => {
 
 describe("ButtonLink", () => {
   it("is a link to the page", () => {
-    render(<ButtonLink href="/apply">Start Your Application</ButtonLink>);
-    expect(screen.getByRole("link", { name: "Start Your Application" })).toHaveAttribute("href", "/apply");
+    render(<ButtonLink href="/apply">Start your application</ButtonLink>);
+    expect(screen.getByRole("link", { name: "Start your application" })).toHaveAttribute("href", "/apply");
   });
 
   it("goes nowhere when disabled", () => {
     render(
       <ButtonLink href="/apply" disabled>
-        Start Your Application
+        Start your application
       </ButtonLink>,
     );
     const link = screen.getByRole("link");

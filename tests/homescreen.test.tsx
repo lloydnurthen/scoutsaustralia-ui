@@ -4,11 +4,11 @@ import { HomeScreenCard } from "../src/components/HomeScreenCard/HomeScreenCard"
 import { axeViolations } from "./axe";
 
 describe("HomeScreenCard", () => {
-  it("shows both phones' steps in a details disclosure and posts Not Now with no scripts", async () => {
+  it("shows both phones' steps in a details disclosure and posts Not now with no scripts", async () => {
     const { container } = render(<HomeScreenCard appName="Campfire" dismissAction="/home-screen/not-now" />);
     expect(screen.getByRole("heading", { name: "Put Campfire on your home screen" })).toBeTruthy();
     const details = container.querySelector("details.sa-homescreen__how");
-    expect(details?.querySelector("summary")?.textContent).toBe("Show Me How");
+    expect(details?.querySelector("summary")?.textContent).toBe("Show me how");
     expect(screen.getByText("On iPhone or iPad")).toBeTruthy();
     expect(screen.getByText("On Android")).toBeTruthy();
     const form = container.querySelector("form");
@@ -21,18 +21,18 @@ describe("HomeScreenCard", () => {
     render(<HomeScreenCard appName="National Directory" platform="ios" mentionsNotifications />);
     expect(screen.queryByText("On Android")).toBeNull();
     expect(screen.getByText(/notifications only work once National Directory is on your home screen/)).toBeTruthy();
-    expect(screen.queryByText("Not Now")).toBeNull();
+    expect(screen.queryByText("Not now")).toBeNull();
   });
 
-  it("hides when Not Now is pressed with React", () => {
+  it("hides when Not now is pressed with React", () => {
     const onDismiss = vi.fn();
     const { container } = render(<HomeScreenCard appName="Campfire" onDismiss={onDismiss} />);
-    fireEvent.click(screen.getByRole("button", { name: "Not Now" }));
+    fireEvent.click(screen.getByRole("button", { name: "Not now" }));
     expect(onDismiss).toHaveBeenCalled();
     expect(container.querySelector(".sa-homescreen")).toBeNull();
   });
 
-  it("offers a one-tap Install App when Chrome allows it", async () => {
+  it("offers a one-tap Install app when Chrome allows it", async () => {
     render(<HomeScreenCard appName="Campfire" />);
     const prompt = vi.fn().mockResolvedValue(undefined);
     const event = Object.assign(new Event("beforeinstallprompt"), {
@@ -42,7 +42,7 @@ describe("HomeScreenCard", () => {
     act(() => {
       window.dispatchEvent(event);
     });
-    const button = screen.getByRole("button", { name: "Install App" });
+    const button = screen.getByRole("button", { name: "Install app" });
     await act(async () => {
       fireEvent.click(button);
     });

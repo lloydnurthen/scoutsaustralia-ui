@@ -3,7 +3,7 @@
 //   - axe finds a WCAG 2.2 AA problem (including colour contrast)
 //   - the page scrolls sideways
 //   - (with --dark, all of the above in dark mode)
-//   - Nunito Sans (Regular, Bold or ExtraBold) did not load
+//   - Nunito Sans did not load
 //
 //   npm run build-storybook && npm run a11y
 // Set CHROMIUM_PATH to use a Chromium that is already installed.
@@ -47,8 +47,7 @@ for (const width of widths) {
     await page.waitForSelector("#storybook-root > *", { timeout: 15000, state: "attached" });
     await page.evaluate(async () => {
       await document.fonts.load('400 16px "Nunito Sans"');
-      await document.fonts.load('700 16px "Nunito Sans"');
-      await document.fonts.load('800 16px "Nunito Sans"');
+      await document.fonts.load('600 16px "Nunito Sans"');
       await document.fonts.ready;
       // Let entrance animations (such as a toast fading in) finish, so axe
       // checks colours as people see them. Endless ones (skeleton pulse) are skipped.
@@ -86,23 +85,17 @@ for (const width of widths) {
             if (parseFloat(cs.paddingRight) < 28) out.push(`${name} has too little room for its arrow`);
             return out;
           }),
-          // Icons inside 52px boxes share one centre line, 23px in from the right.
+          // Icons at the end of 52px boxes share one centre line, 23px in from the right.
           icons: [
             ...[...document.querySelectorAll("#storybook-root .sa-select-wrap")].filter((w) => w.getClientRects().length).map((w) => {
               const a = getComputedStyle(w, "::after");
               return { what: "drop-down chevron", centre: parseFloat(a.right) + parseFloat(a.width) / 2 };
             }),
-            ...[...document.querySelectorAll("#storybook-root .sa-search")].filter((w) => w.getClientRects().length).map((w) => {
-              const box = w.getBoundingClientRect();
-              const i = w.querySelector(".sa-search__icon").getBoundingClientRect();
-              return { what: "search icon", centre: box.right - (i.left + i.width / 2) };
-            }),
           ]
             .filter((x) => Math.abs(x.centre - 23) > 1)
             .map((x) => `${x.what} is ${x.centre.toFixed(1)}px from the right edge, not 23px`),
-          font: ["400", "700", "800"].every((w) =>
-            [...document.fonts].some((f) => f.family.includes("Nunito Sans") && f.weight === w && f.status === "loaded"),
-          ),
+          // One variable font file holds every weight.
+          font: [...document.fonts].some((f) => f.family.includes("Nunito Sans") && f.status === "loaded"),
         };
       },
       tags,

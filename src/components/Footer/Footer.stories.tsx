@@ -10,8 +10,8 @@ const meta = {
     docs: {
       description: {
         component:
-          "The navy footer at the end of every page: the official stacked logo (unedited), the app's links and a line about it, then the " +
-          "Acknowledgement of Country and the child safe line in lilac. The logo sits beside the words from 768px and above them on a phone. " +
+          "The quiet footer at the end of every page, on the page's own ground with one line above it: whose app it is, the app's links and a line about it, then the " +
+          "Acknowledgement of Country and the child safe line. On a phone each link gets its own row. " +
           "Hidden when printing. Put sa-has-phonetabs on the body so PhoneTabs never covers the last line.",
       },
     },

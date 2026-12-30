@@ -37,7 +37,7 @@ export const WithCrumbsAndEyebrow: Story = {
 };
 export const WithActions: Story = {
   name: "With page actions",
-  args: { actions: <ButtonLink href="#new" variant="primary">Add Meeting</ButtonLink> },
+  args: { actions: <ButtonLink href="#new" variant="primary">Add meeting</ButtonLink> },
 };
 export const OnPhone: Story = { ...WithActions, name: "On phone, with actions", globals: { viewport: { value: "phone" } } };
 export const OnPhoneWithCrumbs: Story = { ...WithCrumbsAndEyebrow, name: "On phone, with breadcrumbs", globals: { viewport: { value: "phone" } } };

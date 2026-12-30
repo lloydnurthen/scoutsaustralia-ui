@@ -55,13 +55,13 @@ function Buttons() {
   return (
     <ButtonRow>
       <Button variant="primary" onClick={() => show(saved)}>
-        Save Changes
+        Save changes
       </Button>
       <Button variant="secondary" onClick={() => show(removed)}>
-        Remove from Patrol
+        Remove from patrol
       </Button>
       <Button variant="danger" onClick={() => show(failed)}>
-        Fail to Save
+        Fail to save
       </Button>
     </ButtonRow>
   );

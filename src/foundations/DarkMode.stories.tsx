@@ -154,8 +154,8 @@ export const SampleScreen: Story = {
           defaultValue="avery"
         />
         <ButtonRow>
-          <Button variant="primary">Send Application</Button>
-          <Button variant="secondary">Save Draft</Button>
+          <Button variant="primary">Send application</Button>
+          <Button variant="secondary">Save draft</Button>
           <Button variant="danger">Withdraw</Button>
         </ButtonRow>
       </main>

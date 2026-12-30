@@ -87,12 +87,12 @@ describe("PlaceList, IconButton and SectionHeading", () => {
     const { container } = render(
       <>
         <SectionHeading title="Members">
-          <IconButton label="Add Person" icon={IconPeople} href="#add" />
+          <IconButton label="Add person" icon={IconPeople} href="#add" />
         </SectionHeading>
         <PlaceList label="Roles" current="terms" groups={[{ label: "Appointments", places: [{ key: "approvals", label: "Approvals", href: "#a", count: 3 }, { key: "terms", label: "Terms", href: "#t" }] }]} />
       </>,
     );
-    expect(screen.getByRole("link", { name: "Add Person" })).toHaveAttribute("href", "#add");
+    expect(screen.getByRole("link", { name: "Add person" })).toHaveAttribute("href", "#add");
     expect(screen.getByRole("link", { name: /Approvals/ })).toHaveTextContent("3 waiting");
     expect(screen.getByRole("link", { name: /Terms/ })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("heading", { name: "Members", level: 2 })).toBeInTheDocument();

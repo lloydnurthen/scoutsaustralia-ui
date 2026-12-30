@@ -45,10 +45,10 @@ describe("NotificationSettings", () => {
     expect(screen.getByText("This device")).toBeTruthy();
   });
 
-  it("explains each push state, with Turn On when it's off", () => {
+  it("explains each push state, with Turn on when it's off", () => {
     const onTurnOn = vi.fn();
     const { rerender } = render(<PushStatus appName="Campfire" state="off" onTurnOn={onTurnOn} />);
-    fireEvent.click(screen.getByRole("button", { name: "Turn On Notifications" }));
+    fireEvent.click(screen.getByRole("button", { name: "Turn on notifications" }));
     expect(onTurnOn).toHaveBeenCalled();
     rerender(<PushStatus appName="Campfire" state="needs-home-screen" homeScreenHref="#how" />);
     expect(screen.getByText("Put Campfire on your home screen first")).toBeTruthy();
@@ -85,7 +85,7 @@ describe("NotificationList", () => {
             unread: true,
             actions: [
               { label: "Approve", action: "/approve", primary: true },
-              { label: "Not Now", action: "/not-now" },
+              { label: "Not now", action: "/not-now" },
             ],
           },
         ]}

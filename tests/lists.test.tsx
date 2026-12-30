@@ -47,7 +47,7 @@ describe("PersonChipList", () => {
 });
 
 describe("Filters", () => {
-  it("has a labelled region, a toggle that controls the fields, Clear Filters and a result count", async () => {
+  it("has a labelled region, a toggle that controls the fields, Clear filters and a result count", async () => {
     const onClear = vi.fn();
     const { container } = render(
       <Filters label="Filter applications" activeCount={2} onClear={onClear} resultText="18 applications">
@@ -61,7 +61,7 @@ describe("Filters", () => {
     const toggle = details.querySelector("summary")!;
     expect(toggle).toHaveTextContent("Filters(2 set)");
     details.open = true;
-    fireEvent.click(screen.getByRole("button", { name: "Clear Filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
     expect(onClear).toHaveBeenCalled();
     expect(screen.getByRole("status")).toHaveTextContent("18 applications");
     expect(await axeViolations(container)).toEqual([]);

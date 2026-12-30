@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Choose a file from the device. The button opens the device's own file picker, and the camera on a phone. " +
+          "Choose a file from the device. Press the box to open the device's own file picker, or the camera on a phone, or drop a file on it. " +
           "Say which kinds of file and how big in the hint. Chosen files are listed with a Remove button each.",
       },
     },

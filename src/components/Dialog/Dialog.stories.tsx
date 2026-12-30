@@ -32,7 +32,7 @@ export const ShortForm: Story = {
     children: <TextField label="Leader's email" type="email" hint="We'll send them an invitation to join the event team." />,
     actions: (
       <>
-        <Button variant="primary">Send Invitation</Button>
+        <Button variant="primary">Send invitation</Button>
         <Button variant="text">Cancel</Button>
       </>
     ),
@@ -50,8 +50,8 @@ export const ConfirmCancel: Story = {
     ),
     actions: (
       <>
-        <Button variant="danger">Cancel Event</Button>
-        <Button variant="secondary">Keep Event</Button>
+        <Button variant="danger">Cancel event</Button>
+        <Button variant="secondary">Keep event</Button>
       </>
     ),
   },
@@ -66,7 +66,7 @@ export const OpenAndClose: Story = {
     return (
       <div style={{ padding: 24 }}>
         <Button variant="primary" onClick={() => setOpen(true)}>
-          Add Leader
+          Add leader
         </Button>
         <Dialog
           {...args}
@@ -75,7 +75,7 @@ export const OpenAndClose: Story = {
           actions={
             <>
               <Button variant="primary" onClick={() => setOpen(false)}>
-                Send Invitation
+                Send invitation
               </Button>
               <Button variant="text" onClick={() => setOpen(false)}>
                 Cancel
