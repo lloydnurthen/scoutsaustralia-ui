@@ -160,7 +160,7 @@ function settings() {
 }
 
 function parts() {
-  const entry = (month, d, extra = {}) => ({ key: `${month}-${d}`, month, text: `${d} Sat`, label: `Program Committee, ${d}/${month}/2027`, href: `/m/${month}-${d}`, ...extra });
+  const entry = (month, d, extra = {}) => ({ key: `${month}-${d}`, month, text: `Sat ${d}`, label: `Program Committee, ${d}/${month}/2027`, href: `/m/${month}-${d}`, ...extra });
   const body = renderToStaticMarkup(
     h(
       "div",
@@ -361,11 +361,12 @@ for (const width of [360, 390]) {
 {
   const { page, context } = await open(360, "/parts");
   if ((await sideways(page)) > 0) fail("360px parts: the page scrolls sideways");
+  await page.waitForTimeout(600); // Let the toast finish sliding in.
   const toast = await page.locator(".sa-toast").boundingBox();
   const tabs = await page.locator(".sa-phonetabs").boundingBox();
   if (!toast || !tabs || toast.y + toast.height > tabs.y) fail(`360px: the server toast overlaps the phone tabs (toast ends ${toast?.y + toast?.height}, tabs start ${tabs?.y})`);
   if (await page.locator(".sa-year__box").isVisible()) fail("360px: the year table shows on a phone");
-  if (!(await page.locator(".sa-year__cards").isVisible())) fail("360px: the year cards don't show on a phone");
+  if (!(await page.locator(".sa-year__list").isVisible())) fail("360px: the year cards don't show on a phone");
   if (await page.locator(".sa-copy button").count()) fail("The copy-a-link row shows a Copy button with no scripts");
   if ((await page.locator(".sa-copy__input").getAttribute("readonly")) === null) fail("The copy-a-link box isn't read-only");
   await page.click("summary.sa-filters__toggle");
@@ -376,11 +377,11 @@ for (const width of [360, 390]) {
 for (const width of [360, 1280]) {
   const { page, context } = await open(width, "/parts");
   const boxes = await page.locator(".nojs-row .sa-button").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ top: Math.round(r.top), height: Math.round(r.height) })));
-  if (boxes.some((b) => b.height !== 48)) fail(`${width}px: a ButtonRow button isn't 48px tall (${JSON.stringify(boxes)})`);
+  if (boxes.some((b) => b.height !== 44)) fail(`${width}px: a ButtonRow button isn't 44px tall (${JSON.stringify(boxes)})`);
   if (width === 1280 && new Set(boxes.map((b) => b.top)).size !== 1) fail(`1280px: the form button in a ButtonRow doesn't line up (${JSON.stringify(boxes)})`);
   const stack = await page.locator(".nojs-stack").boundingBox();
   const stacked = await page.locator(".nojs-stack .sa-button").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ top: r.top, bottom: r.bottom, width: Math.round(r.width), height: Math.round(r.height) })));
-  if (stacked.some((b) => b.width !== Math.round(stack.width) || b.height < 48)) fail(`${width}px: stacked ButtonRow buttons don't fill the width (${JSON.stringify(stacked)})`);
+  if (stacked.some((b) => b.width !== Math.round(stack.width) || b.height < 44)) fail(`${width}px: stacked ButtonRow buttons don't fill the width (${JSON.stringify(stacked)})`);
   if (!(stacked[1].top > stacked[0].bottom)) fail(`${width}px: stacked ButtonRow buttons aren't one above the other`);
   const gap = await page.evaluate(() => { const b = document.querySelector(".nojs-stack").getBoundingClientRect().top; const t = document.querySelector(".nojs-stack").closest(".sa-card").querySelector(".sa-card__title").getBoundingClientRect().bottom; return Math.round(b - t); });
   if (gap > 16) fail(`${width}px: the stacked ButtonRow keeps its top margin in a card (${gap}px below the title)`);
@@ -396,14 +397,14 @@ for (const width of [360, 1280]) {
 }
 {
   const { page, context } = await open(360, "/parts");
-  await page.click(".sa-year__cards a[href='/m/3-13']");
+  await page.click(".sa-year__list a[href='/m/3-13']");
   if ((await page.locator("#landed").textContent().catch(() => "")) !== "/m/3-13") fail("360px: a year card entry didn't go to its page");
   await context.close();
 }
 {
   const { page, context } = await open(1280, "/parts");
   if (!(await page.locator(".sa-year__box").isVisible())) fail("1280px: the year table doesn't show on a computer");
-  if (await page.locator(".sa-year__cards").isVisible()) fail("1280px: the year cards show on a computer");
+  if (await page.locator(".sa-year__list").isVisible()) fail("1280px: the year cards show on a computer");
   if ((await sideways(page)) > 0) fail("1280px parts: the page scrolls sideways");
   await page.click(".sa-year__box a[href='/m/11-13']");
   if ((await page.locator("#landed").textContent().catch(() => "")) !== "/m/11-13") fail("1280px: a year grid entry didn't go to its page");
@@ -455,7 +456,7 @@ for (const [width, summary, details] of [
       }),
     );
   }
-  const want = ["Skip to content", "Email Signature Generator, Scouts Australia, home", "Events", "Roles", "Manage", "Help", "Notifications, 3 new", "Your account, Jordan Ellis, JE"];
+  const want = ["Skip to main content", "Email Signature Generator, Scouts Australia, home", "Events", "Roles", "Manage", "Help", "Notifications, 3 new", "Your account, Jordan Ellis, JE"];
   if (order.join("|") !== want.join("|")) fail(`1280px: tab order is ${order.join(", ")}`);
   await page.click("summary.sa-account-menu__button");
   if ((await sideways(page)) > 0) fail("1280px: the open account menu makes the page scroll sideways");

@@ -19,7 +19,7 @@ const columns: TableColumn<Application>[] = [
 ];
 
 const meta = {
-  title: "Data/Table",
+  title: "Lists/Table",
 
   tags: ["autodocs"],
   parameters: {

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fireEvent, waitFor } from "storybook/test";
 import { PasswordField } from "./PasswordField";
 
 const meta = {
@@ -20,6 +21,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Hidden: Story = { args: { defaultValue: "example only" } };
-export const Shown: Story = { args: { defaultValue: "example only" }, play: async ({ canvasElement }) => canvasElement.querySelector<HTMLButtonElement>(".sa-box__show")?.click() };
+export const Shown: Story = { args: { defaultValue: "example only" }, play: async ({ canvasElement }) => {
+    await waitFor(() => fireEvent.click(canvasElement.querySelector(".sa-box__show")!));
+  } };
 export const Error: Story = { args: { defaultValue: "word", error: "Use at least 12 characters." } };
 export const Disabled: Story = { args: { disabled: true } };

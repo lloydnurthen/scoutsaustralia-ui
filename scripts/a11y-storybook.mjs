@@ -4,6 +4,7 @@
 //   - the page scrolls sideways
 //   - (with --dark, all of the above in dark mode)
 //   - Nunito Sans did not load
+//   - a story logs an error, or its own steps fail
 //
 //   npm run build-storybook && npm run a11y
 // Set CHROMIUM_PATH to use a Chromium that is already installed.
@@ -14,7 +15,11 @@ import { extname, join, normalize } from "node:path";
 import { chromium } from "playwright";
 
 const require = createRequire(import.meta.url);
-const dir = process.argv[2] ?? "storybook-static";
+const dir = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "storybook-static";
+// --only=text checks just the stories whose id contains that text.
+const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7);
+// --part=1/2 checks half the stories, so two computers (or two windows) can share the work.
+const [part, parts] = (process.argv.find((a) => a.startsWith("--part="))?.slice(7) ?? "1/1").split("/").map(Number);
 // --dark checks every story again with the system set to dark mode.
 const scheme = process.argv.includes("--dark") ? "dark" : "light";
 const widths = [360, 1280];
@@ -35,29 +40,48 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
 const index = await (await fetch(`${base}/index.json`)).json();
-const stories = Object.values(index.entries).filter((e) => e.type === "story");
+const stories = Object.values(index.entries).filter((e) => e.type === "story" && (!only || only.split(",").some((t) => e.id.includes(t)))).filter((_, i) => i % parts === part - 1);
 const axeSource = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
 
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const problems = [];
-for (const width of widths) {
-  const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: scheme });
-  for (const story of stories) {
+// Several tabs share the work, so the whole Storybook takes a few minutes.
+const started = Date.now();
+const queue = widths.flatMap((width) => stories.map((story) => ({ width, story })));
+const TABS = 6;
+async function work() {
+  const page = await browser.newPage({ colorScheme: scheme });
+  let threw = "";
+  // A story whose own steps fail says so in the console, not on the page.
+  page.on("console", (m) => {
+    if (m.type() === "error" && !/^Failed to load resource/.test(m.text())) threw ||= m.text().split("\n")[0];
+  });
+  for (let next = queue.shift(); next; next = queue.shift()) {
+    const { width, story } = next;
+    threw = "";
+    if (process.env.A11Y_PROGRESS) console.log(`${Math.round((Date.now() - started) / 1000)}s ${story.id} ${width}`);
+    await page.setViewportSize({ width, height: 900 });
     await page.goto(`${base}/iframe.html?id=${story.id}&viewMode=story`);
     await page.waitForSelector("#storybook-root > *", { timeout: 15000, state: "attached" });
+    // Let a story's own steps finish, such as opening a list.
+    await page.waitForFunction(() => /^(completed|finished|errored|aborted)$/.test(window.__STORYBOOK_PREVIEW__?.currentRender?.phase ?? ""), null, { timeout: 15000 });
     await page.evaluate(async () => {
       await document.fonts.load('400 16px "Nunito Sans"');
       await document.fonts.load('600 16px "Nunito Sans"');
       await document.fonts.ready;
       // Let entrance animations (such as a toast fading in) finish, so axe
-      // checks colours as people see them. Endless ones (skeleton pulse) are skipped.
-      await new Promise((ok) => requestAnimationFrame(ok));
-      await Promise.all(
-        document
-          .getAnimations()
-          .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
-          .map((a) => a.finished.catch(() => {})),
-      );
+      // checks colours as people see them. Endless ones (skeleton pulse) are
+      // skipped, and nothing waits longer than two seconds.
+      const settled = (async () => {
+        await new Promise((ok) => requestAnimationFrame(ok));
+        await Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+            .map((a) => a.finished.catch(() => {})),
+        );
+      })();
+      await Promise.race([settled, new Promise((ok) => setTimeout(ok, 2000))]);
     });
     await page.addScriptTag({ content: axeSource });
     const result = await page.evaluate(
@@ -103,11 +127,13 @@ for (const width of widths) {
     const where = `${story.id} at ${width}px`;
     for (const v of result.violations) problems.push(`${where}: ${v}`);
     for (const v of [...result.selects, ...result.icons]) problems.push(`${where}: ${v}`);
+    if (threw) problems.push(`${where}: the story logged an error: ${threw}`);
     if (result.sideways) problems.push(`${where}: the page scrolls sideways`);
     if (!result.font) problems.push(`${where}: Nunito Sans did not load`);
   }
   await page.close();
 }
+await Promise.all(Array.from({ length: TABS }, work));
 await browser.close();
 server.close();
 

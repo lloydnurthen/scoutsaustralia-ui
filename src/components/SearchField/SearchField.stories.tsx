@@ -26,7 +26,7 @@ export const WithHint: Story = {
   args: { hint: "Choose from the official list, so your name is always spelt the right way." },
 };
 export const Hover: Story = { parameters: { pseudo: { hover: true } } };
-export const Focus: Story = { parameters: { pseudo: { focus: true, focusVisible: true } } };
+export const Focus: Story = { parameters: { pseudo: { focus: ["input"], focusVisible: ["input"] } } };
 export const Error: Story = { name: "Error", args: { error: "Choose a formation from the list." } };
 export const Disabled: Story = { args: { disabled: true, placeholder: "Choose your Branch first" } };
 export const OnPhone: Story = {

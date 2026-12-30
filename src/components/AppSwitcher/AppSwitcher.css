@@ -44,3 +44,9 @@
 @media (max-width: 767.98px) { .sa-switcher--name .sa-switcher__panel { right: auto; left: max(var(--sa-space-2), calc(100vw - 232px - 25%)); width: 232px; } }
 @media (prefers-reduced-motion: reduce) { .sa-switcher__chevron { transition: none; } }
 @media print { .sa-switcher__panel { display: none; } }
+/* A long name wraps on a phone, and the arrow follows its last word. */
+@media (max-width: 767.98px) {
+  .sa-switcher--name > .sa-switcher__button { box-sizing: border-box; display: block; padding-block: 8px; line-height: 20px; }
+  .sa-switcher--name > .sa-switcher__button .sa-topbar__name { display: inline; padding-right: 22px; }
+  .sa-switcher--name .sa-switcher__chevron { margin: -2px 0 -2px -18px; vertical-align: -4px; }
+}

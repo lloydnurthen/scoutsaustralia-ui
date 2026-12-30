@@ -314,6 +314,7 @@
   --sa-amber-note: #f7bc55;
   --sa-calendar-hover: #ffffff33;
   --sa-other-month: #ffffff9e;
+  --sa-shadow-toast: 0 0 0 1px #ffffff40, 0 18px 40px -16px #28265c99;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]), :root:not([data-theme="light"]) :is(.sa-own-colours, .sa-account-menu__panel, .sa-topbar__panel, .sa-switcher__panel) {
@@ -421,6 +422,7 @@
     --sa-amber-note: #f7bc55;
     --sa-calendar-hover: #ffffff33;
     --sa-other-month: #ffffff9e;
+    --sa-shadow-toast: 0 0 0 1px #ffffff40, 0 18px 40px -16px #28265c99;
   }
 }
 :root {

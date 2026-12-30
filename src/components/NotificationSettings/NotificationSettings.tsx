@@ -128,7 +128,7 @@ export function NotificationSettings({
                   {hintId ? (
                     <p className="sa-notify__hint" id={hintId}>
                       {t.hint}
-                      {t.hint && t.emailAlways ? " " : null}
+                      {t.hint && t.emailAlways ? <br /> : null}
                       {t.emailAlways ? <strong className="sa-notify__always">Always sent by email.</strong> : null}
                     </p>
                   ) : null}

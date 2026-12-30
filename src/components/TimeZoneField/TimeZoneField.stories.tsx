@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fireEvent } from "storybook/test";
+import { fireEvent, waitFor } from "storybook/test";
 import { EventTime } from "./EventTime";
 import { TimeZoneField } from "./TimeZoneField";
 
 const open =
   (typed = "") =>
   async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    fireEvent.click(canvasElement.querySelector(".sa-picker__button")!);
-    if (typed) fireEvent.change(canvasElement.querySelector('[role="combobox"]')!, { target: { value: typed } });
+    await waitFor(() => fireEvent.click(canvasElement.querySelector("button.sa-picker__button")!));
+    if (typed) await waitFor(() => fireEvent.change(canvasElement.querySelector('[role="combobox"]')!, { target: { value: typed } }));
   };
 
 const meta = {

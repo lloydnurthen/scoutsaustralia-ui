@@ -52,8 +52,8 @@
 /* Drop-down menus close on a tap outside with no page scripts: while one is
    open, its summary stretches an invisible layer over the page (below the
    panel), so a tap anywhere else lands on the summary and closes it. An
-   open menu's button skips the 1px pressed nudge, which would move that
-   layer mid-tap. */
+   open menu's button skips the pressed effect, which would shrink that
+   layer to the button mid-tap. */
 .sa-switcher[open] > summary::before,
 .sa-link-menu[open] > summary::before,
 .sa-topbar__drop[open] > summary::before,
@@ -64,9 +64,10 @@
   z-index: 35;
   cursor: default;
 }
-.sa-link-menu[open] > summary:active,
+.sa-link-menu[open] > summary.sa-button:not([aria-disabled="true"]):active,
+.sa-switcher[open] > summary:active,
 .sa-topbar__drop[open] > summary:active,
-.sa-account-menu[open] > summary:active { transform: none; }
+.sa-account-menu[open] > summary:active { scale: none; transform: none; }
 
 /* The page behind the page. iOS 26 Safari ignores theme-color and blurs the
    top edge of the page into the status bar, and shows this colour when the

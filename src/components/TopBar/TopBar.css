@@ -91,6 +91,12 @@ a.sa-topbar__home:hover .sa-topbar__name { text-decoration: underline; text-deco
   .sa-topbar__nav > ul > li > a, .sa-topbar__drop > summary { padding: 0 var(--sa-space-2); }
 }
 
+/* On a phone, a grid button, a bell and a photo leave no room for the app's
+   name. The logo link still says it, and so does the page's heading. */
+@media (max-width: 479.98px) {
+  .sa-topbar__inner:has(.sa-topbar__bell):has(.sa-switcher:not(.sa-switcher--name)) :is(.sa-topbar__divider, .sa-topbar__name) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
 /* The bell: a 44px round link beside the photo, with a count. */
 .sa-topbar__bell { position: relative; display: inline-flex; align-items: center; justify-content: center; width: var(--sa-touch); height: var(--sa-touch); border-radius: 50%; color: inherit; }
 .sa-topbar__bell:hover { background: var(--sa-hover); }

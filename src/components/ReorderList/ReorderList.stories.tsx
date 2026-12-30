@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fireEvent, waitFor } from "storybook/test";
 import { useState } from "react";
 import type { ReorderItem } from "./ReorderList";
 import { ReorderList } from "./ReorderList";
@@ -36,7 +37,9 @@ export const Default: Story = {
 };
 export const HandleMenu: Story = {
   ...Default,
-  play: async ({ canvasElement }) => canvasElement.querySelectorAll<HTMLButtonElement>(".sa-reorder__handle button")[1]?.click(),
+  play: async ({ canvasElement }) => {
+    await waitFor(() => fireEvent.click(canvasElement.querySelectorAll(".sa-reorder__handle button")[1]!));
+  },
   parameters: { docs: { story: { height: "260px" } } },
 };
 export const CannotRemove: Story = {};

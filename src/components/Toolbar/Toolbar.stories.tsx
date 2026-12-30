@@ -5,7 +5,7 @@ import { Filters } from "../Filters/Filters";
 import { LinkMenu } from "../LinkMenu/LinkMenu";
 import { SegmentedSwitch } from "../SegmentedSwitch/SegmentedSwitch";
 import { Select } from "../Select/Select";
-import { Tag } from "../Tag/Tag";
+import { Key } from "./Key";
 import { Toolbar } from "./Toolbar";
 
 const years = (
@@ -70,17 +70,19 @@ export const DownloadOpenOnPhone: Story = {
 export const ViewsOnly: Story = { args: { views: years } };
 export const ActionsOnly: Story = { args: { children: [download, <ButtonLink key="sub" href="#subscribe" variant="secondary">Subscribe</ButtonLink>] } };
 export const ActionsOnlyOnPhone: Story = { ...ActionsOnly, globals: { viewport: { value: "phone" } } };
-/** With the legend that follows on the calendar page. */
+/** With the key to the colours, as on a calendar page. */
 export const WithLegend: Story = {
   args: { views: years, filters, children: download },
   render: (args) => (
     <>
       <Toolbar {...args} />
-      <p style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px", alignItems: "center", margin: 0 }}>
-        <span><Tag tone="success">VIR</Tag> online</span>
-        <span><Tag tone="amber">F2F</Tag> face to face</span>
-        <span><Tag tone="info">F2F + VIR</Tag> both</span>
-      </p>
+      <Key
+        items={[
+          { tone: "info", label: "In person" },
+          { tone: "success", label: "Online" },
+          { tone: "neutral", label: "Cancelled" },
+        ]}
+      />
     </>
   ),
 };

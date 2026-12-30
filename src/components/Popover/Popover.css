@@ -5,6 +5,8 @@
 /* Under its button, or above when there's no room. Browsers without anchors show it in the middle. */
 @supports (position-area: bottom) {
   .sa-popover[popover] { position: fixed; inset: auto; margin: 12px 0; position-area: bottom span-right; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
+  /* On a phone it sits between the page edges, not beside the word. */
+  @media (max-width: 479.98px) { .sa-popover[popover] { position-area: bottom span-all; justify-self: center; position-try-fallbacks: flip-block; } }
 }
 .sa-popover__title { display: block; color: var(--sa-heading); font-weight: 600; }
 .sa-popover__words { display: block; margin-top: var(--sa-space-1); color: var(--sa-soft); }

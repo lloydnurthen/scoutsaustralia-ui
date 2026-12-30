@@ -44,7 +44,7 @@ export const CalendarOpen: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: /Choose date/ }));
+    await userEvent.click(await canvas.findByRole("button", { name: /Choose date/ }));
     await expect(canvas.getByRole("dialog", { name: "Choose a date" })).toBeInTheDocument();
   },
 };

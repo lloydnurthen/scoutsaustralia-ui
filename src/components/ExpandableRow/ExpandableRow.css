@@ -1,7 +1,7 @@
 /* ExpandableRow: a details disclosure with a thin line above it. */
 .sa-expand { border-top: 1px solid var(--sa-line); color: var(--sa-soft); font: 400 var(--sa-text-base)/26px var(--sa-font-sans); interpolate-size: allow-keywords; }
 .sa-expand:last-child, .sa-expand:not(:has(+ .sa-expand)) { border-bottom: 1px solid var(--sa-line); }
-.sa-expand > summary { display: flex; align-items: center; gap: var(--sa-space-3); min-height: 56px; padding: var(--sa-space-2) 0; border-radius: var(--sa-radius-small); color: var(--sa-heading); font-weight: 600; line-height: 24px; list-style: none; cursor: pointer; }
+.sa-expand > summary { display: flex; align-items: center; gap: var(--sa-space-3); min-height: 56px; margin: 0 calc(-1 * var(--sa-space-3)); padding: var(--sa-space-2) var(--sa-space-3); border-radius: var(--sa-radius-control); color: var(--sa-heading); font-weight: 600; line-height: 24px; list-style: none; cursor: pointer; }
 .sa-expand > summary::-webkit-details-marker { display: none; }
 .sa-expand > summary::marker { content: ""; }
 .sa-expand > summary:hover { color: var(--sa-link); }

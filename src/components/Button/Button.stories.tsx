@@ -113,7 +113,7 @@ export const Pressed: Story = {
 
 export const KeyboardFocus: Story = {
   args: { variant: "primary", children: "Submit application" },
-  parameters: { pseudo: { focusVisible: true } },
+  parameters: { pseudo: { focusVisible: ["button", "a"] } },
 };
 
 /** Disabled buttons say why nearby. The reason is linked with aria-describedby so screen readers read it too. */

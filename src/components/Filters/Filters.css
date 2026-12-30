@@ -10,6 +10,7 @@
 @media (prefers-reduced-motion: reduce) { .sa-filters__chevron { transition: none; } }
 .sa-filters__fields { box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; margin-top: var(--sa-space-3); padding: 20px; background: var(--sa-surface); border: 1px solid var(--sa-line-outline); border-radius: var(--sa-radius); }
 .sa-filters__clear { align-self: flex-start; }
+.sa-filters__go > .sa-filters__clear { align-self: center; }
 .sa-filters__result { margin: 0; font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; color: var(--sa-quiet); }
 @media (min-width: 768px) { .sa-filters__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-items: end; gap: var(--sa-space-4); } }
 /* On computers the fields always show, where the browser lets CSS open a

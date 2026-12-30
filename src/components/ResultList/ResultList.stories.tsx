@@ -5,7 +5,7 @@ import { EmptyState } from "../EmptyState/EmptyState";
 import { ResultList, ResultRow } from "./ResultList";
 
 const meta = {
-  title: "Data/Result list",
+  title: "Lists/Result list",
   component: ResultList,
   tags: ["autodocs"],
   parameters: {

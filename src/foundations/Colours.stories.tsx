@@ -35,11 +35,11 @@ export const AllColours: Story = {
               height: "var(--sa-touch)",
               borderRadius: "var(--sa-radius-control)",
               background: `var(--${t.name})`,
-              border: "1px solid var(--sa-control-border)",
+              border: "1px solid var(--sa-line-field)",
             }}
           />
           <span style={{ fontSize: "var(--sa-text-md)", lineHeight: 1.5 }}>
-            <strong style={{ color: "var(--sa-navy)" }}>{t.name}</strong> {t.value}
+            <strong style={{ color: "var(--sa-heading)" }}>{t.name}</strong> {t.value}
             <br />
             {t.usage}
           </span>

@@ -47,7 +47,11 @@ const PANELS = ":is(.sa-own-colours, .sa-account-menu__panel, .sa-topbar__panel,
 const DARK = [':root[data-theme="dark"]', ':root:not([data-theme="light"])'];
 const lines = (pick, indent = "  ") => colours.map((t) => `${indent}--${t.name}: ${pick(t)};`);
 const light = lines((t) => t.value);
-const dark = (indent) => lines((t) => t.dark, indent);
+// A shadow has a dark value only when it needs a line to show up on navy.
+const dark = (indent = "  ") => [
+  ...lines((t) => t.dark, indent),
+  ...tokens.shadow.tokens.filter((t) => t.dark).map((t) => `${indent}--${t.name}: ${t.dark};`),
+];
 const band = lines((t) => t.onNavy ?? t.dark);
 
 const decl = (t) => `  --${t.name}: ${t.value};`;

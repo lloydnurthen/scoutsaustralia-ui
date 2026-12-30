@@ -4,7 +4,7 @@ import { DetailsList } from "./DetailsList";
 
 const meeting = [
   { label: "When", value: <>Saturday 14 March 2027<br />10:00 am to 4:00 pm, Sydney time</> },
-  { label: "How", value: <Tag tone="info">In person</Tag> },
+  { label: "Type", value: <Tag tone="info">In person</Tag> },
   { label: "Where", value: "Scout Place, 1 Example Street, Lidcombe" },
   { label: "Status", value: <Tag tone="warning">Tentative</Tag> },
   { label: "Note", value: "Moved from 7 March because of the long weekend." },

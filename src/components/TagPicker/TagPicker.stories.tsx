@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fireEvent } from "storybook/test";
+import { fireEvent, waitFor } from "storybook/test";
 import { TagPicker } from "./TagPicker";
 
 const type =
   (typed: string) =>
   async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    fireEvent.change(canvasElement.querySelector('[role="combobox"]')!, { target: { value: typed } });
+    await waitFor(() => fireEvent.change(canvasElement.querySelector('[role="combobox"]')!, { target: { value: typed } }));
   };
 
 const meta = {

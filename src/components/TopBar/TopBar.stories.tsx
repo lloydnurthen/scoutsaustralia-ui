@@ -130,7 +130,7 @@ export const WithNotifications: Story = { name: "With the notifications bell", a
 export const NotificationsOver99: Story = { name: "Bell with 100 or more", args: { notifications: { href: "#notifications", count: 140 } } };
 export const OnNotificationsPage: Story = { name: "On the notifications page", args: { notifications: { href: "#notifications", current: true } } };
 export const OnPhoneWithNotifications: Story = { globals: phone, args: { appName: "National Directory", notifications: { href: "#notifications", count: 3 } } };
-export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: true } } };
+export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["a", "summary"] } } };
 export const WithAppSwitcher: Story = { name: "With the app switcher", args: { appName: "National Calendar", apps } };
 export const AppSwitcherOpen: Story = {
   name: "App switcher open",

@@ -23,7 +23,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Rest: Story = {};
 export const Hover: Story = { parameters: { pseudo: { hover: true } } };
-export const Focus: Story = { parameters: { pseudo: { focus: true, focusVisible: true } } };
+export const Focus: Story = { parameters: { pseudo: { focus: ["input"], focusVisible: ["input"] } } };
 export const Filled: Story = { args: { defaultValue: "Jordan" } };
 
 export const Error: Story = {
@@ -57,9 +57,6 @@ export const AllStates: Story = {
       <TextField label="Preferred name" hint="What people call you at Scouts" />
       <div className="pseudo-hover-all">
         <TextField label="Hover" defaultValue="Jordan" />
-      </div>
-      <div className="pseudo-focus-all pseudo-focus-visible-all">
-        <TextField label="Focus" defaultValue="Jordan" />
       </div>
       <TextField label="Mobile number" type="tel" defaultValue="0412 34" error="Enter a 10-digit Australian mobile number, starting with 04." />
       <TextField label="Full name" disabled defaultValue="Avery Nguyen" />

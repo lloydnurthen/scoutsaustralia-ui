@@ -8,4 +8,5 @@
 @media (min-width: 900px) {
   .sa-frame--menu { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--sa-space-10); align-items: start; }
   .sa-frame__menu { display: block; }
+  .sa-frame__menu .sa-manage { width: 100%; }
 }
