@@ -3,7 +3,7 @@
 .sa-footer__inner { box-sizing: border-box; max-width: var(--sa-max); margin: 0 auto; padding: 0 var(--sa-gutter); }
 @media (min-width: 768px) { .sa-footer__inner { padding: 0 var(--sa-space-6); } }
 .sa-footer__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sa-space-1) 28px; padding-top: var(--sa-space-3); border-top: 1px solid var(--sa-line); }
-.sa-footer__name { display: inline-flex; align-items: center; min-height: var(--sa-touch); font-size: var(--sa-text-base); font-weight: 600; color: var(--sa-heading); }
+.sa-footer__name { text-decoration: none; display: inline-flex; align-items: center; min-height: var(--sa-touch); font-size: var(--sa-text-base); font-weight: 600; color: var(--sa-heading); }
 .sa-footer__logo { display: block; flex: none; width: auto; height: 44px; }
 .sa-footer__links { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding: 0; list-style: none; }
 .sa-footer__links a { display: flex; align-items: center; min-height: var(--sa-touch); border-radius: var(--sa-radius-small); color: var(--sa-soft); font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; text-decoration: none; }

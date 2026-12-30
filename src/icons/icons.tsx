@@ -27,6 +27,26 @@ import SmartPhone01Icon from "@hugeicons/core-free-icons/SmartPhone01Icon";
 import Delete02Icon from "@hugeicons/core-free-icons/Delete02Icon";
 import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
 import GridViewIcon from "@hugeicons/core-free-icons/GridViewIcon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon";
+import Share08Icon from "@hugeicons/core-free-icons/Share08Icon";
+import Location01Icon from "@hugeicons/core-free-icons/Location01Icon";
+import Mail01Icon from "@hugeicons/core-free-icons/Mail01Icon";
+import Image01Icon from "@hugeicons/core-free-icons/Image01Icon";
+import StarIcon from "@hugeicons/core-free-icons/StarIcon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import SquareLock02Icon from "@hugeicons/core-free-icons/SquareLock02Icon";
+import MinusSignIcon from "@hugeicons/core-free-icons/MinusSignIcon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import Home01Icon from "@hugeicons/core-free-icons/Home01Icon";
+import DragDropVerticalIcon from "@hugeicons/core-free-icons/DragDropVerticalIcon";
+import ArrowRight02Icon from "@hugeicons/core-free-icons/ArrowRight02Icon";
+import FilterHorizontalIcon from "@hugeicons/core-free-icons/FilterHorizontalIcon";
+import ArrowUp01Icon from "@hugeicons/core-free-icons/ArrowUp01Icon";
+import Link01Icon from "@hugeicons/core-free-icons/Link01Icon";
+import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon";
+import ViewIcon from "@hugeicons/core-free-icons/ViewIcon";
+import ViewOffIcon from "@hugeicons/core-free-icons/ViewOffIcon";
 
 /**
  * Line icons from the Hugeicons free set (MIT licence), chosen by Lloyd on
@@ -187,3 +207,63 @@ export const IconClock = makeIcon("IconClock", draw(Clock01Icon));
 
 /** Four squares: the app switcher button that lists other Scout Apps. */
 export const IconApps = makeIcon("IconApps", draw(GridViewIcon));
+
+/** Two sheets: copy this to the clipboard. */
+export const IconCopy = makeIcon("IconCopy", draw(Copy01Icon));
+
+/** A pencil: change this. */
+export const IconEdit = makeIcon("IconEdit", draw(PencilEdit02Icon));
+
+/** Share this. */
+export const IconShare = makeIcon("IconShare", draw(Share08Icon));
+
+/** A map pin: a place. */
+export const IconPin = makeIcon("IconPin", draw(Location01Icon));
+
+/** An envelope: email. */
+export const IconMail = makeIcon("IconMail", draw(Mail01Icon));
+
+/** A picture. */
+export const IconPhoto = makeIcon("IconPhoto", draw(Image01Icon));
+
+/** A star: a favourite. */
+export const IconStar = makeIcon("IconStar", draw(StarIcon));
+
+/** A cog: settings. */
+export const IconSettings = makeIcon("IconSettings", draw(Settings01Icon));
+
+/** A padlock: only some people can see this. */
+export const IconLock = makeIcon("IconLock", draw(SquareLock02Icon));
+
+/** A minus sign: one fewer. */
+export const IconMinus = makeIcon("IconMinus", draw(MinusSignIcon));
+
+/** A plus sign: add one. */
+export const IconPlus = makeIcon("IconPlus", draw(PlusSignIcon));
+
+/** A house: the app's home page. */
+export const IconHome = makeIcon("IconHome", draw(Home01Icon));
+
+/** Six dots: a handle for moving something. */
+export const IconGrip = makeIcon("IconGrip", draw(DragDropVerticalIcon));
+
+/** An arrow with a tail: go to this page. */
+export const IconArrowRight = makeIcon("IconArrowRight", draw(ArrowRight02Icon));
+
+/** Lines of different lengths: filters. */
+export const IconFilter = makeIcon("IconFilter", draw(FilterHorizontalIcon));
+
+/** A chevron pointing up. */
+export const IconChevronUp = makeIcon("IconChevronUp", draw(ArrowUp01Icon));
+
+/** Two links of a chain: a web address. */
+export const IconLink = makeIcon("IconLink", draw(Link01Icon));
+
+/** A globe: online, or a time zone. */
+export const IconGlobe = makeIcon("IconGlobe", draw(Globe02Icon));
+
+/** An open eye: show the password. */
+export const IconView = makeIcon("IconView", draw(ViewIcon));
+
+/** A crossed-out eye: hide the password. */
+export const IconViewOff = makeIcon("IconViewOff", draw(ViewOffIcon));

@@ -39,9 +39,9 @@
 .sa-key { display: flex; flex-wrap: wrap; gap: var(--sa-space-2) 20px; margin: 0; padding: 0; list-style: none; font: 600 var(--sa-text-md)/20px var(--sa-font-sans); color: var(--sa-neutral-text); }
 .sa-key li { display: inline-flex; align-items: center; gap: var(--sa-space-2); }
 .sa-key li::before { content: ""; box-sizing: border-box; width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 4px; }
-.sa-key__item--info::before { background: var(--sa-info-bg); border-color: var(--sa-info); }
-.sa-key__item--success::before { background: var(--sa-success-bg); border-color: var(--sa-success-text); }
-.sa-key__item--neutral::before { background: var(--sa-neutral-bg); border-color: var(--sa-quiet); }
+.sa-key .sa-key__item--info::before { background: var(--sa-info-bg); border-color: var(--sa-info); }
+.sa-key .sa-key__item--success::before { background: var(--sa-success-bg); border-color: var(--sa-success-text); }
+.sa-key .sa-key__item--neutral::before { background: var(--sa-neutral-bg); border-color: var(--sa-quiet); }
 
 /* With things selected. */
 .sa-selection { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sa-space-2); min-height: 52px; padding: var(--sa-space-1) var(--sa-space-2) var(--sa-space-1) 20px; border-radius: 26px; background: var(--sa-selected); font-family: var(--sa-font-sans); }

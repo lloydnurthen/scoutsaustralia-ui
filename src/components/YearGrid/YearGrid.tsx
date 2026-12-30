@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { IconChevronDown } from "../../icons/icons";
 import type { TagTone } from "../Tag/Tag";
 import { safeHref } from "../../hooks/safeUrl";
 
@@ -9,15 +11,15 @@ export interface YearEntry {
   key: string;
   /** 1 for January to 12 for December. */
   month: number;
-  /** What shows in the month, short: "14 Sat", "6 to 8". */
+  /** What shows in the month, short: "Sat 14", "6 to 8". The narrow list adds the month: "Sat 14 Mar". */
   text: string;
   /** Read out before the short text, as that alone isn't enough: "National Operations Committee, Saturday 14 March 2027". */
   label: string;
-  /** A short note under it on computers, such as "Location TBC". Phones show a * and the key below explains it. */
+  /** A short note under it in the grid, such as "Location TBC". The narrow list shows a * and the key below explains it. */
   note?: string;
   /** Where the entry goes, usually the item's own page. */
   href?: string;
-  /** The Tag colour, which must match a key on the page: in person is info, online is success. Defaults to info. */
+  /** The colour, which must match a key on the page: in person is info, online is success. Defaults to info. */
   tone?: TagTone;
   /** Struck through and grey, with this word after it, such as "Cancelled". */
   struck?: string;
@@ -32,11 +34,15 @@ export interface YearRow {
   /** A short code under the name: "NOC". */
   code?: string;
   entries: YearEntry[];
+  /** Teams under this one. They join its block, set in a little, and can be closed. */
+  rows?: YearRow[];
+  /** Starts with the teams under it closed. Without page scripts they always show. */
+  closed?: boolean;
 }
 
 export interface YearGroup {
-  /** A heading over a group of rows: "National committees". */
-  label: string;
+  /** A heading over several blocks: "National committees". Leave it out when the blocks speak for themselves. */
+  label?: string;
   rows: YearRow[];
 }
 
@@ -47,51 +53,71 @@ export interface YearGridProps {
   label: string;
   /** What the rows are, read out for the first column: "Committee or team". */
   rowHeading: string;
-  /** Shown on a phone card with nothing in the year. Defaults to "No 2027 dates yet." */
+  /** What a row is called when it holds others: "teams" (the default) gives "3 teams under it". */
+  rowsName?: [one: string, many: string];
+  /** Shown in the narrow list for a team with nothing in the year. Defaults to "No meetings this year". */
   emptyText?: string;
-  /** Shown under the phone cards when any entry has a note: "* Tentative or location to be confirmed. Tap a date for details." */
+  /** Shown under the narrow list when any entry has a note: "* Tentative or location to be confirmed. Tap a date for details." */
   noteKey?: string;
 }
 
 /**
- * A whole year at a glance: rows down the side (committees, teams, Units),
- * the twelve months across, and each entry as a coloured tag that links to
- * its page. Use it when people plan by the year, the way a spreadsheet
- * would show it.
+ * A year of dates for several teams at once: teams down the side, the twelve
+ * months across, and each date a coloured block that links to its page. Each
+ * main team and the teams under it sit in one block, which can be closed.
  *
- * From 768px it's a table that scrolls sideways inside its own box, with the
- * row names and month headings staying put. On a phone each row becomes a
- * card with its year as a 4 by 3 grid of months. Both are in the HTML and
- * CSS picks one, so it works with no page scripts. Put a key next to it that
- * says what each colour means.
+ * With 700px of room it's a table that scrolls sideways inside its own box
+ * while the names stay put. In less, such as on a phone, each team lists its
+ * own dates. Both are in the HTML and CSS picks one, so it works with no
+ * page scripts. Without scripts every block is open and the close buttons
+ * aren't there. Put a Key next to it that says what each colour means.
  *
  * ```html
  * <div class="sa-year">
- *   <div class="sa-year__box" tabindex="0" role="region" aria-label="2027 meetings by committee and month">
+ *   <div class="sa-year__box" tabindex="0" role="region" aria-label="2027 meetings by team and month">
  *     <table class="sa-year__grid">
- *       <thead><tr><th scope="col"><span class="sa-visually-hidden">Committee or team</span></th><th scope="col"><abbr title="January">Jan</abbr></th>...</tr></thead>
- *       <tbody>
- *         <tr class="sa-year__group"><th scope="rowgroup" colspan="13">National committees</th></tr>
- *         <tr><th scope="row"><a href="/?body=noc">National Operations Committee</a><span class="sa-year__code">NOC</span></th>
- *           <td></td><td></td><td><a class="sa-tag sa-tag--info sa-year__entry" href="/meetings/12" ><span class="sa-visually-hidden">National Operations Committee, Saturday 14 March 2027: </span>14 Sat</a></td>...</tr>
+ *       <thead><tr><th scope="col" class="sa-year__name">2027<span class="sa-visually-hidden">, Team</span></th><th scope="col"><abbr title="January">Jan</abbr></th>...</tr></thead>
+ *       <tbody class="sa-year__block">
+ *         <tr><th scope="row" class="sa-year__name"><div class="sa-year__cell"><span>Program council</span></div></th>
+ *           <td></td><td><a class="sa-year__day sa-year__day--info" href="/meetings/12"><span class="sa-visually-hidden">Program council, Saturday 13 February 2027, in person: </span><span class="sa-year__text">Sat 13</span></a></td>...</tr>
+ *         <tr class="sa-year__kid"><th scope="row" class="sa-year__name"><div class="sa-year__cell" style="--sa-year-depth:1"><span>Training team</span></div></th>...</tr>
  *       </tbody>
  *     </table>
  *   </div>
- *   <div class="sa-year__cards">...one card per row, an ol of 12 months...</div>
+ *   <div class="sa-year__list">
+ *     <div class="sa-year__list-group">
+ *       <div class="sa-year__team"><p class="sa-year__team-name">Program council</p>
+ *         <ul class="sa-year__days"><li><a class="sa-year__day sa-year__day--info" href="/meetings/12">...Sat 13 Feb</a></li></ul></div>
+ *     </div>
+ *   </div>
  * </div>
  * ```
  */
-export function YearGrid({ year, groups, label, rowHeading, emptyText, noteKey }: YearGridProps) {
-  const hasNotes = groups.some((g) => g.rows.some((r) => r.entries.some((e) => e.note)));
-  const byMonth = (row: YearRow, m: number) => row.entries.filter((e) => e.month === m);
+export function YearGrid({ year, groups, label, rowHeading, emptyText = "No meetings this year", noteKey, rowsName = ["team", "teams"] }: YearGridProps) {
+  // Closing a block needs a script, so its buttons only appear once one runs.
+  const [ready, setReady] = useState(false);
+  const [closed, setClosed] = useState<ReadonlySet<string>>(() => new Set(everyRow(groups).filter((r) => r.closed).map((r) => r.key)));
+  useEffect(() => setReady(true), []);
+  const toggle = (key: string) =>
+    setClosed((was) => {
+      const next = new Set(was);
+      if (!next.delete(key)) next.add(key);
+      return next;
+    });
+  const all = everyRow(groups);
+  const hasNotes = all.some((r) => r.entries.some((e) => e.note));
+  const folds = ready && all.some((r) => r.rows?.length);
+  const shown = groups.filter((g) => g.rows.length > 0);
+
   return (
-    <div className="sa-year">
+    <div className={folds ? "sa-year sa-year--folds" : "sa-year"}>
       <div className="sa-year__box" tabIndex={0} role="region" aria-label={label}>
         <table className="sa-year__grid">
           <thead>
             <tr>
               <th scope="col" className="sa-year__name">
-                <span className="sa-visually-hidden">{rowHeading}</span>
+                {year}
+                <span className="sa-visually-hidden">, {rowHeading}</span>
               </th>
               {SHORT.map((m, i) => (
                 <th scope="col" key={m}>
@@ -100,77 +126,109 @@ export function YearGrid({ year, groups, label, rowHeading, emptyText, noteKey }
               ))}
             </tr>
           </thead>
-          <tbody>
-            {groups.map((g) =>
-              g.rows.length === 0
-                ? null
-                : [
-                    <tr key={`g-${g.label}`} className="sa-year__group">
-                      <th scope="rowgroup" colSpan={13} className="sa-year__name">
-                        {g.label}
+          {shown.map((g, i) => [
+            g.label ? (
+              <tbody key={`heading-${g.label}`} className="sa-year__heading">
+                <tr>
+                  <th scope="rowgroup" colSpan={13}>
+                    {g.label}
+                  </th>
+                </tr>
+              </tbody>
+            ) : null,
+            ...g.rows.map((top) => (
+              <tbody key={`${i}-${top.key}`} className="sa-year__block">
+                {flatten(top).map(({ row, depth, above }) => {
+                  const kids = row.rows?.length ?? 0;
+                  const isClosed = ready && closed.has(row.key);
+                  return (
+                    <tr key={row.key} className={depth ? "sa-year__kid" : undefined} hidden={(ready && above.some((k) => closed.has(k))) || undefined}>
+                      <th scope="row" className="sa-year__name">
+                        <div className="sa-year__cell" style={depth ? indent(depth) : undefined}>
+                          {folds && kids ? (
+                            <button type="button" className="sa-year__fold" aria-expanded={!isClosed} aria-label={`${capital(rowsName[1])} under ${nameOf(row)}`} onClick={() => toggle(row.key)}>
+                              <IconChevronDown size={18} />
+                            </button>
+                          ) : null}
+                          <span>
+                            <RowName row={row} />
+                            {isClosed && kids ? (
+                              <span className="sa-year__code">
+                                {countUnder(row)} {countUnder(row) === 1 ? rowsName[0] : rowsName[1]} under it
+                              </span>
+                            ) : null}
+                          </span>
+                        </div>
                       </th>
-                    </tr>,
-                    ...g.rows.map((row) => (
-                      <tr key={row.key}>
-                        <th scope="row" className="sa-year__name">
-                          <RowName row={row} />
-                        </th>
-                        {MONTHS.map((_, i) => (
-                          <td key={i}>
-                            {byMonth(row, i + 1).map((e) => (
-                              <Entry key={e.key} entry={e} withNote />
+                      {MONTHS.map((_, m) => (
+                        <td key={m}>
+                          {row.entries
+                            .filter((e) => e.month === m + 1)
+                            .map((e) => (
+                              <Entry key={e.key} entry={e} />
                             ))}
-                          </td>
-                        ))}
-                      </tr>
-                    )),
-                  ],
-            )}
-          </tbody>
+                        </td>
+                      ))}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            )),
+          ])}
         </table>
       </div>
 
-      <div className="sa-year__cards">
-        {groups.map((g) =>
-          g.rows.length === 0 ? null : (
-            <section key={g.label} className="sa-year__card-group" aria-label={g.label}>
-              <h2 className="sa-year__group-title">{g.label}</h2>
-              {g.rows.map((row) => (
-                <div key={row.key} className="sa-year__card">
-                  <h3 className="sa-year__card-title">
+      <div className="sa-year__list">
+        {shown.map((g, i) => (
+          <div key={g.label ?? i} className="sa-year__list-group">
+            {g.label ? <h2 className="sa-year__list-heading">{g.label}</h2> : null}
+            {g.rows.flatMap((top) =>
+              flatten(top).map(({ row, depth }) => (
+                <div key={row.key} className={depth ? "sa-year__team sa-year__team--kid" : "sa-year__team"} style={depth ? indent(depth) : undefined}>
+                  <p className="sa-year__team-name">
                     <RowName row={row} />
-                  </h3>
+                  </p>
                   {row.entries.length === 0 ? (
-                    <p className="sa-year__empty">{emptyText ?? `No ${year} dates yet.`}</p>
+                    <p className="sa-year__empty">{emptyText}</p>
                   ) : (
-                    <ol className="sa-year__months">
-                      {MONTHS.map((month, i) => {
-                        const list = byMonth(row, i + 1);
-                        return (
-                          <li key={month} className={list.length ? undefined : "sa-year__month--none"}>
-                            <span className="sa-year__mon">
-                              <abbr title={month}>{SHORT[i]}</abbr>
-                            </span>
-                            {list.length === 0 ? (
-                              <span className="sa-visually-hidden">Nothing</span>
-                            ) : (
-                              list.map((e) => <Entry key={e.key} entry={e} />)
-                            )}
+                    <ul className="sa-year__days">
+                      {[...row.entries]
+                        .sort((a, b) => a.month - b.month)
+                        .map((e) => (
+                          <li key={e.key}>
+                            <Entry entry={e} narrow />
                           </li>
-                        );
-                      })}
-                    </ol>
+                        ))}
+                    </ul>
                   )}
                 </div>
-              ))}
-            </section>
-          ),
-        )}
+              )),
+            )}
+          </div>
+        ))}
         {hasNotes && noteKey ? <p className="sa-year__key">{noteKey}</p> : null}
       </div>
     </div>
   );
 }
+
+const indent = (depth: number) => ({ "--sa-year-depth": depth }) as CSSProperties;
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const nameOf = (row: YearRow) => (typeof row.label === "string" ? row.label : (row.code ?? row.key));
+const countUnder = (row: YearRow): number => (row.rows ?? []).reduce((sum, r) => sum + 1 + countUnder(r), 0);
+
+interface FlatRow {
+  row: YearRow;
+  depth: number;
+  /** The keys of the rows it sits under, so closing any of them hides it. */
+  above: string[];
+}
+
+function flatten(row: YearRow, above: string[] = []): FlatRow[] {
+  return [{ row, depth: above.length, above }, ...(row.rows ?? []).flatMap((r) => flatten(r, [...above, row.key]))];
+}
+
+const everyRow = (groups: YearGroup[]) => groups.flatMap((g) => g.rows.flatMap((r) => flatten(r).map((f) => f.row)));
 
 function RowName({ row }: { row: YearRow }) {
   return (
@@ -181,31 +239,20 @@ function RowName({ row }: { row: YearRow }) {
   );
 }
 
-function Entry({ entry, withNote }: { entry: YearEntry; withNote?: boolean }) {
-  const className = [
-    "sa-tag",
-    `sa-tag--${entry.struck ? "neutral" : entry.tone ?? "info"}`,
-    "sa-year__entry",
-    entry.struck && "sa-year__entry--struck",
-  ]
-    .filter(Boolean)
-    .join(" ");
+function Entry({ entry, narrow }: { entry: YearEntry; narrow?: boolean }) {
+  const className = ["sa-year__day", `sa-year__day--${entry.struck ? "neutral" : (entry.tone ?? "info")}`, entry.struck && "sa-year__day--struck"].filter(Boolean).join(" ");
   // The words people see stay in the name (WCAG 2.5.3); the full date and
   // row go before them for screen readers.
-  const hidden = [entry.label, !withNote && entry.struck ? entry.struck.toLowerCase() : null, !withNote ? entry.note : null]
-    .filter(Boolean)
-    .join(", ");
+  const hidden = [entry.label, entry.struck?.toLowerCase(), narrow ? entry.note : null].filter(Boolean).join(", ");
   const body = (
     <>
       <span className="sa-visually-hidden">{hidden}: </span>
-      <span className="sa-year__text">{entry.text}</span>
-      {withNote && entry.note ? <span className="sa-year__note">{entry.note}</span> : null}
-      {withNote && entry.struck ? <span className="sa-year__note">{entry.struck}</span> : null}
-      {!withNote && entry.note ? (
-        <span className="sa-year__flag" aria-hidden="true">
-          *
-        </span>
-      ) : null}
+      <span className="sa-year__text">
+        {entry.text}
+        {narrow ? ` ${SHORT[entry.month - 1]}` : null}
+        {narrow && entry.note ? <span aria-hidden="true"> *</span> : null}
+      </span>
+      {!narrow && entry.note ? <span className="sa-year__note">{entry.note}</span> : null}
     </>
   );
   return entry.href ? (

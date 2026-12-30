@@ -1,52 +1,95 @@
-/* YearGrid: rows down the side, months across, from 768px; on a phone one
-   card per row with a 4 by 3 grid of months. Tags carry the colours. */
-.sa-year { font-family: var(--sa-font-sans); color: var(--sa-text); }
+/* YearGrid: teams down the side, months across. Each main team and the teams
+   under it are one block. In a narrow space, each team lists its own dates.
+   It answers to the space it's in, not the size of the screen. */
+.sa-year { container-type: inline-size; color: var(--sa-content); font-family: var(--sa-font-sans); }
 .sa-year__box { display: none; }
-.sa-year__cards { display: flex; flex-direction: column; gap: var(--sa-space-3); }
-@media (min-width: 768px) {
+@container (min-width: 700px) {
   .sa-year__box { display: block; }
-  .sa-year__cards { display: none; }
+  .sa-year__list { display: none; }
 }
 
-/* Computer: the table */
-.sa-year__box { position: relative; overflow-x: auto; background: var(--sa-surface); border: 1px solid var(--sa-border); border-radius: var(--sa-radius); }
-.sa-year__box:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
-.sa-year__grid { width: 100%; min-width: 62rem; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: var(--sa-text-md); }
-.sa-year__grid th,
-.sa-year__grid td { padding: var(--sa-space-2) var(--sa-space-1); vertical-align: top; border-bottom: 1px solid var(--sa-neutral-bg); }
-.sa-year__grid tr > :last-child { padding-right: var(--sa-space-3); }
-.sa-year__grid thead th { position: sticky; top: 0; padding-left: var(--sa-space-2); background: var(--sa-info-bg); color: var(--sa-navy); font-size: var(--sa-text-xs); font-weight: 900; letter-spacing: 0.06em; text-align: left; text-transform: uppercase; }
-.sa-year__grid abbr { text-decoration: none; }
-.sa-year__grid .sa-year__name { position: sticky; left: 0; z-index: 1; width: 11rem; padding-left: var(--sa-space-3); background: var(--sa-surface); border-right: 1px solid var(--sa-border); color: var(--sa-navy); font-weight: 700; text-align: left; }
-.sa-year__grid thead .sa-year__name { z-index: 2; background: var(--sa-info-bg); }
-.sa-year__grid .sa-year__group .sa-year__name { padding-top: var(--sa-space-4); background: var(--sa-panel); font-size: var(--sa-text-base); font-weight: 900; }
-.sa-year__name a,
-.sa-year__card-title a { color: var(--sa-navy); }
-.sa-year__code { display: block; color: var(--sa-text); font-size: var(--sa-text-sm); font-weight: 400; }
-.sa-year__grid .sa-year__entry { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: 100%; min-height: 32px; margin-bottom: var(--sa-space-1); padding: 2px var(--sa-space-1); white-space: nowrap; line-height: 1.3; }
-.sa-year__note { display: block; white-space: normal; overflow-wrap: break-word; font-size: var(--sa-text-xs); font-weight: 400; line-height: 1.25; }
-.sa-year__entry--struck .sa-year__text { text-decoration: line-through; }
-a.sa-year__entry:hover { box-shadow: inset 0 0 0 2px currentColor; }
-a.sa-year__entry:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 1px; }
+/* A date: in person, online or cancelled. */
+.sa-year__day { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 32px; padding: 0 10px; border-radius: var(--sa-radius-small); background: var(--sa-info-bg); color: var(--sa-info); font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; text-align: center; text-decoration: none; }
+.sa-year__day--success { background: var(--sa-success-bg); color: var(--sa-success-text); }
+.sa-year__day--warning { background: var(--sa-warning-bg); color: var(--sa-warning-text); }
+.sa-year__day--error { background: var(--sa-error-bg); color: var(--sa-error-text); }
+.sa-year__day--neutral { background: var(--sa-neutral-bg); color: var(--sa-neutral-text); }
+.sa-year__day--struck .sa-year__text { text-decoration: line-through; }
+.sa-year__text { white-space: nowrap; }
+.sa-year__note { font-size: var(--sa-text-xs); font-weight: 400; line-height: 16px; overflow-wrap: anywhere; }
+a.sa-year__day:hover { box-shadow: inset 0 0 0 1px currentColor; }
 
-/* Phone: cards */
-.sa-year__card-group { display: flex; flex-direction: column; gap: var(--sa-space-3); }
-.sa-year__card-group + .sa-year__card-group { margin-top: var(--sa-space-4); }
-.sa-year__group-title { margin: 0; color: var(--sa-navy); font-size: var(--sa-text-xl); font-weight: 800; }
-.sa-year__card { padding: var(--sa-space-4); background: var(--sa-panel); border-radius: var(--sa-radius); }
-.sa-year__card-title { margin: 0 0 var(--sa-space-3); color: var(--sa-navy); font-size: var(--sa-text-lg); font-weight: 800; line-height: 1.3; }
-.sa-year__card-title .sa-year__code { display: inline; margin-left: var(--sa-space-2); font-size: var(--sa-text-md); }
-.sa-year__empty { margin: 0; font-size: var(--sa-text-md); }
-.sa-year__months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sa-space-1); margin: 0; padding: 0; list-style: none; }
-.sa-year__months li { display: flex; flex-direction: column; gap: 2px; min-height: 4.25rem; padding: var(--sa-space-1); background: var(--sa-surface); border-radius: var(--sa-radius-small); }
-.sa-year__mon { color: var(--sa-navy); font-size: var(--sa-text-xs); font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; }
-.sa-year__mon abbr { text-decoration: none; }
-.sa-year__month--none .sa-year__mon { color: var(--sa-text); font-weight: 700; }
-.sa-year__months .sa-year__entry { display: flex; align-items: center; min-height: 44px; padding: 0 var(--sa-space-1); white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
-.sa-year__key { margin: 0; font-size: var(--sa-text-md); }
+/* The grid. Cells are painted on the page's ground, so names stay solid while
+   the months slide under them. */
+.sa-year__box { --sa-year-row: linear-gradient(var(--sa-surface), var(--sa-surface)), linear-gradient(var(--sa-ground), var(--sa-ground)); position: relative; overflow-x: auto; border-radius: 18px; }
+.sa-year__box:focus-visible { outline-offset: 2px; }
+.sa-year__grid { width: 100%; min-width: 1040px; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: var(--sa-text-md); line-height: 20px; }
+.sa-year__grid th,
+.sa-year__grid td { box-sizing: border-box; height: 52px; padding: 10px var(--sa-space-1); text-align: left; vertical-align: middle; }
+.sa-year__grid .sa-year__name { position: sticky; left: 0; z-index: 2; width: 230px; }
+@container (min-width: 1040px) { .sa-year__grid .sa-year__name { width: 260px; } }
+.sa-year__grid tr > :last-child:not(.sa-year__name) { width: 80px; padding-right: var(--sa-space-3); }
+.sa-year__grid thead th { height: var(--sa-touch); padding-block: 0 var(--sa-space-1); background: var(--sa-ground); color: var(--sa-quiet); font-weight: 600; text-align: center; }
+.sa-year__grid thead .sa-year__name { padding-left: 20px; text-align: left; }
+.sa-year__grid abbr { text-decoration: none; }
+.sa-year__block::before { content: ""; display: block; height: 14px; }
+.sa-year__grid thead + .sa-year__block::before { height: 6px; }
+.sa-year__block th,
+.sa-year__block td { border: 0 solid var(--sa-line); border-top-width: 1px; background: var(--sa-year-row); }
+.sa-year__block td { background: linear-gradient(var(--sa-line-row), var(--sa-line-row)) 0 0 / 1px 100% no-repeat, var(--sa-year-row); }
+.sa-year__block .sa-year__kid > * { border-top-color: var(--sa-line-row); }
+.sa-year__block tr > :first-child { border-left-width: 1px; }
+.sa-year__block tr > :last-child { border-right-width: 1px; }
+.sa-year__block tr:first-child > :first-child { border-top-left-radius: 18px; }
+.sa-year__block tr:first-child > :last-child { border-top-right-radius: 18px; }
+.sa-year__block tr:not(:has(~ tr:not([hidden]))) > * { border-bottom-width: 1px; }
+.sa-year__block tr:not(:has(~ tr:not([hidden]))) > :first-child { border-bottom-left-radius: 18px; }
+.sa-year__block tr:not(:has(~ tr:not([hidden]))) > :last-child { border-bottom-right-radius: 18px; }
+.sa-year__block tr[hidden] { display: none; }
+.sa-year__block th { padding: 0 var(--sa-space-2) 0 0; color: var(--sa-heading); font-weight: 700; }
+.sa-year__block .sa-year__kid th { font-weight: 400; }
+.sa-year__cell { position: relative; display: flex; align-items: center; min-height: 32px; padding: 6px 0 6px calc(20px + var(--sa-year-depth, 0) * 20px); overflow-wrap: anywhere; }
+.sa-year--folds .sa-year__cell { padding-left: calc(44px + var(--sa-year-depth, 0) * 20px); }
+.sa-year__code { display: block; color: var(--sa-quiet); font-size: var(--sa-text-sm); font-weight: 400; line-height: 18px; }
+.sa-year__name a,
+.sa-year__team a { color: inherit; text-decoration: none; }
+.sa-year__name a:hover,
+.sa-year__team a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sa-year__grid .sa-year__day { padding: 0 var(--sa-space-1); }
+.sa-year__day + .sa-year__day { margin-top: 6px; }
+/* A heading over several blocks. */
+.sa-year__heading th { height: auto; padding: 20px 20px 0; background: var(--sa-ground); color: var(--sa-heading); font-size: var(--sa-text-lg); font-weight: 600; line-height: 28px; }
+.sa-year__heading + .sa-year__block::before { height: 10px; }
+
+/* Closes the teams under a team. Only there once React is running. */
+.sa-year__fold { position: absolute; top: 50%; left: calc(6px + var(--sa-year-depth, 0) * 20px); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--sa-quiet); cursor: pointer; translate: 0 -50%; }
+.sa-year__fold::before { content: ""; position: absolute; inset: -6px; }
+.sa-year__fold:hover { background: var(--sa-hover); color: var(--sa-heading); }
+.sa-year__fold svg { transition: rotate var(--sa-base) var(--sa-glide); }
+.sa-year__fold[aria-expanded="false"] svg { rotate: -90deg; }
+@media (prefers-reduced-motion: reduce) { .sa-year__fold svg { transition: none; } }
+
+/* In a narrow space: a list of teams, each with its dates. */
+.sa-year__list-heading { margin: var(--sa-space-8) 0 var(--sa-space-4); color: var(--sa-heading); font-size: var(--sa-text-lg); font-weight: 600; line-height: 28px; }
+.sa-year__list > :first-child > .sa-year__list-heading { margin-top: 0; }
+.sa-year__team { padding: 20px 0 var(--sa-space-3); }
+.sa-year__team:not(.sa-year__team--kid) ~ .sa-year__team:not(.sa-year__team--kid) { margin-top: var(--sa-space-3); border-top: 1px solid var(--sa-line); }
+.sa-year__list-group > .sa-year__team:first-child,
+.sa-year__list-heading + .sa-year__team { padding-top: 0; }
+.sa-year__team-name { margin: 0; color: var(--sa-heading); font-size: var(--sa-text-base); font-weight: 700; line-height: 24px; }
+.sa-year__team-name .sa-year__code { display: inline; margin-left: var(--sa-space-2); }
+.sa-year__team--kid { margin-left: calc((var(--sa-year-depth, 1) - 1) * 20px + 4px); padding: var(--sa-space-1) 0 var(--sa-space-3) var(--sa-space-4); border-left: 2px solid var(--sa-line); }
+.sa-year__team--kid .sa-year__team-name { font-weight: 400; }
+.sa-year__team-name a { display: inline-flex; align-items: center; min-height: 24px; }
+.sa-year__days { display: flex; flex-wrap: wrap; gap: var(--sa-space-2); margin: 10px 0 0; padding: 0; list-style: none; }
+.sa-year__list .sa-year__day { min-height: var(--sa-touch); padding: 0 14px; }
+.sa-year__empty,
+.sa-year__key { margin: 0; color: var(--sa-quiet); font-size: var(--sa-text-md); line-height: 20px; }
+.sa-year__key { margin-top: var(--sa-space-4); }
 
 @media print {
-  .sa-year__box { display: block; overflow: visible; border: 0; }
-  .sa-year__cards { display: none; }
+  .sa-year__box { display: block; overflow: visible; }
+  .sa-year__list { display: none; }
+  .sa-year__fold { display: none; }
   .sa-year__grid { min-width: 0; font-size: 9pt; }
 }
