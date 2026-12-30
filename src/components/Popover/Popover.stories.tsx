@@ -47,6 +47,14 @@ export const Term: Story = {
 export const TermOpen: Story = { ...Term, play: openFirst, parameters: { docs: { story: { height: "240px" } } } };
 export const TermHover: Story = { ...Term, parameters: { pseudo: { hover: [".sa-term"] } } };
 export const TermKeyboardFocus: Story = { ...Term, parameters: { pseudo: { focusVisible: [".sa-term"] } } };
+/** A dotted line opens a meaning here. A solid colour goes to another page. */
+export const TermBesideALink: Story = {
+  render: () => (
+    <p style={{ margin: 0, maxWidth: 440 }}>
+      Bring a <GlossaryTerm term="groundsheet">A waterproof sheet that goes under your tent or sleeping mat.</GlossaryTerm> each, and read the <TextLink href="#packing">packing list</TextLink> before you leave.
+    </p>
+  ),
+};
 export const PopoverOpen: Story = { play: openFirst, parameters: { docs: { story: { height: "240px" } } } };
 export const TooltipShown: Story = {
   render: () => (

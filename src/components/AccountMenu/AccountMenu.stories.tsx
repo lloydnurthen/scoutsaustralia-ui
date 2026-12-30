@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { themeScript, themeScriptHash } from "../../theme/theme";
+import { IconSettings, IconUser } from "../../icons/icons";
 import { AccountMenu } from "./AccountMenu";
 
 const meta = {
@@ -67,10 +68,32 @@ type Story = StoryObj<typeof meta>;
 export const Closed: Story = {};
 export const Open: Story = { args: { defaultOpen: true } };
 export const OpenWithPhoto: Story = { args: { defaultOpen: true, photoUrl: "sample-photo.svg" } };
+/** Initials take a tint of the person's Section, and the open menu names it. */
+export const BySection: Story = {
+  render: (args) => (
+    <div style={{ display: "flex", gap: 12 }}>
+      {(["joeys", "cubs", "scouts", "venturers", "rovers", undefined] as const).map((section) => (
+        <AccountMenu key={section ?? "none"} {...args} section={section} />
+      ))}
+    </div>
+  ),
+};
+export const WithAName: Story = { name: "With a name", args: { showName: true, section: "scouts" } };
+export const WithIcons: Story = {
+  args: {
+    defaultOpen: true,
+    section: "scouts",
+    links: [
+      { href: "#profile", title: "My profile", icon: IconUser },
+      { href: "#settings", title: "Settings", icon: IconSettings },
+    ],
+  },
+};
 export const OpenNoLinks: Story = { args: { defaultOpen: true, links: [] } };
 export const LongEmail: Story = { args: { defaultOpen: true, name: "Sam Okafor-Whitlock", email: "sam.okafor-whitlock.group-leader@wattlecreekscouts.example.org" } };
 export const OpenOnPhone: Story = { args: { defaultOpen: true }, globals: { viewport: { value: "phone" } } };
 export const OpenOnPhone390: Story = { args: { defaultOpen: true }, globals: { viewport: { value: "phoneLarge" } } };
+export const Hover: Story = { parameters: { pseudo: { hover: ["summary"] } } };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["summary"] } } };
 
 /** Appearance, with Automatic chosen until the person picks Light or Dark. */

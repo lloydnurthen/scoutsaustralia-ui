@@ -9,7 +9,7 @@ a.sa-section-links__item::after { content: ""; position: absolute; inset: -4px 0
 a.sa-section-links__item:hover { background: var(--sa-hover); color: var(--sa-heading); }
 a.sa-section-links__item[aria-current] { background: var(--sa-selected); color: var(--sa-heading); }
 a.sa-section-links__item:focus-visible { outline-offset: -3px; }
-.sa-section-links__count { min-width: 20px; box-sizing: border-box; padding: 0 6px; border-radius: var(--sa-radius-pill); background: var(--sa-selected); color: var(--sa-on-tonal); font-size: var(--sa-text-sm); line-height: 20px; text-align: center; }
+.sa-section-links__count { min-width: 20px; box-sizing: border-box; padding: 0 6px; border-radius: var(--sa-radius-pill); background: var(--sa-selected); color: var(--sa-on-tonal); font-size: var(--sa-text-caption); line-height: 20px; text-align: center; }
 .sa-section-links__item[aria-current] .sa-section-links__count { background: var(--sa-raised); }
 /* With numbers, the row fills the width evenly. */
 .sa-section-links--counts > ul { gap: 2px; }

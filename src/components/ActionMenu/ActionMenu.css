@@ -52,6 +52,15 @@
 }
 .sa-actions__item:hover, .sa-actions__item:focus { background: var(--sa-hover); outline: none; }
 .sa-actions__item:focus-visible { outline: 3px solid var(--sa-focus); outline-offset: -3px; }
+.sa-actions__item[aria-checked="true"] { color: var(--sa-heading); font-weight: 600; }
+.sa-actions__item[aria-disabled="true"] { color: var(--sa-quiet); cursor: not-allowed; }
+.sa-actions__item[aria-disabled="true"]:hover { background: none; }
+.sa-actions__item > svg { flex: none; }
+.sa-actions__end, .sa-actions__tick { margin-left: auto; }
+.sa-actions__end { color: var(--sa-quiet); font-size: var(--sa-text-md); font-variant-numeric: tabular-nums; }
+.sa-actions__end + .sa-actions__tick { margin-left: 0; }
+.sa-actions__head { margin: 0; padding: 10px var(--sa-space-3) var(--sa-space-1); color: var(--sa-quiet); font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; }
+.sa-actions__group { margin: 0; padding: 0; list-style: none; }
 /* Anything destructive comes last, after a line. */
 .sa-actions__item--danger { color: var(--sa-danger); }
 li:not(:has(.sa-actions__item--danger)) + li:has(> .sa-actions__item--danger) { margin-top: 9px; }

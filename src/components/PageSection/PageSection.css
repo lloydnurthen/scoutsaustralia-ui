@@ -8,7 +8,7 @@
 .sa-page-section__body:has(> .sa-page-section__groups) { margin-top: var(--sa-space-8); }
 .sa-page-section__groups { display: grid; gap: var(--sa-space-6) var(--sa-space-8); }
 @media (min-width: 600px) { .sa-page-section__groups { grid-template-columns: 1fr 1fr; } }
-.sa-page-section__group-title { margin: 0 0 var(--sa-space-3); color: var(--sa-heading); font-size: var(--sa-text-lg); font-weight: 600; line-height: 26px; }
+.sa-page-section__group-title { margin: 0 0 var(--sa-space-3); color: var(--sa-heading); font-size: var(--sa-text-xl); font-weight: 600; line-height: 28px; }
 .sa-page-section__group > :last-child { margin-bottom: 0; }
 .sa-page-section__group > p { margin: 0; }
 .sa-page-section__group > p + p { margin-top: var(--sa-space-1); }

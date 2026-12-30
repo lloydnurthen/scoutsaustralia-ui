@@ -35,6 +35,7 @@ const phone = { viewport: { value: "phone" } };
 
 export const Empty: Story = {};
 export const Chosen: Story = { args: { defaultValue: ["outdoor", "at-night"] } };
+export const Focus: Story = { args: { defaultValue: ["outdoor"] }, parameters: { pseudo: { focus: ["input"], focusVisible: ["input"] } } };
 export const Open: Story = { args: { defaultValue: ["outdoor"] }, play: type("wa"), parameters: { docs: { story: { height: "280px" } } } };
 export const NoMatch: Story = { play: type("xyz"), parameters: { docs: { story: { height: "200px" } } } };
 export const Error: Story = { args: { error: "Choose at least one tag." } };

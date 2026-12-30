@@ -76,6 +76,47 @@ export const AsAForm: Story = {
   },
   parameters: { docs: { story: { height: "360px" } } },
 };
+/** A search over a long list of choices, and how many each would show. */
+export const OpenWithSearchAndCounts: Story = {
+  args: {
+    search: undefined,
+    clearHref: undefined,
+    children: (
+      <FilterPill label="Section" count={2} defaultOpen onClear={() => {}}>
+        <SearchField compact label="Search Sections" placeholder="Search Sections" />
+        <ChoiceGroup
+          type="checkbox"
+          legend={<span className="sa-visually-hidden">Sections</span>}
+          name="section-counts"
+          defaultValue={["cubs", "scouts"]}
+          choices={[
+            { value: "joeys", label: "Joey Scouts", end: 12 },
+            { value: "cubs", label: "Cub Scouts", end: 31 },
+            { value: "scouts", label: "Scouts", end: 42 },
+            { value: "venturers", label: "Venturer Scouts", end: 18 },
+          ]}
+        />
+      </FilterPill>
+    ),
+  },
+  parameters: { docs: { story: { height: "420px" } } },
+};
+export const OneDisabled: Story = {
+  name: "With one disabled",
+  args: {
+    search: undefined,
+    clearHref: undefined,
+    children: (
+      <>
+        <FilterPill label="Section">{sections}</FilterPill>
+        <FilterPill label="Place" disabled>
+          {sections}
+        </FilterPill>
+      </>
+    ),
+  },
+};
 export const Hover: Story = { parameters: { pseudo: { hover: ["summary"] } } };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["summary"] } } };
+export const RowOnPhone: Story = { ...RowWithSearch, globals: phone };
 export const OnPhone: Story = { ...Open, globals: phone };

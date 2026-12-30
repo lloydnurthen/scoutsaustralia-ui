@@ -6,6 +6,8 @@ export interface SelectOption {
   value: string;
   label: string;
   disabled?: boolean;
+  /** A heading over this choice and the ones after it with the same words: "Youth". */
+  group?: string;
 }
 
 export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "children" | "multiple" | "size"> {
@@ -57,14 +59,35 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
             {placeholder}
           </option>
         ) : null}
-        {options.map((o) => (
-          <option key={o.value} value={o.value} disabled={o.disabled}>
-            {o.label}
-          </option>
-        ))}
+        {grouped(options).map(({ name, items }, i) =>
+          name ? (
+            <optgroup key={i} label={name}>
+              {items.map(choice)}
+            </optgroup>
+          ) : (
+            items.map(choice)
+          ),
+        )}
       </select>
       </span>
       {error ? <FieldError id={errorId}>{error}</FieldError> : hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
     </div>
   );
 });
+
+/** Choices next to each other with the same heading go under it together. */
+function grouped(options: SelectOption[]) {
+  const groups: { name?: string; items: SelectOption[] }[] = [];
+  for (const option of options) {
+    const last = groups[groups.length - 1];
+    if (last && last.name === option.group) last.items.push(option);
+    else groups.push({ name: option.group, items: [option] });
+  }
+  return groups;
+}
+
+const choice = (o: SelectOption) => (
+  <option key={o.value} value={o.value} disabled={o.disabled}>
+    {o.label}
+  </option>
+);

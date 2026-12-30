@@ -21,7 +21,7 @@ const withDropDown: TopBarItem[] = [
     label: "Roles",
     href: "#roles",
     pages: [
-      { key: "approvals", label: "Approvals", href: "#approvals" },
+      { key: "approvals", label: "Approvals", href: "#approvals", count: 4 },
       { key: "terms", label: "Terms", href: "#terms" },
       { key: "register", label: "Register", href: "#register" },
     ],

@@ -4,6 +4,7 @@ import type { IconProps } from "../../icons/icons";
 import { safeAction, safeHref } from "../../hooks/safeUrl";
 import { sectionName } from "../SectionBadge/SectionBadge";
 import type { Section } from "../SectionBadge/SectionBadge";
+import { IconChevronDown } from "../../icons/icons";
 import { Avatar, initialsFrom } from "../Avatar/Avatar";
 import { AppearanceChoice } from "./AppearanceChoice";
 
@@ -24,6 +25,8 @@ export interface AccountMenuProps {
   photoUrl?: string;
   /** Their Section: tints the circle, or puts a dot on the photo, and is named in the open menu. */
   section?: Section;
+  /** Shows the name on the button, for a page with room and few other things in its bar. */
+  showName?: boolean;
   /** The app's own links, such as "My subscribe link". */
   links?: AccountLink[];
   /** Sign out posts a form to this address. Never a plain link. */
@@ -50,7 +53,7 @@ export interface AccountMenuProps {
  * most, and on a phone fixed between the page edges just under the TopBar,
  * so it can't make the page scroll sideways.
  */
-export function AccountMenu({ name, email, photoUrl, section, links = [], signOutAction, defaultOpen, appearance = true }: AccountMenuProps) {
+export function AccountMenu({ name, email, photoUrl, section, showName = false, links = [], signOutAction, defaultOpen, appearance = true }: AccountMenuProps) {
   const details = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -80,9 +83,18 @@ export function AccountMenu({ name, email, photoUrl, section, links = [], signOu
 
   return (
     <details ref={details} className="sa-account-menu" open={defaultOpen || undefined}>
-      <summary className="sa-account-menu__button" aria-label={`Your account, ${name}, ${initialsFrom(name)}`}>
-        <Avatar name={name} photoUrl={photoUrl} section={section} size={36} decorative />
-      </summary>
+      {showName ? (
+        <summary className="sa-account-menu__button sa-account-menu__button--name">
+          <Avatar name={name} photoUrl={photoUrl} section={section} size={28} decorative />
+          <span className="sa-visually-hidden">Your account, </span>
+          {name}
+          <IconChevronDown className="sa-account-menu__chevron" size={18} />
+        </summary>
+      ) : (
+        <summary className="sa-account-menu__button" aria-label={`Your account, ${name}, ${initialsFrom(name)}`}>
+          <Avatar name={name} photoUrl={photoUrl} section={section} size={36} decorative />
+        </summary>
+      )}
       <div className="sa-account-menu__panel">
         <div className="sa-account-menu__head">
           <Avatar name={name} photoUrl={photoUrl} section={section} decorative />

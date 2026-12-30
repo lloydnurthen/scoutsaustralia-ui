@@ -9,6 +9,8 @@
 .sa-toasts__region { display: flex; flex-direction: column; align-items: center; gap: var(--sa-space-2); max-width: 100%; }
 .sa-toasts__region:empty { display: none; }
 .sa-toast { box-sizing: border-box; display: flex; align-items: center; gap: var(--sa-space-3); min-height: 52px; max-width: 100%; padding: var(--sa-space-1) var(--sa-space-1) var(--sa-space-1) 20px; border-radius: 26px; background: var(--sa-toast); color: var(--sa-on-toast); box-shadow: var(--sa-shadow-toast); pointer-events: auto; animation: sa-rise var(--sa-slow) var(--sa-glide); }
+/* Only words: the same space at both ends. */
+.sa-toast:not(:has(> :is(a, button))) { padding-right: 20px; }
 .sa-toast__icon { flex: none; }
 .sa-toast--success .sa-toast__icon { color: var(--sa-toast-ok); }
 .sa-toast--error .sa-toast__icon { color: var(--sa-toast-bad); }

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import type { ReactNode } from "react";
-import { IconChevronDown, IconSliders } from "../../icons/icons";
+import { IconChevronDown, IconFilter } from "../../icons/icons";
 import { safeAction, safeHref } from "../../hooks/safeUrl";
 
 export interface FiltersProps {
@@ -87,7 +87,7 @@ export function Filters({
       </h2>
       <details ref={ref} className="sa-filters__drop" open={defaultOpen || undefined}>
         <summary className="sa-button sa-button--secondary sa-filters__toggle">
-          <IconSliders size={20} />
+          <IconFilter size={20} />
           Filters
           {activeCount ? <span className="sa-filters__count">({activeCount} set)</span> : null}
           <IconChevronDown className="sa-filters__chevron" size={20} />

@@ -6,15 +6,15 @@ While the version starts with `0.`, a change to the middle number (`0.4.5` to `0
 
 ## 0.7.0
 
-The whole library now follows the [Shared component set](https://claude.ai/artifact/GMAWrjQVrjH7pvrdCBtQcW). Every part has a new look, 27 parts are new, and nothing an app imports was taken away. Apps stay on their current version until they're moved.
+The whole library now follows the [Shared component set](https://claude.ai/artifact/GMAWrjQVrjH7pvrdCBtQcW). Every part has a new look, 30 parts are new, and nothing an app imports was taken away. Apps stay on their current version until they're moved.
 
 ### Added
 
 - **Dates:** EventList, EventTime and TimeZoneField. YearGrid shows teams under teams, and each block can close.
-- **Forms:** PhoneField, NumberField, PasswordField, TagPicker and SearchBar.
-- **Lists:** ImageCard, FilterPills, ReorderList, ExpandableRow, History, Key and SelectionBar. Table columns can hold numbers and sort.
+- **Forms:** PhoneField, NumberField, PasswordField, TagPicker, SearchBar, FileRow and ChosenImage. TextField can count characters, checkboxes can be part ticked, and Select can group its choices.
+- **Lists:** ImageCard, FilterPills, ReorderList, ExpandableRow, History, Key, SelectionBar and ShowMore. Table columns can hold numbers and sort, and a table can be loading or empty.
 - **Pages:** PageFrame, PageSection, SectionLinks, SkipLink, FeatureBanner and AnnouncementBar.
-- **Small parts:** TextLink, Popover, GlossaryTerm, Tooltip, AvatarGroup and AddChip, and 20 more icons.
+- **Small parts:** TextLink, Popover, GlossaryTerm, Tooltip, AvatarGroup and AddChip, and 20 more icons. ActionMenu can group its items, tick the chosen one and turn one off. Tabs, filter pills and segmented switches can be turned off too.
 - **TopBar:** `tone="white"`, `placesSide`, and an app switcher that opens from the app's name.
 - **Colours:** each has a light value and a dark one in `tokens/tokens.json`, named for what it does, such as `--sa-surface` and `--sa-heading`. The older names still work.
 
@@ -26,6 +26,9 @@ The whole library now follows the [Shared component set](https://claude.ai/artif
 4. **If the app copies our HTML, copy it again** from each docs page's Markup section. These parts changed the most: TopBar, AccountMenu, AppSwitcher, Footer, YearGrid, NotificationList, NotificationSettings, FileUpload and MemberCard. These class names are gone: `sa-account-menu__title`, `sa-avatar--account`, `sa-appearance__title`, `sa-filters__count`, `sa-footer__text`, `sa-link-menu__title`, `sa-upload__box`, `sa-upload__button`, `sa-year__cards` and `sa-year__entry`.
 5. **Section colours** are `--sa-joey`, `--sa-cub`, `--sa-scout`, `--sa-venturer` and `--sa-rover`, in place of `--sa-section-joeys` and the others.
 6. **YearGrid** takes teams under a team as `rows` inside a row.
+7. **Toggle has no On and Off words beside it.** Take out `onLabel` and `offLabel`.
+8. **Pagination shows "Page 3 of 12" between Previous and Next.** Add `numbers` to keep a link for each page. For browsing a long list, use ShowMore.
+9. **An information Toast is words only,** with no icon or close button. Use the success, warning or error tone for the others.
 
 ## 0.5.0
 

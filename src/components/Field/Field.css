@@ -5,7 +5,7 @@
 .sa-box:has(> input:focus) { border-color: var(--sa-focus); outline: 3px solid var(--sa-halo); }
 .sa-box--error { border-color: var(--sa-error-line); }
 .sa-box--error:has(> input:focus) { border-color: var(--sa-error-line); outline-color: var(--sa-halo-error); }
-.sa-box--disabled { border-color: transparent; background: var(--sa-disabled); color: var(--sa-quiet); }
+.sa-box--disabled { border-color: var(--sa-line-off); background: var(--sa-disabled); color: var(--sa-quiet); }
 .sa-box__input { box-sizing: border-box; flex: 1; min-width: 0; height: calc(var(--sa-control-height) - 2px); margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: 400 var(--sa-text-base)/24px var(--sa-font-sans); }
 .sa-box .sa-box__input:is(:focus, :focus-visible) { outline: none; }
 .sa-box__input::placeholder { color: var(--sa-quiet); opacity: 1; }

@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "A switch for a setting that takes effect straight away, such as email alerts. The word On or Off sits beside it, so the state is never shown by colour alone. " +
+          "A switch for a setting that takes effect straight away, such as email alerts. The knob moves across when it's on, so the state is never shown by colour alone. " +
           "For a choice that's saved with a form, use a Checkbox instead.",
       },
     },

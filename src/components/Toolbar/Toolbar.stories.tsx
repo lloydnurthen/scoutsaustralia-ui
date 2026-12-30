@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { IconDownload } from "../../icons/icons";
+import { IconDownload, IconPlus } from "../../icons/icons";
 import { ButtonLink } from "../Button/Button";
+import { ChoiceGroup } from "../Choices/Choices";
+import { FilterPill, FilterPills } from "../FilterPills/FilterPills";
 import { Filters } from "../Filters/Filters";
 import { LinkMenu } from "../LinkMenu/LinkMenu";
 import { SegmentedSwitch } from "../SegmentedSwitch/SegmentedSwitch";
@@ -31,7 +33,7 @@ const download = (
 const filters = (
   <Filters label="Filter meetings">
     <Select label="Team" options={[{ value: "", label: "Every team" }, { value: "nt", label: "National Team" }]} />
-    <Select label="How you meet" options={[{ value: "", label: "Online or face to face" }, { value: "vir", label: "Online" }]} />
+    <Select label="Meeting type" options={[{ value: "", label: "Any type" }, { value: "vir", label: "Online" }]} />
   </Filters>
 );
 
@@ -44,7 +46,7 @@ const meta = {
       description: {
         component:
           "The controls between a page heading and its list: a view switch, the Filters button and a few actions, with 12px between every row and column. " +
-          "On a phone the switch is full width and the buttons share the next row at equal widths, two to a row. On a computer the switch sits on the left, " +
+          "On a phone the switch is full width and the buttons share the next row at equal widths, two to a row, Filters first. On a computer the switch sits on the left, " +
           "the actions on the right and the filter fields underneath. Put several downloads in one LinkMenu rather than a row of look-alike buttons. " +
           "Layout only, so it works with no page scripts.",
       },
@@ -67,6 +69,30 @@ export const DownloadOpenOnPhone: Story = {
     if (menu) menu.open = true;
   },
 };
+/** Filter pills beside the view, for two or three quick filters. */
+export const PillsAndActions: Story = {
+  args: {
+    views: years,
+    pills: (
+      <FilterPills label="Filter meetings">
+        <FilterPill label="Team">
+          <ChoiceGroup type="checkbox" legend="Team" name="team" choices={[{ value: "nt", label: "National Team" }, { value: "br", label: "Branch teams" }]} />
+        </FilterPill>
+        <FilterPill label="Meeting type">
+          <ChoiceGroup type="checkbox" legend="Meeting type" name="type" choices={[{ value: "vir", label: "Online" }, { value: "ftf", label: "In person" }]} />
+        </FilterPill>
+      </FilterPills>
+    ),
+    children: [
+      download,
+      <ButtonLink key="add" href="#add" variant="primary">
+        <IconPlus size={20} />
+        Add event
+      </ButtonLink>,
+    ],
+  },
+};
+export const PillsAndActionsOnPhone: Story = { ...PillsAndActions, globals: { viewport: { value: "phone" } } };
 export const ViewsOnly: Story = { args: { views: years } };
 export const ActionsOnly: Story = { args: { children: [download, <ButtonLink key="sub" href="#subscribe" variant="secondary">Subscribe</ButtonLink>] } };
 export const ActionsOnlyOnPhone: Story = { ...ActionsOnly, globals: { viewport: { value: "phone" } } };

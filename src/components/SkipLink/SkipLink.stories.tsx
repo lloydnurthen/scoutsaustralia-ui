@@ -29,3 +29,12 @@ export const Focused: Story = {
   ),
   parameters: { pseudo: { focus: [".sa-skip-link"], focusVisible: [".sa-skip-link"] } },
 };
+/** Over the navy bar, the ring is light so it still shows. */
+export const OverTheTopBar: Story = {
+  render: () => (
+    <div className="sa-topbar" style={{ position: "relative", minHeight: 88 }}>
+      <SkipLink />
+    </div>
+  ),
+  parameters: { pseudo: { focus: [".sa-skip-link"], focusVisible: [".sa-skip-link"] } },
+};

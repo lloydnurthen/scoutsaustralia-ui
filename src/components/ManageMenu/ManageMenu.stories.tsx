@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { IconCalendar, IconPeople, IconSettings } from "../../icons/icons";
 import { ManageMenu } from "./ManageMenu";
 import type { ManageSection } from "./ManageMenu";
 
@@ -75,6 +76,20 @@ export const SinglePageCurrent: Story = {
             areas: s.areas.map((a) => (a.links ? { ...a, links: a.links.map((l) => ({ ...l, current: false })) } : a)),
           },
     ),
+  },
+};
+export const WithIcons: Story = {
+  args: {
+    sections: [
+      {
+        label: "Wattle Creek Jamboree",
+        areas: [
+          { label: "Events", icon: IconCalendar, href: "#events" },
+          { label: "People", icon: IconPeople, links: [{ label: "Applications", href: "#applications", current: true, count: 24 }, { label: "Leaders", href: "#leaders" }] },
+          { label: "Settings", icon: IconSettings, href: "#settings" },
+        ],
+      },
+    ],
   },
 };
 export const Hover: Story = { parameters: { pseudo: { hover: ["a[href='#overview']"] } } };

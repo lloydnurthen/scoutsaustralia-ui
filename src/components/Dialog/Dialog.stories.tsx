@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { fn } from "storybook/test";
+import { Checkbox } from "../Choices/Choices";
 import { Button } from "../Button/Button";
 import { TextField } from "../TextField/TextField";
 import { Dialog } from "./Dialog";
@@ -58,6 +59,28 @@ export const ConfirmCancel: Story = {
 };
 
 export const OnPhone: Story = { ...ConfirmCancel, globals: { viewport: { value: "phone" } } };
+
+const filters = {
+  title: "Filters",
+  children: (
+    <>
+      <Checkbox name="free" label="Free events" defaultChecked />
+      <Checkbox name="weekends" label="Weekends" />
+      <Checkbox name="near" label="Near me" />
+    </>
+  ),
+  actions: (
+    <>
+      <Button variant="primary">Show 18 events</Button>
+      <Button variant="text">Clear</Button>
+    </>
+  ),
+};
+/** More room than a menu, without leaving the page. It comes from the right on a computer. */
+export const SidePanel: Story = { args: { placement: "side", ...filters } };
+/** The same panel on a phone is a sheet from the bottom. */
+export const Sheet: Story = { args: { placement: "side", ...filters }, globals: { viewport: { value: "phone" } } };
+export const ShortFormOnPhone: Story = { ...ShortForm, globals: { viewport: { value: "phone" } } };
 
 export const OpenAndClose: Story = {
   args: { open: false },

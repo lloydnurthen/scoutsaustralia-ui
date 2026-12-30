@@ -26,6 +26,7 @@
 .sa-icon-button--text:active { background: var(--sa-press); }
 .sa-icon-button--over { background: var(--sa-on-brand-navy); color: var(--sa-brand-navy); box-shadow: var(--sa-shadow-segment); }
 .sa-icon-button:disabled { background: var(--sa-disabled); border-color: transparent; color: var(--sa-off); cursor: not-allowed; scale: none; }
+.sa-icon-button[aria-busy="true"] { cursor: progress; }
 @media (prefers-reduced-motion: reduce) { .sa-icon-button:active { scale: none; } }
 
 /* SectionHeading: a heading with round icon buttons on the right. */

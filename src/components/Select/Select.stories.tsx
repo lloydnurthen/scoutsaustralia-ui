@@ -33,6 +33,18 @@ export const Chosen: Story = { args: { defaultValue: "venturer" } };
 export const WithHint: Story = { args: { hint: "The section you're in now, not the one you're moving to" } };
 export const Hover: Story = { parameters: { pseudo: { hover: true } } };
 export const Focus: Story = { parameters: { pseudo: { focus: ["select"], focusVisible: ["select"] } } };
+export const Grouped: Story = {
+  args: {
+    label: "Role",
+    defaultValue: "cubs",
+    options: [
+      { group: "Youth", value: "joeys", label: "Joey Scouts" },
+      { group: "Youth", value: "cubs", label: "Cub Scouts" },
+      { group: "Adults", value: "leaders", label: "Leaders" },
+      { group: "Adults", value: "helpers", label: "Helpers" },
+    ],
+  },
+};
 export const Error: Story = { name: "Error", args: { error: "Choose your section." } };
 export const Disabled: Story = { args: { disabled: true, defaultValue: "scout" } };
 export const LongOptionOnPhone: Story = {

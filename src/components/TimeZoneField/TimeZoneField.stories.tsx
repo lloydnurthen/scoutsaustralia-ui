@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fireEvent, waitFor } from "storybook/test";
 import { EventTime } from "./EventTime";
+import { Notice } from "../Notice/Notice";
 import { TimeZoneField } from "./TimeZoneField";
 
 const open =
@@ -44,6 +45,14 @@ const sydney = { place: "Sydney", zone: "Australia/Sydney" };
 const perth = { place: "Perth", zone: "Australia/Perth" };
 export const TimeInPerson: Story = { render: () => <EventTime date="2027-03-13" start="10:00" end="16:00" at={{ place: "Adelaide", zone: "Australia/Adelaide" }} /> };
 export const TimeOnline: Story = { render: () => <EventTime online date="2027-03-13" start="14:30" at={sydney} reader={perth} /> };
+/** A Notice beside the time when daylight saving starts or ends during the event. */
+export const WhenTheClocksChange: Story = {
+  render: () => (
+    <Notice tone="info" title="Clocks go back during this camp">
+      Daylight saving ends at 3:00 am on Sunday 4 April, so that night is an hour longer.
+    </Notice>
+  ),
+};
 /** The reader is in the same time zone, so one time is enough. */
 export const TimeOnlineSameZone: Story = { render: () => <EventTime online date="2027-03-13" start="14:30" at={sydney} reader={sydney} /> };
 export const TimeOnlineAnotherDay: Story = { render: () => <EventTime online date="2027-03-13" start="22:00" at={perth} reader={sydney} /> };

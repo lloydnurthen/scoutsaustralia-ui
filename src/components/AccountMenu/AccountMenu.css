@@ -8,6 +8,13 @@
 .sa-account-menu__button:hover,
 .sa-account-menu[open] > .sa-account-menu__button { background: var(--sa-hover); }
 
+/* With the name: an outline button. */
+.sa-account-menu__button--name { gap: var(--sa-space-2); width: auto; padding: 0 14px 0 6px; border: 1px solid var(--sa-line-control); border-radius: var(--sa-radius-pill); color: var(--sa-heading); font-size: var(--sa-text-control); font-weight: 600; line-height: 20px; white-space: nowrap; }
+.sa-account-menu__button--name:hover { border-color: var(--sa-heading); }
+.sa-account-menu__chevron { flex: none; transition: transform var(--sa-base) var(--sa-glide); }
+.sa-account-menu[open] .sa-account-menu__chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .sa-account-menu__chevron { transition: none; } }
+
 .sa-account-menu__panel { box-sizing: border-box; position: absolute; top: calc(100% + var(--sa-space-2)); right: 0; z-index: 40; width: 332px; max-width: calc(100vw - 2 * var(--sa-gutter)); padding: 12px 6px 6px; background: var(--sa-raised); border-radius: var(--sa-radius); box-shadow: var(--sa-shadow-pop); color: var(--sa-content); animation: sa-open var(--sa-base) var(--sa-glide); transform-origin: top right; }
 /* Phones: fixed between the page edges, just under the TopBar. */
 @media (max-width: 767.98px) {

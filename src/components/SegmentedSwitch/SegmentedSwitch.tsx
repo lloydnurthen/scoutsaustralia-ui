@@ -14,6 +14,8 @@ export interface SegmentedSwitchProps {
   options: SegmentedOption[];
   /** The key of the view you're on. */
   current: string;
+  /** Can't be used right now. The options stay in place as plain words. */
+  disabled?: boolean;
 }
 
 /**
@@ -31,13 +33,13 @@ export interface SegmentedSwitchProps {
  * </nav>
  * ```
  */
-export function SegmentedSwitch({ label, options, current }: SegmentedSwitchProps) {
+export function SegmentedSwitch({ label, options, current, disabled = false }: SegmentedSwitchProps) {
   return (
-    <nav className="sa-segmented" aria-label={label}>
+    <nav className={disabled ? "sa-segmented sa-segmented--disabled" : "sa-segmented"} aria-label={label}>
       <ul style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
         {options.map((option) => (
           <li key={option.key}>
-            <a href={option.href} aria-current={option.key === current ? "page" : undefined}>
+            <a href={disabled ? undefined : option.href} aria-disabled={disabled || undefined} role={disabled ? "link" : undefined} aria-current={option.key === current ? "page" : undefined}>
               {option.label}
             </a>
           </li>

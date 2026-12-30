@@ -35,10 +35,11 @@
 .sa-choice:hover .sa-choice__input:enabled { box-shadow: 0 0 0 5px var(--sa-tonal); }
 .sa-choice__text { display: flex; flex-direction: column; min-width: 0; }
 .sa-choice__hint { font-size: var(--sa-text-md); line-height: 20px; color: var(--sa-quiet); }
+.sa-choice__end { margin-left: auto; font-size: var(--sa-text-md); font-variant-numeric: tabular-nums; line-height: 24px; color: var(--sa-quiet); }
 .sa-choices--error .sa-choice__input:not(:checked) { border-color: var(--sa-error-line); }
 .sa-choice:has(.sa-choice__input:disabled) { color: var(--sa-quiet); cursor: not-allowed; }
-.sa-choice__input:disabled { background: var(--sa-disabled); cursor: not-allowed; }
-.sa-choice__input:disabled:checked { background: var(--sa-off); border-color: transparent; }
+.sa-choice__input:disabled { background: var(--sa-disabled); border-color: var(--sa-line-off-mark); cursor: not-allowed; }
+.sa-choice__input:disabled:checked { background: var(--sa-off-mark); border-color: var(--sa-off-mark); }
 
 /* Boxes: for choices that need a line of explanation. */
 .sa-choices--boxed .sa-choices__list { gap: var(--sa-space-2); margin-top: var(--sa-space-2); }

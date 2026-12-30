@@ -7,6 +7,6 @@
 .sa-reorder__handle { flex: none; }
 .sa-reorder__handle .sa-actions__icon-button { touch-action: none; cursor: grab; }
 .sa-reorder--moving .sa-reorder__row { transition: translate var(--sa-base) var(--sa-glide); }
-.sa-reorder--moving .sa-reorder__row--lifted { z-index: 4; border-color: transparent; box-shadow: var(--sa-shadow-lift); rotate: -1deg; transition: none; }
+.sa-reorder--moving .sa-reorder__row--lifted { z-index: 4; border-color: transparent; background: var(--sa-raised); box-shadow: var(--sa-shadow-lift); rotate: -1deg; transition: none; }
 .sa-reorder--moving .sa-actions__icon-button { cursor: grabbing; }
 .sa-reorder__slot { box-sizing: border-box; position: absolute; right: 0; left: 0; border: 1.5px dashed var(--sa-selected-line); border-radius: var(--sa-radius-menu); background: var(--sa-selected); }

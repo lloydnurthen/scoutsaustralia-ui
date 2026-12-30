@@ -25,4 +25,5 @@ export const HighestNumber: Story = { args: { defaultValue: 40 } };
 export const Error: Story = { args: { defaultValue: 48, error: "Enter a number from 1 to 40." } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Hover: Story = { parameters: { pseudo: { hover: [".sa-box"] } } };
+export const Focus: Story = { parameters: { pseudo: { focus: ["input"], focusVisible: ["input"] } } };
 export const ButtonKeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["button"] } } };

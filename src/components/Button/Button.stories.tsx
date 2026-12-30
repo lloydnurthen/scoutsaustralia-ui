@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
+import { IconChevronDown, IconDownload, IconPlus } from "../../icons/icons";
 import { Button, ButtonLink, ButtonRow } from "./Button";
 import type { ButtonVariant } from "./Button";
 
@@ -96,10 +97,37 @@ export const AllStates: Story = {
 
 export const Primary: Story = { args: { variant: "primary", children: "Submit application" } };
 export const Secondary: Story = { args: { variant: "secondary", children: "Save and finish later" } };
-export const Blue: Story = { args: { variant: "blue", children: "Sign in with passkey" } };
 export const Outline: Story = { args: { variant: "outline", children: "Add emergency contact" } };
 export const Text: Story = { args: { variant: "text", children: "Cancel" } };
 export const Danger: Story = { args: { variant: "danger", children: "Remove from team" } };
+
+/** Small is 36px to look at and 44px to press. Large matches a 52px field. */
+export const Sizes: Story = {
+  render: () => (
+    <ButtonRow>
+      <Button size="small">Small</Button>
+      <Button>Medium</Button>
+      <Button size="large" variant="primary">
+        Large
+      </Button>
+    </ButtonRow>
+  ),
+};
+export const WithAnIcon: Story = {
+  render: () => (
+    <ButtonRow>
+      <Button variant="primary">
+        <IconPlus size={20} />
+        Add event
+      </Button>
+      <Button>
+        <IconDownload size={20} />
+        Download
+        <IconChevronDown size={20} />
+      </Button>
+    </ButtonRow>
+  ),
+};
 
 export const Hover: Story = {
   args: { variant: "primary", children: "Submit application" },

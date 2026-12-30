@@ -43,6 +43,7 @@ export const Grid: Story = {
 };
 export const One: Story = { decorators: [narrow] };
 export const Hover: Story = { decorators: [narrow], parameters: { pseudo: { hover: [".sa-image-card"] } } };
+export const Pressed: Story = { ...Hover, parameters: { pseudo: { active: [".sa-image-card"] } } };
 export const KeyboardFocus: Story = { decorators: [narrow], parameters: { pseudo: { focusVisible: [".sa-image-card__name a"] } } };
 export const ToChoose: Story = { decorators: [narrow], args: { href: undefined, choice: { name: "walk", value: "ridge" } } };
 export const Chosen: Story = { decorators: [narrow], args: { href: undefined, choice: { name: "walk", value: "ridge", defaultChecked: true } } };

@@ -42,5 +42,21 @@ export const HandleMenu: Story = {
   },
   parameters: { docs: { story: { height: "260px" } } },
 };
+/** The row lifts, and a slot shows where it would land. */
+export const Dragging: Story = {
+  ...Default,
+  play: async ({ canvasElement }) => {
+    const handle = await waitFor(() => {
+      const el = canvasElement.querySelectorAll<HTMLElement>(".sa-reorder__handle")[1];
+      if (!el) throw new TypeError("The handles aren't there yet");
+      return el;
+    });
+    // A pretend pointer can't be captured, so leave that step out here.
+    handle.setPointerCapture = () => {};
+    const { top } = handle.getBoundingClientRect();
+    await fireEvent.pointerDown(handle, { button: 0, clientY: top });
+    await fireEvent.pointerMove(handle, { clientY: top + 16 });
+  },
+};
 export const CannotRemove: Story = {};
 export const OnPhone: Story = { ...Default, globals: phone };

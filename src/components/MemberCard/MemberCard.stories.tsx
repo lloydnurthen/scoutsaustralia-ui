@@ -49,6 +49,8 @@ export const WithStatusAndActions: Story = {
 };
 export const Linked: Story = { args: { href: "#jordan" } };
 export const LinkedHover: Story = { args: { href: "#jordan" }, parameters: { pseudo: { hover: [".sa-member"] } } };
+export const LinkedFocus: Story = { args: { href: "#jordan" }, parameters: { pseudo: { focusVisible: ["a"] } } };
+export const WithAPhoto: Story = { args: { photo: "sample-photo.svg" } };
 export const LongNames: Story = {
   args: {
     name: "Alexandra Okafor-Whitlock-Montgomery",

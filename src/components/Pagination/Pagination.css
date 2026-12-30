@@ -1,4 +1,4 @@
-/* Pagination: Previous, where you are, and Next. Numbers from 768px. */
+/* Pagination: Previous, where you are, and Next. Page numbers from 768px, if asked for. */
 .sa-pages { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sa-space-2); font-family: var(--sa-font-sans); }
 .sa-pages__step,
 .sa-pages__num {
@@ -28,6 +28,9 @@
 .sa-pages__list { display: none; margin: 0; padding: 0; list-style: none; gap: var(--sa-space-1); align-items: center; }
 .sa-pages__gap { min-width: var(--sa-space-6); text-align: center; color: var(--sa-quiet); }
 @media (min-width: 768px) {
-  .sa-pages__where { display: none; }
+  .sa-pages--numbers .sa-pages__where { display: none; }
   .sa-pages__list { display: flex; }
 }
+/* ShowMore: a count over one button, in the middle. */
+.sa-show-more { display: grid; justify-items: center; gap: var(--sa-space-4); font-family: var(--sa-font-sans); }
+.sa-show-more__count { margin: 0; color: var(--sa-quiet); font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; }

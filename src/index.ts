@@ -22,8 +22,8 @@ export type { ToggleProps } from "./components/Toggle/Toggle";
 export { DateField } from "./components/DateField/DateField";
 export type { DateFieldProps } from "./components/DateField/DateField";
 export { parseDate, formatDate } from "./components/DateField/dates";
-export { FileUpload } from "./components/FileUpload/FileUpload";
-export type { FileUploadProps } from "./components/FileUpload/FileUpload";
+export { ChosenImage, FileRow, FileUpload } from "./components/FileUpload/FileUpload";
+export type { ChosenImageProps, FileRowProps, FileUploadProps } from "./components/FileUpload/FileUpload";
 export { Form, FormSection, ErrorSummary } from "./components/Form/Form";
 export type { ErrorSummaryProps, FormError } from "./components/Form/Form";
 export {
@@ -133,8 +133,8 @@ export { PersonChip, PersonChipList, AddChip } from "./components/PersonChip/Per
 export type { PersonChipProps, PersonChipListProps, AddChipProps } from "./components/PersonChip/PersonChip";
 export { Filters } from "./components/Filters/Filters";
 export type { FiltersProps } from "./components/Filters/Filters";
-export { Pagination } from "./components/Pagination/Pagination";
-export type { PaginationProps } from "./components/Pagination/Pagination";
+export { Pagination, ShowMore } from "./components/Pagination/Pagination";
+export type { PaginationProps, ShowMoreProps } from "./components/Pagination/Pagination";
 export { Tabs } from "./components/Tabs/Tabs";
 export type { TabsProps, TabItem } from "./components/Tabs/Tabs";
 export { Card, CardGrid } from "./components/Card/Card";

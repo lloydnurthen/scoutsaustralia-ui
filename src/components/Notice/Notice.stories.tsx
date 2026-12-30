@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Button } from "../Button/Button";
 import { Notice } from "./Notice";
 
 const meta = {
@@ -11,14 +12,14 @@ const meta = {
         component:
           "A soft coloured box that says what happened, with an icon and a bold first line. " +
           "Use **success** when something worked, **error** when something needs fixing (put it at the top of the form and move focus to it), " +
-          "**warning** for something to watch out for and **info** for neutral help. " +
+          "**warning** for something to watch out for, **info** for help, and **neutral** for a plain fact that needs no colour. " +
           "The words always say what happened, so colour and the icon are never the only signal. " +
-          "Screen readers hear the tone word first (Success, Error, Warning or Information).",
+          "Screen readers hear the tone word first (Success, Error, Warning, Information or Note).",
       },
     },
   },
   argTypes: {
-    tone: { control: "inline-radio", options: ["success", "error", "warning", "info"] },
+    tone: { control: "inline-radio", options: ["success", "error", "warning", "info", "neutral"] },
     title: { control: "text" },
     children: { control: "text" },
   },
@@ -61,7 +62,28 @@ export const Info: Story = {
   },
 };
 
-/** All four tones together, so they can be compared side by side. */
+/** One plain line, for a fact that needs no colour. */
+export const Neutral: Story = {
+  args: { tone: "neutral", children: "Applications close on 5 March 2027." },
+};
+
+/** One button, for the one thing to do about it. */
+export const WithAction: Story = {
+  args: {
+    tone: "info",
+    title: "A newer version is ready",
+    children: (
+      <>
+        <p>Your draft is based on the older one.</p>
+        <p>
+          <Button variant="primary" size="small">Update my draft</Button>
+        </p>
+      </>
+    ),
+  },
+};
+
+/** All five tones together, so they can be compared side by side. */
 export const AllTones: Story = {
   render: () => (
     <div className="sb-stack">
@@ -73,6 +95,7 @@ export const AllTones: Story = {
         It expires within six months of the event.
       </Notice>
       <Notice tone="info" title="You're viewing as Riley Tan">You can't change anything on this page.</Notice>
+      <Notice tone="neutral">Applications close on 5 March 2027.</Notice>
     </div>
   ),
 };

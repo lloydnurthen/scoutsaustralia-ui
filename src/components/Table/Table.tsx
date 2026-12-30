@@ -1,6 +1,7 @@
 import { useId } from "react";
 import type { ReactNode } from "react";
 import { IconChevronDown, IconChevronUp } from "../../icons/icons";
+import { Skeleton } from "../Skeleton/Skeleton";
 import { safeHref } from "../../hooks/safeUrl";
 
 export interface TableColumn<Row> {
@@ -37,6 +38,10 @@ export interface TableProps<Row> {
   stackOnPhone?: boolean;
   /** Marks the row people have open or selected. */
   isCurrent?: (row: Row) => boolean;
+  /** Shows grey placeholder rows under the headings while the rows load. */
+  loading?: boolean;
+  /** An EmptyState, shown in the box in place of the table when there are no rows. */
+  empty?: ReactNode;
   className?: string;
 }
 
@@ -52,10 +57,23 @@ export function Table<Row extends Record<string, unknown>>({
   rowKey,
   stackOnPhone = true,
   isCurrent,
+  loading = false,
+  empty,
   className,
 }: TableProps<Row>) {
   const captionId = `sa-table-${useId()}`;
   const value = (row: Row, col: TableColumn<Row>): ReactNode => (col.cell ? col.cell(row) : (row[col.key] as ReactNode));
+
+  if (empty && !loading && rows.length === 0) {
+    return (
+      <section className={["sa-table-box", className].filter(Boolean).join(" ")} aria-labelledby={captionId}>
+        <p className="sa-visually-hidden" id={captionId}>
+          {caption}
+        </p>
+        {empty}
+      </section>
+    );
+  }
 
   return (
     // The box can scroll sideways, so it takes keyboard focus and is named by
@@ -64,8 +82,14 @@ export function Table<Row extends Record<string, unknown>>({
       className={["sa-table-box", stackOnPhone && "sa-table-box--stack", className].filter(Boolean).join(" ")}
       role="region"
       aria-labelledby={captionId}
+      aria-busy={loading || undefined}
       tabIndex={0}
     >
+      {loading ? (
+        <p className="sa-visually-hidden" role="status">
+          Loading
+        </p>
+      ) : null}
       <table className="sa-table">
         <caption id={captionId}>{caption}</caption>
         <thead>
@@ -78,7 +102,18 @@ export function Table<Row extends Record<string, unknown>>({
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
+          {loading
+            ? [0, 1, 2].map((n) => (
+                <tr key={n} className="sa-table__waiting" aria-hidden="true">
+                  {columns.map((col, i) => (
+                    <td key={col.key}>
+                      <Skeleton width={i === 0 ? "70%" : "50%"} />
+                    </td>
+                  ))}
+                </tr>
+              ))
+            : null}
+          {(loading ? [] : rows).map((row) => (
             <tr key={rowKey(row)} className={isCurrent?.(row) ? "sa-table__row--current" : undefined} aria-current={isCurrent?.(row) ? "true" : undefined}>
               {columns.map((col, i) =>
                 i === 0 ? (

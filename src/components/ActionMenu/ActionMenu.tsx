@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { ComponentType, KeyboardEvent, ReactNode } from "react";
-import { IconChevronDown, IconMore } from "../../icons/icons";
+import { IconChevronDown, IconMore, IconTick } from "../../icons/icons";
 import type { IconProps } from "../../icons/icons";
 
 export interface ActionMenuItem {
@@ -11,6 +11,14 @@ export interface ActionMenuItem {
   onSelect: () => void;
   /** Something that removes or can't be undone: shown in red. */
   danger?: boolean;
+  /** For a menu that picks one thing, such as a sort order: true shows a tick. Give every item in the group true or false. */
+  chosen?: boolean;
+  /** Can't be used right now. It stays in the list so the menu doesn't change shape. */
+  disabled?: boolean;
+  /** Shown at the end of the row, such as a count. */
+  end?: ReactNode;
+  /** A heading over this item and the ones after it with the same words: "Sort by". */
+  group?: string;
 }
 
 export interface ActionMenuProps {
@@ -41,7 +49,7 @@ export function ActionMenu({ label, items, iconOnly, icon: Icon = IconMore, alig
   const root = useRef<HTMLDivElement>(null);
   const firstFocus = useRef<"first" | "last">("first");
 
-  const itemEls = () => [...(menu.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
+  const itemEls = () => [...(menu.current?.querySelectorAll<HTMLElement>('[role^="menuitem"]') ?? [])];
 
   useEffect(() => {
     if (!open) return;
@@ -90,6 +98,37 @@ export function ActionMenu({ label, items, iconOnly, icon: Icon = IconMore, alig
     } else if (e.key === "Tab") close(false);
   };
 
+  // Items next to each other with the same heading go under it together.
+  const groups: { name?: string; items: ActionMenuItem[] }[] = [];
+  for (const item of items) {
+    const last = groups[groups.length - 1];
+    if (last && last.name === item.group) last.items.push(item);
+    else groups.push({ name: item.group, items: [item] });
+  }
+
+  const row = (item: ActionMenuItem) => (
+    <li key={item.label} role="none">
+      <button
+        type="button"
+        role={item.chosen === undefined ? "menuitem" : "menuitemradio"}
+        aria-checked={item.chosen}
+        aria-disabled={item.disabled || undefined}
+        tabIndex={-1}
+        className={["sa-actions__item", item.danger && "sa-actions__item--danger"].filter(Boolean).join(" ")}
+        onClick={() => {
+          if (item.disabled) return;
+          close();
+          item.onSelect();
+        }}
+      >
+        {item.icon ? <item.icon size={20} /> : null}
+        {item.label}
+        {item.end !== undefined ? <span className="sa-actions__end">{item.end}</span> : null}
+        {item.chosen ? <IconTick className="sa-actions__tick" size={18} /> : null}
+      </button>
+    </li>
+  );
+
   return (
     <div ref={root} className={`sa-actions sa-actions--${align}`}>
       <button
@@ -121,23 +160,20 @@ export function ActionMenu({ label, items, iconOnly, icon: Icon = IconMore, alig
       </button>
       {open ? (
         <ul ref={menu} id={`${id}-menu`} role="menu" aria-labelledby={`${id}-button`} className="sa-actions__menu" onKeyDown={onMenuKey}>
-          {items.map((item) => (
-            <li key={item.label} role="none">
-              <button
-                type="button"
-                role="menuitem"
-                tabIndex={-1}
-                className={["sa-actions__item", item.danger && "sa-actions__item--danger"].filter(Boolean).join(" ")}
-                onClick={() => {
-                  close();
-                  item.onSelect();
-                }}
-              >
-                {item.icon ? <item.icon size={20} /> : null}
-                {item.label}
-              </button>
-            </li>
-          ))}
+          {groups.map(({ name, items: rows }, i) =>
+            name ? (
+              <li key={name} role="none">
+                <p className="sa-actions__head" id={`${id}-group-${i}`}>
+                  {name}
+                </p>
+                <ul role="group" aria-labelledby={`${id}-group-${i}`} className="sa-actions__group">
+                  {rows.map(row)}
+                </ul>
+              </li>
+            ) : (
+              rows.map(row)
+            ),
+          )}
         </ul>
       ) : null}
     </div>

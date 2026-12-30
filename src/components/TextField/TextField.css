@@ -24,7 +24,11 @@
 .sa-field__input:focus, .sa-field__input:focus-visible { border-color: var(--sa-focus); outline: 3px solid var(--sa-halo); outline-offset: 0; }
 .sa-field__input[aria-invalid="true"] { border-color: var(--sa-error-line); }
 .sa-field__input[aria-invalid="true"]:focus { outline-color: var(--sa-halo-error); }
-.sa-field__input:disabled { background: var(--sa-disabled); border-color: transparent; color: var(--sa-quiet); -webkit-text-fill-color: currentColor; opacity: 1; cursor: not-allowed; }
+.sa-field__input:disabled { background: var(--sa-disabled); border-color: var(--sa-line-off); color: var(--sa-quiet); -webkit-text-fill-color: currentColor; opacity: 1; cursor: not-allowed; }
+
+/* A count at the end of the line under a box with a limit: "36 of 200". */
+.sa-field__foot { display: flex; align-items: flex-start; gap: 6px; }
+.sa-field__count { flex: none; margin: 0 0 0 auto; font-size: var(--sa-text-md); font-variant-numeric: tabular-nums; line-height: 20px; white-space: nowrap; color: var(--sa-quiet); }
 
 .sa-field__error { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; color: var(--sa-error); }
 .sa-field__error-icon { flex: none; margin-top: 1px; }

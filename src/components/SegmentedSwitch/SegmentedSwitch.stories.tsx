@@ -54,4 +54,5 @@ export const FourOptions: Story = {
 };
 export const Hover: Story = { parameters: { pseudo: { hover: ["a[href='?view=past']"] } } };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["a[href='?view=past']"] } } };
+export const Disabled: Story = { args: { disabled: true } };
 export const OnPhone: Story = { ...FourOptions, globals: { viewport: { value: "phone" } } };

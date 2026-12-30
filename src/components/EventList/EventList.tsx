@@ -33,6 +33,8 @@ export interface EventListProps {
   noun?: [one: string, many: string];
   /** Which heading level the months use. Defaults to 2. */
   level?: 2 | 3 | 4;
+  /** An EmptyState, shown in place of the list when there are no events. */
+  empty?: ReactNode;
   /** Names the list when there are no month headings: "Coming up". */
   label?: string;
 }
@@ -60,8 +62,9 @@ const short = (d: Day) => MONTHS[d.month - 1]!.slice(0, 3);
  * Give the ids from `monthId` to SectionLinks for a row of months above it.
  * Plain links and headings, so it works with no page scripts.
  */
-export function EventList({ events, groupBy = "month", noun = ["event", "events"], level = 2, label }: EventListProps) {
+export function EventList({ events, groupBy = "month", noun = ["event", "events"], level = 2, label, empty }: EventListProps) {
   const sorted = [...events].sort((a, b) => a.start.localeCompare(b.start) || (a.end ?? a.start).localeCompare(b.end ?? b.start));
+  if (empty && !sorted.length) return <div className="sa-events__none">{empty}</div>;
   if (groupBy === "none") {
     return (
       <div className="sa-events">

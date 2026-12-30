@@ -66,6 +66,41 @@ export const DisabledChoice: Story = {
   },
 };
 
+export const DisabledTicked: Story = {
+  name: "Disabled, ticked",
+  render: () => (
+    <div>
+      <Checkbox name="reminders" label="Event reminders" hint="Always on for leaders" defaultChecked disabled />
+      <Checkbox name="news" label="Weekly news" disabled />
+    </div>
+  ),
+};
+
+/** Boxes, for choices that need a line of explanation. */
+export const Boxed: Story = {
+  args: {
+    boxed: true,
+    choices: [
+      { value: "self", label: "Members apply themselves", hint: "Best for most events" },
+      { value: "parent", label: "A parent applies for them", hint: "For Joey Scouts and Cub Scouts" },
+      { value: "team", label: "The event team adds them", hint: "Nobody else sees the form" },
+    ],
+  },
+};
+
+/** One box that stands for several others shows a dash when only some are ticked. */
+export const SomeChosen: Story = {
+  render: () => (
+    <div>
+      <Checkbox name="all" label="Every Section" mixed />
+      <div style={{ paddingLeft: 32 }}>
+        <Checkbox name="cubs" label="Cub Scouts" defaultChecked />
+        <Checkbox name="scouts" label="Scouts" />
+      </div>
+    </div>
+  ),
+};
+
 export const SingleCheckbox: Story = {
   render: () => <Checkbox name="agree" label="I've read the code of conduct" hint="You'll find it in the event handbook" />,
 };

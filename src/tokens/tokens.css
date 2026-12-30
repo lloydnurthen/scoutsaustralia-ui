@@ -16,6 +16,9 @@
   --sa-line-control: #aebac6;
   --sa-line-field: #8492a0;
   --sa-line-tab: #c6cfd9;
+  --sa-line-off: #d5dce5;
+  --sa-line-off-mark: #c6cfd9;
+  --sa-off-mark: #aebac6;
   --sa-primary: #28265c;
   --sa-primary-hover: #3d5c93;
   --sa-primary-press: #1b1a42;
@@ -51,6 +54,8 @@
   --sa-neutral-text: #33444f;
   --sa-segment: #ffffff;
   --sa-on-segment: #28265c;
+  --sa-segment-off: #ffffff99;
+  --sa-on-segment-off: #51616f;
   --sa-done: #0b5e38;
   --sa-on-done: #ffffff;
   --sa-skeleton: #e3e8ee;
@@ -121,6 +126,9 @@
   --sa-line-control: #ffffffb3;
   --sa-line-field: #ffffffb3;
   --sa-line-tab: #c6cfd9;
+  --sa-line-off: #28265c00;
+  --sa-line-off-mark: #ffffff47;
+  --sa-off-mark: #ffffff9e;
   --sa-primary: #ffffff;
   --sa-primary-hover: #e4ecf7;
   --sa-primary-press: #d3e0f2;
@@ -156,6 +164,8 @@
   --sa-neutral-text: #ffffff;
   --sa-segment: #ffffff;
   --sa-on-segment: #28265c;
+  --sa-segment-off: #ffffff99;
+  --sa-on-segment-off: #28265c;
   --sa-done: #6fdca4;
   --sa-on-done: #1b1a42;
   --sa-skeleton: #ffffff2e;
@@ -227,6 +237,9 @@
   --sa-line-control: #ffffffb3;
   --sa-line-field: #ffffffb3;
   --sa-line-tab: #c6cfd9;
+  --sa-line-off: #28265c00;
+  --sa-line-off-mark: #ffffff47;
+  --sa-off-mark: #ffffff9e;
   --sa-primary: #ffffff;
   --sa-primary-hover: #e4ecf7;
   --sa-primary-press: #d3e0f2;
@@ -262,6 +275,8 @@
   --sa-neutral-text: #ffffff;
   --sa-segment: #ffffff;
   --sa-on-segment: #28265c;
+  --sa-segment-off: #ffffff99;
+  --sa-on-segment-off: #28265c;
   --sa-done: #6fdca4;
   --sa-on-done: #1b1a42;
   --sa-skeleton: #ffffff2e;
@@ -335,6 +350,9 @@
     --sa-line-control: #ffffffb3;
     --sa-line-field: #ffffffb3;
     --sa-line-tab: #c6cfd9;
+    --sa-line-off: #28265c00;
+    --sa-line-off-mark: #ffffff47;
+    --sa-off-mark: #ffffff9e;
     --sa-primary: #ffffff;
     --sa-primary-hover: #e4ecf7;
     --sa-primary-press: #d3e0f2;
@@ -370,6 +388,8 @@
     --sa-neutral-text: #ffffff;
     --sa-segment: #ffffff;
     --sa-on-segment: #28265c;
+    --sa-segment-off: #ffffff99;
+    --sa-on-segment-off: #28265c;
     --sa-done: #6fdca4;
     --sa-on-done: #1b1a42;
     --sa-skeleton: #ffffff2e;
@@ -450,6 +470,7 @@
   --sa-max: 75rem;
   --sa-header-height: 88px;
   --sa-text-xs: 12px;
+  --sa-text-caption: 13px;
   --sa-text-sm: 14px;
   --sa-text-md: 14px;
   --sa-text-control: 15px;

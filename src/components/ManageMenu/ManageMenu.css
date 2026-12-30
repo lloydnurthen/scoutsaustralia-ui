@@ -18,5 +18,5 @@
 .sa-manage__toggle[aria-expanded="true"] .sa-manage__arrow { transform: rotate(180deg); }
 .sa-manage__tick { flex: none; color: var(--sa-success-text); }
 .sa-manage__count { box-sizing: border-box; flex: none; min-width: 22px; padding: 0 6px; border-radius: var(--sa-radius-pill); background: var(--sa-selected); color: var(--sa-on-tonal); font-size: var(--sa-text-md); font-weight: 600; line-height: 22px; text-align: center; }
-.sa-manage__row[aria-current="page"] .sa-manage__count { background: var(--sa-raised); }
+.sa-manage__row[aria-current="page"] .sa-manage__count { background: none; }
 @media (prefers-reduced-motion: reduce) { .sa-manage__arrow { transition: none; } }

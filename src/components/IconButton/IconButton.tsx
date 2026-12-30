@@ -1,4 +1,5 @@
 import type { ComponentType, MouseEventHandler } from "react";
+import { IconSpinner } from "../../icons/icons";
 import type { IconProps } from "../../icons/icons";
 import { safeHref } from "../../hooks/safeUrl";
 
@@ -12,6 +13,8 @@ export interface IconButtonProps {
   /** Defaults to secondary, the soft blue. text has no fill until hovered. over sits on a photo. */
   variant?: "secondary" | "outline" | "text" | "over";
   disabled?: boolean;
+  /** Shows the spinner and ignores presses. Change the label to say what's happening: "Saving". */
+  loading?: boolean;
   /** Leaves out the browser's own tooltip, for a button inside Tooltip. */
   noTitle?: boolean;
 }
@@ -28,7 +31,7 @@ export interface IconButtonProps {
  * </a>
  * ```
  */
-export function IconButton({ label, icon: Icon, href, onClick, variant = "secondary", disabled, noTitle }: IconButtonProps) {
+export function IconButton({ label, icon: Icon, href, onClick, variant = "secondary", disabled, loading, noTitle }: IconButtonProps) {
   const className = `sa-icon-button sa-icon-button--${variant}`;
   if (href) {
     return (
@@ -38,8 +41,8 @@ export function IconButton({ label, icon: Icon, href, onClick, variant = "second
     );
   }
   return (
-    <button type="button" className={className} aria-label={label} title={noTitle ? undefined : label} onClick={onClick} disabled={disabled}>
-      <Icon size={20} />
+    <button type="button" className={className} aria-label={label} title={noTitle ? undefined : label} onClick={loading ? undefined : onClick} disabled={disabled} aria-disabled={loading || undefined} aria-busy={loading || undefined}>
+      {loading ? <IconSpinner className="sa-button__spinner" size={20} /> : <Icon size={20} />}
     </button>
   );
 }

@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { IconCalendar } from "../../icons/icons";
+import { EmptyState } from "../EmptyState/EmptyState";
 import { SectionLinks } from "../SectionLinks/SectionLinks";
 import type { EventItem } from "./EventList";
 import { EventList, monthId } from "./EventList";
@@ -58,5 +60,15 @@ export const WithMonthLinks: Story = {
       <EventList {...args} />
     </div>
   ),
+};
+export const NothingToShow: Story = {
+  args: {
+    events: [],
+    empty: (
+      <EmptyState icon={IconCalendar} heading="No events match">
+        Try another month, or clear the filters.
+      </EmptyState>
+    ),
+  },
 };
 export const OnPhone: Story = { globals: phone };

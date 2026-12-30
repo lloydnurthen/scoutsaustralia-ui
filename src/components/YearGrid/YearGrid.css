@@ -52,9 +52,9 @@ a.sa-year__day:hover { box-shadow: inset 0 0 0 1px currentColor; }
 .sa-year--folds .sa-year__cell { padding-left: calc(44px + var(--sa-year-depth, 0) * 20px); }
 .sa-year__code { display: block; color: var(--sa-quiet); font-size: var(--sa-text-sm); font-weight: 400; line-height: 18px; }
 .sa-year__name a,
-.sa-year__team a { color: inherit; text-decoration: none; }
+.sa-year__team-name a { color: inherit; text-decoration: none; }
 .sa-year__name a:hover,
-.sa-year__team a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sa-year__team-name a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .sa-year__grid .sa-year__day { padding: 0 var(--sa-space-1); }
 .sa-year__day + .sa-year__day { margin-top: 6px; }
 /* A heading over several blocks. */

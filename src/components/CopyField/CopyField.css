@@ -1,5 +1,6 @@
 /* CopyField: a read-only link with Copy (React) and an optional action. */
 .sa-copy__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sa-space-2); }
-.sa-field__input.sa-copy__input { flex: 1 1 14rem; width: auto; text-overflow: ellipsis; }
-.sa-copy__button { flex: 1 1 auto; }
-@media (min-width: 480px) { .sa-copy__button { flex: none; } }
+.sa-field__input.sa-copy__input { flex: 1 1 8rem; width: auto; text-overflow: ellipsis; }
+.sa-copy__button { flex: none; }
+/* On a phone, two buttons sit side by side under the link. */
+@media (max-width: 479.98px) { .sa-copy__row:has(.sa-copy__button + .sa-copy__button) .sa-copy__input { flex-basis: 100%; } }

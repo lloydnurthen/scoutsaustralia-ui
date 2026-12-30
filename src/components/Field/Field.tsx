@@ -21,6 +21,23 @@ export function FieldHint({ id, children }: { id?: string; children: ReactNode }
   );
 }
 
+/**
+ * The line under a box: the error or the help, then how much of a limit is
+ * used, such as "36 of 200", at the end of the same line.
+ */
+export function FieldFoot({ hint, hintId, error, errorId, count }: { hint?: ReactNode; hintId?: string; error?: ReactNode; errorId?: string; count?: { id: string; used: number; limit: number } }) {
+  const line = error ? <FieldError id={errorId}>{error}</FieldError> : hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null;
+  if (!count) return line;
+  return (
+    <div className="sa-field__foot">
+      {line}
+      <p className="sa-field__count" id={count.id}>
+        {count.used} of {count.limit} <span className="sa-visually-hidden">characters</span>
+      </p>
+    </div>
+  );
+}
+
 /** The red line under a field: an icon, then what to fix in plain words. */
 export function FieldError({ id, children }: { id?: string; children: ReactNode }) {
   return (

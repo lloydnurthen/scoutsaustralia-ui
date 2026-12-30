@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { IconPin } from "../../icons/icons";
 import { TextField } from "./TextField";
 
 const meta = {
@@ -25,6 +26,10 @@ export const Rest: Story = {};
 export const Hover: Story = { parameters: { pseudo: { hover: true } } };
 export const Focus: Story = { parameters: { pseudo: { focus: ["input"], focusVisible: ["input"] } } };
 export const Filled: Story = { args: { defaultValue: "Jordan" } };
+
+export const Optional: Story = { args: { label: "Nickname", optional: true, hint: undefined } };
+export const WithLimit: Story = { name: "With a limit", args: { label: "Short title", hint: "Shown on the card", maxLength: 60, showCount: true, defaultValue: "Autumn camp" } };
+export const WithIcon: Story = { name: "With an icon", args: { label: "Place", hint: undefined, icon: IconPin, placeholder: "Suburb or postcode" } };
 
 export const Error: Story = {
   name: "Error",

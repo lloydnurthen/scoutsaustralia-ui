@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
+import { IconFilter } from "../../icons/icons";
 import { SearchField } from "./SearchField";
 
 const meta = {
@@ -29,6 +31,13 @@ export const Hover: Story = { parameters: { pseudo: { hover: true } } };
 export const Focus: Story = { parameters: { pseudo: { focus: ["input"], focusVisible: ["input"] } } };
 export const Error: Story = { name: "Error", args: { error: "Choose a formation from the list." } };
 export const Disabled: Story = { args: { disabled: true, placeholder: "Choose your Branch first" } };
+const small = { compact: true, label: "Search events", placeholder: "Search events" };
+export const Compact: Story = { args: small };
+export const CompactHover: Story = { args: small, parameters: { pseudo: { hover: ["input"] } } };
+export const CompactFocus: Story = { args: small, parameters: { pseudo: { focus: ["input"], focusVisible: ["input"] } } };
+export const CompactFilled: Story = { name: "Compact, filled", args: { ...small, defaultValue: "camp" } };
+export const CompactDisabled: Story = { args: { ...small, disabled: true } };
+export const CompactWithAction: Story = { name: "Compact, with an action", args: { ...small, action: { label: "Filters", icon: IconFilter, onClick: fn() } } };
 export const OnPhone: Story = {
   globals: { viewport: { value: "phone" } },
   args: { defaultValue: "1st Brownsea Island Sea Scout Group and Venturer Unit" },

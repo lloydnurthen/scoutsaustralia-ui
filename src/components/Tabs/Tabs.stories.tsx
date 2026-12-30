@@ -32,4 +32,5 @@ export const Default: Story = {};
 export const SecondOpen: Story = { args: { defaultTab: "leaders" } };
 export const Hover: Story = { parameters: { pseudo: { hover: ["#storybook-root [role='tab']:nth-child(3)"] } } };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["[role='tab'][aria-selected='true']"] } } };
+export const OneDisabled: Story = { name: "With one disabled", args: { tabs: tabs.map((t) => (t.id === "payments" ? { ...t, disabled: true } : t)) } };
 export const OnPhone: Story = { globals: { viewport: { value: "phone" } } };

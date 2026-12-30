@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { IconPeople } from "../../icons/icons";
+import { EmptyState } from "../EmptyState/EmptyState";
 import { Table } from "./Table";
 import type { TableColumn } from "./Table";
 
@@ -47,6 +49,31 @@ export const Default: Story = { render: () => jamboree };
 export const OnPhone: Story = {
   globals: { viewport: { value: "phone" } },
   render: () => jamboree,
+};
+
+export const RowHoverAndSelected: Story = {
+  parameters: { pseudo: { hover: ["tbody tr:nth-child(1)"] } },
+  render: () => <Table caption="Applications for the Australian Jamboree 2028" columns={columns} rows={rows} rowKey={(r) => r.id} isCurrent={(r) => r.id === "2"} />,
+};
+export const LoadingRows: Story = {
+  name: "Loading",
+  render: () => <Table caption="Applications for the Australian Jamboree 2028" columns={columns} rows={[]} rowKey={(r) => r.id} loading />,
+};
+export const NoRows: Story = {
+  name: "Empty",
+  render: () => (
+    <Table
+      caption="Applications for the Australian Jamboree 2028"
+      columns={columns}
+      rows={[]}
+      rowKey={(r) => r.id}
+      empty={
+        <EmptyState icon={IconPeople} heading="No applications yet">
+          They appear here as people apply.
+        </EmptyState>
+      }
+    />
+  ),
 };
 
 type Leader = { id: string; name: string; role: string };

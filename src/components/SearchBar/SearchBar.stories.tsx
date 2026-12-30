@@ -35,6 +35,16 @@ const phone = { viewport: { value: "phone" } };
 export const OnThePage: Story = {};
 export const Filled: Story = { args: { defaultValue: "logo", filter: { label: "Show", name: "kind", defaultValue: "apps", options: [{ value: "", label: "All" }, { value: "apps", label: "Apps" }, { value: "sites", label: "Scout sites" }] } } };
 export const NoFilter: Story = { args: { filter: undefined } };
+/** On a photo, the bar is always white. */
+export const OnAPhoto: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ padding: "72px 24px", borderRadius: 20, background: "url(sample-scene-1.svg) center/cover" }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
 export const Hover: Story = { parameters: { pseudo: { hover: [".sa-searchbar"] } } };
 export const KeyboardFocus: Story = { parameters: { pseudo: { focusVisible: ["input"] } } };
 export const OnPhone: Story = { globals: phone };

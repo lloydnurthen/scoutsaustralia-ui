@@ -11,6 +11,8 @@
 .sa-table tbody th { font-weight: 600; color: var(--sa-heading); }
 .sa-table .sa-table__number { text-align: right; font-variant-numeric: tabular-nums; }
 .sa-table tbody .sa-table__row--current, .sa-table tbody .sa-table__row--current:hover { background: var(--sa-selected); }
+.sa-table tbody .sa-table__waiting:hover { background: none; }
+.sa-table__waiting .sa-skeleton { display: block; margin: 4px 0; }
 /* A heading that sorts: 44px to press, in the same row height. */
 .sa-table__sort { position: relative; display: inline-flex; align-items: center; gap: var(--sa-space-1); padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
 .sa-table__sort::after { content: ""; position: absolute; inset: -12px -8px; }

@@ -24,13 +24,13 @@ describe("StaticToast", () => {
 });
 
 describe("TextArea", () => {
-  it("links the hint and counts down to its limit", async () => {
+  it("links the hint and counts up to its limit", async () => {
     const { container } = render(<TextArea label="Notes" hint="For the committee" maxLength={20} defaultValue="Hello" />);
     const box = screen.getByRole("textbox", { name: "Notes" });
     expect(box.tagName).toBe("TEXTAREA");
-    expect(box).toHaveAccessibleDescription("For the committee 15 characters left");
+    expect(box).toHaveAccessibleDescription("For the committee 5 of 20 characters");
     fireEvent.change(box, { target: { value: "Hello there, friends" } });
-    expect(screen.getByText("0 characters left")).toBeInTheDocument();
+    expect(box).toHaveAccessibleDescription("For the committee 20 of 20 characters");
     expect(await axeViolations(container)).toEqual([]);
   });
   it("marks an error", () => {

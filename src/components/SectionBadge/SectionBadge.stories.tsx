@@ -44,3 +44,14 @@ export const ShortNames: Story = {
     </div>
   ),
 };
+export const OnNavy: Story = {
+  render: () => (
+    <div className="sa-on-navy sb-navy" style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
+      <SectionBadge section="joeys" />
+      <SectionBadge section="cubs" />
+      <SectionBadge section="scouts" />
+      <SectionBadge section="venturers" />
+      <SectionBadge section="rovers" />
+    </div>
+  ),
+};

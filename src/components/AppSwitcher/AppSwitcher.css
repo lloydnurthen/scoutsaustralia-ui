@@ -18,25 +18,28 @@
 .sa-switcher a:hover { background: var(--sa-hover); }
 .sa-switcher a:active { background: var(--sa-press); }
 .sa-switcher a:focus-visible { outline-offset: -3px; }
-.sa-switcher .sa-switcher__app[aria-current="page"] { background: var(--sa-selected); color: var(--sa-heading); font-weight: 600; }
+.sa-switcher a[aria-current="page"] { background: var(--sa-selected); color: var(--sa-heading); font-weight: 600; }
 .sa-switcher__icon { display: block; flex: none; width: var(--sa-touch); height: var(--sa-touch); border-radius: var(--sa-radius-control); }
 .sa-switcher__icon--initials { display: grid; place-items: center; background: var(--sa-tile); color: var(--sa-heading); font-size: var(--sa-text-control); font-weight: 600; }
 .sa-switcher__app:is(:hover, [aria-current="page"]) .sa-switcher__icon--initials { background: var(--sa-raised); }
 .sa-switcher__name { overflow-wrap: anywhere; }
 .sa-switcher__note { margin: 0; padding: 0 var(--sa-space-1) var(--sa-space-2); font-size: var(--sa-text-md); line-height: 20px; color: var(--sa-quiet); }
 .sa-switcher__all { box-sizing: border-box; display: flex; align-items: center; min-height: var(--sa-touch); padding: 0 var(--sa-space-3); border-radius: var(--sa-radius-item); color: var(--sa-content); font-size: var(--sa-text-control); line-height: 20px; text-decoration: none; }
-.sa-switcher__line { margin: 6px 10px; border: 0; border-top: 1px solid var(--sa-line); }
+/* Under the tiles, the link sits in the middle. */
+.sa-switcher:not(.sa-switcher--name) .sa-switcher__all { justify-content: center; gap: var(--sa-space-2); color: var(--sa-link); font-weight: 600; }
+.sa-switcher__line { margin: 0 var(--sa-space-2) var(--sa-space-2); border: 0; border-top: 1px solid var(--sa-line); }
 
 /* From the app's name. */
 .sa-switcher--name > .sa-switcher__button { position: relative; justify-content: flex-start; gap: var(--sa-space-1); width: auto; height: auto; min-height: 36px; margin-left: -8px; padding: 0 var(--sa-space-1) 0 var(--sa-space-2); border-radius: 10px; }
 .sa-switcher--name > .sa-switcher__button::after { content: ""; position: absolute; inset: -4px 0; }
 .sa-switcher__chevron { flex: none; opacity: 0.8; transition: transform var(--sa-base) var(--sa-glide); }
 .sa-switcher[open] > .sa-switcher__button .sa-switcher__chevron { transform: rotate(180deg); }
-.sa-switcher--name .sa-switcher__panel { right: auto; left: -8px; width: 232px; padding: 6px; border-radius: var(--sa-radius-control); transform-origin: top left; }
-.sa-switcher--name .sa-switcher__label { padding: 6px 10px 2px; }
+.sa-switcher--name .sa-switcher__panel { right: auto; left: -8px; width: 224px; padding: 6px; border-radius: var(--sa-radius-control); transform-origin: top left; }
+.sa-switcher--name .sa-switcher__line { margin: 6px 10px; }
+.sa-switcher--name .sa-switcher__label { padding: 6px 10px 2px; font-size: var(--sa-text-caption); line-height: 18px; }
 .sa-switcher__list { margin: 0 0 var(--sa-space-1); padding: 0; list-style: none; }
 .sa-switcher__list .sa-switcher__app { flex-direction: row; gap: var(--sa-space-3); padding: var(--sa-space-1) 10px; border-radius: var(--sa-radius-small); font-size: var(--sa-text-control); line-height: 20px; text-align: left; }
-.sa-switcher__list .sa-switcher__tick { flex: none; margin-left: auto; }
+.sa-switcher--name .sa-switcher__tick { flex: none; margin-left: auto; }
 .sa-switcher--name .sa-switcher__note { padding: var(--sa-space-1) 10px var(--sa-space-2); }
 .sa-switcher--name .sa-switcher__all { padding: 0 10px; border-radius: var(--sa-radius-small); }
 @media (min-width: 768px) { .sa-switcher--name > .sa-switcher__button { padding: 0 6px 0 10px; margin-left: -10px; } }

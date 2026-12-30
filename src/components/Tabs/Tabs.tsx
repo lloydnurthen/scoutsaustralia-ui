@@ -9,6 +9,8 @@ export interface TabItem {
   /** Optional count shown after the label: "Applications 12". */
   count?: number;
   content: ReactNode;
+  /** Can't be opened yet. It stays in the row, and the arrow keys pass over it. */
+  disabled?: boolean;
 }
 
 export interface TabsProps {
@@ -51,7 +53,7 @@ export function Tabs({ label, tabs, defaultTab, onChange }: TabsProps) {
 
   const choose = (i: number) => {
     const tab = tabs[i];
-    if (!tab) return;
+    if (!tab || tab.disabled) return;
     setActive(tab.id);
     onChange?.(tab.id);
     refs.current[i]?.focus();
@@ -59,11 +61,12 @@ export function Tabs({ label, tabs, defaultTab, onChange }: TabsProps) {
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const i = tabs.findIndex((t) => t.id === active);
-    const keys: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+    const usable = tabs.map((_, i) => i).filter((i) => !tabs[i]?.disabled);
+    const i = usable.findIndex((n) => tabs[n]?.id === active);
+    const keys: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: usable.length - 1 };
     if (!(e.key in keys)) return;
     e.preventDefault();
-    choose(((keys[e.key] ?? 0) + tabs.length) % tabs.length);
+    choose(usable[((keys[e.key] ?? 0) + usable.length) % usable.length] ?? 0);
   };
 
   return (
@@ -83,6 +86,7 @@ export function Tabs({ label, tabs, defaultTab, onChange }: TabsProps) {
                 id={`${id}-tab-${tab.id}`}
                 aria-selected={selected}
                 aria-controls={`${id}-panel-${tab.id}`}
+                aria-disabled={tab.disabled || undefined}
                 tabIndex={selected ? 0 : -1}
                 className="sa-tabs__tab"
                 onClick={() => choose(i)}

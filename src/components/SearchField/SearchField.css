@@ -10,4 +10,10 @@
 .sa-search--compact .sa-search__input:hover:not(:disabled) { border-color: var(--sa-soft); }
 .sa-search--compact .sa-search__input:focus { border-color: var(--sa-focus); }
 .sa-search--compact .sa-search__icon { left: 14px; width: 16px; height: 16px; }
+.sa-search--compact:has(.sa-search__end) .sa-search__input { padding-right: 40px; }
+/* 28px to look at. The area you press is the full height of the box and 44px wide. */
+.sa-search__end { position: absolute; top: 50%; right: 4px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--sa-heading); translate: 0 -50%; cursor: pointer; }
+.sa-search__end::after { content: ""; position: absolute; inset: -8px; }
+.sa-search__end:hover { background: var(--sa-hover); }
+.sa-search__end:active { background: var(--sa-press); }
 @media (pointer: coarse), (max-width: 599.98px) { .sa-search--compact .sa-search__input { height: var(--sa-touch); font-size: var(--sa-text-base); } }

@@ -26,10 +26,12 @@ export interface SwitcherGroup {
 export interface AppSwitcherProps {
   /** Your apps first (when signed in), then the quick tools anyone can use. Empty groups are left out. */
   groups: SwitcherGroup[];
-  /** The key (or address) of the app you're in, marked as the one you're on. */
+  /** The key (or address) of the app you're in, marked as the one you're on. "all" on the Scout Apps home page, which marks All Scout Apps. */
   current?: string;
   /** A short line under the apps, such as "Sign in to see the apps you can open." */
   note?: string;
+  /** Signed out: adds a Sign in to see your apps link to this address. */
+  signInHref?: string;
   /** Where every Scout App is listed. Defaults to the Scout Apps home page. */
   allHref?: string;
   /**
@@ -99,17 +101,19 @@ export function switcherKind({ from, groups }: Pick<AppSwitcherProps, "from" | "
  *           <span class="sa-switcher__icon sa-switcher__icon--initials" aria-hidden="true">LM</span>
  *           <span class="sa-switcher__name">Logo Maker</span></a></li>
  *       </ul>
+ *       <hr class="sa-switcher__line">
  *       <a class="sa-switcher__all" href="https://scoutsapps.com.au/">All Scout Apps</a>
  *     </nav>
  *   </div>
  * </details>
  * ```
  */
-export function AppSwitcher({ groups, current, note, allHref = "https://scoutsapps.com.au/", from = "grid", appName, defaultOpen }: AppSwitcherProps) {
+export function AppSwitcher({ groups, current, note, signInHref, allHref = "https://scoutsapps.com.au/", from = "grid", appName, defaultOpen }: AppSwitcherProps) {
   const ref = useRef<HTMLDetailsElement>(null);
   useDetailsMenu(ref);
   const id = useId();
   const list = from === "name";
+  const atHome = current === "all" || (!!current && current === allHref);
   const shown = groups.filter((g) => g.apps.length > 0);
   return (
     <details ref={ref} className={list ? "sa-switcher sa-switcher--name" : "sa-switcher"} open={defaultOpen || undefined}>
@@ -157,9 +161,15 @@ export function AppSwitcher({ groups, current, note, allHref = "https://scoutsap
             </div>
           ))}
           {note ? <p className="sa-switcher__note">{note}</p> : null}
-          {list ? <hr className="sa-switcher__line" /> : null}
-          <a className="sa-switcher__all" href={safeHref(allHref)}>
+          <hr className="sa-switcher__line" />
+          {signInHref ? (
+            <a className="sa-switcher__all" href={safeHref(signInHref)}>
+              Sign in to see your apps
+            </a>
+          ) : null}
+          <a className="sa-switcher__all" href={safeHref(allHref)} aria-current={atHome ? "page" : undefined}>
             All Scout Apps
+            {atHome ? <IconTick className="sa-switcher__tick" size={18} /> : null}
           </a>
         </nav>
       </div>

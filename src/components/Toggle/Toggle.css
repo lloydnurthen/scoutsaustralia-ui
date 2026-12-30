@@ -3,12 +3,15 @@
 .sa-toggle__text { display: flex; flex-direction: column; min-width: 0; }
 .sa-toggle__label { font-size: var(--sa-text-base); line-height: 24px; color: var(--sa-content); }
 .sa-toggle__hint { font-size: var(--sa-text-md); line-height: 20px; color: var(--sa-quiet); }
-.sa-toggle__switch { flex: none; display: inline-flex; align-items: center; gap: var(--sa-space-2); min-width: var(--sa-touch); min-height: var(--sa-touch); padding: 0 3px; border: 0; border-radius: var(--sa-radius-pill); background: none; color: var(--sa-quiet); font: 600 var(--sa-text-md)/20px var(--sa-font-sans); cursor: pointer; }
-.sa-toggle__word { min-width: 2em; text-align: right; }
+.sa-toggle__switch { flex: none; display: inline-flex; align-items: center; justify-content: flex-end; min-width: var(--sa-touch); min-height: var(--sa-touch); padding: 0; border: 0; border-radius: var(--sa-radius-pill); background: none; cursor: pointer; }
+/* The ring goes round the switch itself, not the larger area you press. */
+.sa-toggle__switch:focus-visible { outline: none; }
+.sa-toggle__switch:focus-visible .sa-toggle__track { outline: 3px solid var(--sa-focus); outline-offset: 2px; }
 .sa-toggle__track { position: relative; width: 38px; height: 22px; border-radius: var(--sa-radius-pill); background: var(--sa-line-field); transition: background-color var(--sa-base), box-shadow var(--sa-fast); }
 .sa-toggle__knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--sa-segment); transition: transform var(--sa-base) var(--sa-glide); }
 .sa-toggle__switch:hover:not([aria-disabled="true"]) .sa-toggle__track { box-shadow: 0 0 0 5px var(--sa-tonal); }
 .sa-toggle__switch[aria-checked="true"] .sa-toggle__track { background: var(--sa-primary); }
 .sa-toggle__switch[aria-checked="true"] .sa-toggle__knob { background: var(--sa-on-primary); transform: translateX(16px); }
+.sa-toggle:has([aria-disabled="true"]) .sa-toggle__label { color: var(--sa-quiet); }
 .sa-toggle__switch[aria-disabled="true"] { cursor: not-allowed; }
 .sa-toggle__switch[aria-disabled="true"] .sa-toggle__track { opacity: 0.5; }

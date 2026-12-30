@@ -7,7 +7,8 @@
   margin: 0 0 var(--sa-space-5);
   font-family: var(--sa-font-sans);
 }
-.sa-toolbar__views { grid-column: 1 / -1; order: -2; }
+.sa-toolbar__views { grid-column: 1 / -1; order: -3; }
+.sa-toolbar__pills { grid-column: 1 / -1; order: -2; min-width: 0; }
 .sa-toolbar__actions,
 .sa-toolbar__filters,
 .sa-toolbar__filters > .sa-filters { display: contents; }
@@ -15,6 +16,18 @@
    underneath the button with no page scripts. */
 .sa-toolbar__filters .sa-filters__drop,
 .sa-toolbar__filters .sa-filters__result { grid-column: 1 / -1; order: 1; }
+/* With one action, Filters sits beside it, and the fields open under them
+   both. Browsers that can't style a details' contents keep the row above. */
+@supports selector(::details-content) {
+  @media (max-width: 767.98px) {
+    .sa-toolbar--pair .sa-filters__drop { display: contents; }
+    .sa-toolbar--pair .sa-filters__toggle { order: -1; }
+    .sa-toolbar--pair .sa-filters__drop::details-content { grid-column: 1 / -1; order: 1; }
+    .sa-toolbar--pair .sa-filters__drop:not([open])::details-content { display: none; }
+    .sa-toolbar--pair .sa-filters__fields { margin-top: 0; }
+    .sa-toolbar__actions > .sa-link-menu:only-child .sa-link-menu__panel { left: auto; right: 0; }
+  }
+}
 .sa-toolbar__actions > .sa-button,
 .sa-toolbar__filters .sa-filters__toggle,
 .sa-toolbar__actions > .sa-link-menu > summary { box-sizing: border-box; width: 100%; }
@@ -27,7 +40,7 @@
 
 @media (min-width: 768px) {
   .sa-toolbar { display: flex; flex-wrap: wrap; align-items: center; }
-  .sa-toolbar__views { order: 0; }
+  .sa-toolbar__views, .sa-toolbar__pills { order: 0; }
   .sa-toolbar__actions { display: flex; flex-wrap: wrap; gap: var(--sa-space-3); margin-left: auto; }
   .sa-toolbar__actions > .sa-button,
   .sa-toolbar__actions > .sa-link-menu > summary { width: auto; }

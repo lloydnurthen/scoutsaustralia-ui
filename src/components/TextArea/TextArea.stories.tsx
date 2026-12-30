@@ -10,7 +10,7 @@ const meta = {
       description: {
         component:
           "A text box for a few sentences or more, such as notes or a message. It matches TextField: label, optional hint, and the error under " +
-          "the box. It starts four lines tall and people can drag it taller. With `maxLength` it shows the characters left.",
+          "the box. It starts four lines tall and people can drag it taller. With `maxLength` it shows how much of the limit is used.",
       },
     },
   },
@@ -22,7 +22,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {};
 export const Filled: Story = { args: { defaultValue: "Bring the draft budget. We'll finish by 4 pm so people can catch the train." } };
-export const WithLimit: Story = { name: "With a character limit", args: { maxLength: 200, defaultValue: "Location to be confirmed." } };
+export const WithLimit: Story = { name: "With a character limit", args: { hint: "Shown to everyone", maxLength: 200, defaultValue: "Bring a hat and a full water bottle." } };
 export const Error: Story = { args: { error: "Enter a note, or untick Add a note." } };
 export const Disabled: Story = { args: { disabled: true, defaultValue: "Notes are locked once the meeting is over." } };
 export const Hover: Story = { parameters: { pseudo: { hover: ["textarea"] } } };

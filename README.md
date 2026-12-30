@@ -12,9 +12,9 @@ One shared component package and Storybook for Scout apps: Campfire, the Nationa
 |---|---|
 | Foundations | Colours for light and dark, spacing, corners, shadows, type and motion, generated from `tokens/tokens.json`. Nunito Sans as one variable font, under the SIL Open Font License (`src/fonts/OFL.txt`). Hugeicons line icons |
 | Actions | Button, IconButton, TextLink, ActionMenu, LinkMenu |
-| Forms | TextField, TextArea, Select, SearchField, SearchBar, Choices, Toggle, DateField, TimeField, TimeZoneField, PhoneField, NumberField, PasswordField, TagPicker, FileUpload, CopyField, Form, NotificationSettings |
+| Forms | TextField, TextArea, Select, SearchField, SearchBar, Choices, Toggle, DateField, TimeField, TimeZoneField, PhoneField, NumberField, PasswordField, TagPicker, FileUpload, FileRow, ChosenImage, CopyField, Form, NotificationSettings |
 | Navigation | TopBar, AppSwitcher, AccountMenu, PhoneTabs, ManageMenu, PlaceList, Tabs, SegmentedSwitch, SectionLinks, Breadcrumbs, SkipLink, Footer |
-| Lists | EventList, YearGrid, ResultList, NotificationList, DetailsList, Table, Card, ImageCard, Filters, FilterPills, Toolbar, Key, ReorderList, ExpandableRow, History, Pagination, Tag, Pill |
+| Lists | EventList, YearGrid, ResultList, NotificationList, DetailsList, Table, Card, ImageCard, Filters, FilterPills, Toolbar, Key, ReorderList, ExpandableRow, History, Pagination, ShowMore, Tag, Pill |
 | Feedback | Notice, AnnouncementBar, Toast, Dialog, Popover, Tooltip, Progress, Skeleton, EmptyState, HomeScreenCard |
 | Layout | PageFrame, PageHeading, PageSection, FeatureBanner |
 | People | Avatar, AvatarGroup, MemberCard, PersonChip, SectionBadge |

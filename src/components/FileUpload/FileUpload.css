@@ -21,6 +21,13 @@
 .sa-upload__file-icon { display: grid; place-items: center; flex: none; width: var(--sa-touch); height: var(--sa-touch); border-radius: var(--sa-radius-control); background: var(--sa-tile); color: var(--sa-heading); }
 .sa-upload__file-name { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; color: var(--sa-heading); font-size: var(--sa-text-base); font-weight: 600; line-height: 26px; overflow-wrap: anywhere; }
 .sa-upload__file-size { font-size: var(--sa-text-md); font-weight: 400; line-height: 20px; color: var(--sa-quiet); }
+.sa-upload__file-size--error { font-weight: 600; color: var(--sa-error); }
+.sa-upload__file-bar { display: block; margin: 6px 0; }
 .sa-upload__remove { flex: none; display: grid; place-items: center; width: var(--sa-touch); height: var(--sa-touch); padding: 0; border: 0; border-radius: 50%; background: none; color: var(--sa-on-tonal); cursor: pointer; }
 .sa-upload__remove:hover { background: var(--sa-hover); }
 .sa-upload__remove:active { background: var(--sa-press); }
+
+/* A chosen picture, as people will see it, with its buttons underneath. */
+.sa-chosen-image { display: grid; gap: var(--sa-space-4); }
+.sa-chosen-image__picture { display: block; width: 100%; max-width: 344px; aspect-ratio: 16 / 9; border-radius: var(--sa-radius); object-fit: cover; }
+.sa-chosen-image__actions { display: flex; flex-wrap: wrap; gap: var(--sa-space-3); }

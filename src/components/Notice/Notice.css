@@ -20,4 +20,5 @@
 .sa-notice:focus:not(:focus-visible) { outline: none; }
 /* A list of links, such as the problems at the top of a form: each link is
    a target at least 44px tall. */
+.sa-notice__body ul:has(> li > a:only-child) { margin-block: 0; padding: 0; list-style: none; }
 .sa-notice__body li > a:only-child { display: inline-flex; align-items: center; min-height: var(--sa-touch); }

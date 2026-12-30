@@ -26,6 +26,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {};
+export const Hover: Story = { parameters: { pseudo: { hover: ["input"] } } };
+export const Focus: Story = { parameters: { pseudo: { focus: ["input"], focusVisible: ["input"] } } };
 export const Filled: Story = { args: { defaultValue: "14/11/2011" } };
 export const Error: Story = {
   name: "Error",

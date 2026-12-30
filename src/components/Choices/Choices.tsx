@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import type { ChangeEvent, InputHTMLAttributes, ReactNode } from "react";
 import { FieldError, FieldHint } from "../Field/Field";
 
@@ -7,6 +7,8 @@ export interface Choice {
   label: ReactNode;
   /** A short line under the choice's words. */
   hint?: ReactNode;
+  /** Shown at the end of the row, such as how many match: 12. */
+  end?: ReactNode;
   disabled?: boolean;
 }
 
@@ -98,6 +100,7 @@ export function ChoiceGroup({
                   </span>
                 ) : null}
               </span>
+              {c.end !== undefined ? <span className="sa-choice__end">{c.end}</span> : null}
             </label>
           );
         })}
@@ -112,10 +115,17 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
   label: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
+  /** For a box that stands for several others: some are ticked, not all. Shows a dash. */
+  mixed?: boolean;
 }
 
 /** One tick box on its own, such as agreeing to something. */
-export function Checkbox({ label, hint, error, id, className, ...rest }: CheckboxProps) {
+export function Checkbox({ label, hint, error, mixed = false, id, className, ...rest }: CheckboxProps) {
+  const input = useRef<HTMLInputElement>(null);
+  // Browsers only take "some are ticked" from a script, not from the HTML.
+  useEffect(() => {
+    if (input.current) input.current.indeterminate = mixed;
+  }, [mixed]);
   const autoId = `sa-check-${useId().replace(/:/g, "")}`;
   const inputId = id ?? autoId;
   const hintId = hint ? `${inputId}-hint` : undefined;
@@ -124,6 +134,7 @@ export function Checkbox({ label, hint, error, id, className, ...rest }: Checkbo
     <div className={["sa-choices", error && "sa-choices--error", className].filter(Boolean).join(" ")}>
       <label className="sa-choice" htmlFor={inputId}>
         <input
+          ref={input}
           id={inputId}
           type="checkbox"
           className="sa-choice__input"

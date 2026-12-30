@@ -49,7 +49,8 @@ a.sa-topbar__home:hover .sa-topbar__name { text-decoration: underline; text-deco
 .sa-topbar__drop > summary::-webkit-details-marker { display: none; }
 .sa-topbar__drop > summary::marker { content: ""; }
 .sa-topbar__nav > ul > li > a:hover,
-.sa-topbar__drop > summary:hover { background: var(--sa-hover); color: var(--sa-heading); }
+.sa-topbar__drop > summary:hover,
+.sa-topbar__drop[open] > summary { background: var(--sa-hover); color: var(--sa-heading); }
 /* A 4px line under the word marks where you are. */
 .sa-topbar__nav > ul > li > a[aria-current="page"],
 .sa-topbar__drop--current > summary { color: var(--sa-heading); }
@@ -63,7 +64,10 @@ a.sa-topbar__home:hover .sa-topbar__name { text-decoration: underline; text-deco
 .sa-topbar__chevron { flex: none; transition: transform var(--sa-base) var(--sa-glide); }
 .sa-topbar__drop[open] .sa-topbar__chevron { transform: rotate(180deg); }
 .sa-topbar__panel { box-sizing: border-box; position: absolute; top: calc(100% - var(--sa-space-2)); left: 0; z-index: 40; width: 260px; margin: 0; padding: 6px; list-style: none; background: var(--sa-raised); border-radius: var(--sa-radius-menu); box-shadow: var(--sa-shadow-pop); animation: sa-open var(--sa-base) var(--sa-glide); transform-origin: top left; }
+/* Places on the right open their menu back towards the middle, so it never runs off the page. */
+.sa-topbar__nav--right .sa-topbar__panel { right: 0; left: auto; transform-origin: top right; }
 .sa-topbar__panel a { box-sizing: border-box; display: flex; align-items: center; min-height: var(--sa-touch); padding: 0 var(--sa-space-3); border-radius: var(--sa-radius-item); color: var(--sa-content); font-size: var(--sa-text-control); line-height: 20px; text-decoration: none; }
+.sa-topbar__count { margin-left: auto; padding-left: var(--sa-space-3); color: var(--sa-quiet); font-size: var(--sa-text-md); font-weight: 400; font-variant-numeric: tabular-nums; }
 .sa-topbar__panel a:hover { background: var(--sa-hover); }
 .sa-topbar__panel a[aria-current="page"] { background: var(--sa-selected); color: var(--sa-heading); font-weight: 600; }
 .sa-topbar__panel a:focus-visible { outline-offset: -3px; }
@@ -87,7 +91,7 @@ a.sa-topbar__home:hover .sa-topbar__name { text-decoration: underline; text-deco
 }
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .sa-topbar__divider { margin-inline: var(--sa-space-3); }
-  .sa-topbar__nav { margin-left: 0; }
+  .sa-topbar__nav:not(.sa-topbar__nav--right) { margin-left: 0; }
   .sa-topbar__nav > ul > li > a, .sa-topbar__drop > summary { padding: 0 var(--sa-space-2); }
 }
 

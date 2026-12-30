@@ -38,3 +38,4 @@ a.sa-event:active :is(.sa-event__weekday, .sa-event__where, .sa-event__pin) { co
 }
 /* Below a sticky TopBar. */
 :has(> .sa-topbar) .sa-events { --sa-events-top: var(--sa-header-height); }
+.sa-events__none { background: var(--sa-surface); border: 1px solid var(--sa-line-outline); border-radius: var(--sa-radius); }

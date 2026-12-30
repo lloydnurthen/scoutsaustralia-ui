@@ -61,14 +61,24 @@ export interface FilterPillProps {
   onClear?: () => void;
   /** The words on the panel's submit button, for a FilterPills with an action: "Show results". */
   submitLabel?: string;
+  /** Can't be used right now, such as when nothing would match. */
+  disabled?: boolean;
   /** Starts open. For stories. */
   defaultOpen?: boolean;
 }
 
 /** One filter: a pill that opens its choices. Built on details, so it opens with no page scripts. */
-export function FilterPill({ label, count = 0, children, onClear, submitLabel, defaultOpen }: FilterPillProps) {
+export function FilterPill({ label, count = 0, children, onClear, submitLabel, disabled, defaultOpen }: FilterPillProps) {
   const ref = useRef<HTMLDetailsElement>(null);
   useDetailsMenu(ref);
+  if (disabled) {
+    return (
+      <button type="button" className="sa-filter-pill__button" disabled>
+        {label}
+        <IconChevronDown className="sa-filter-pill__chevron" size={16} />
+      </button>
+    );
+  }
   return (
     <details ref={ref} className={count ? "sa-filter-pill sa-filter-pill--on" : "sa-filter-pill"} open={defaultOpen || undefined}>
       <summary className="sa-filter-pill__button">

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { IconPeople, IconSearch } from "../../icons/icons";
+import { IconCalendar, IconPeople, IconSearch } from "../../icons/icons";
 import { Button, ButtonLink } from "../Button/Button";
 import { EmptyState, ErrorPage } from "./EmptyState";
 
@@ -38,6 +38,15 @@ export const EmptyTeam: Story = {
     heading: "No one is on this team yet",
     children: "Add leaders and youth members so they can see the team's plans.",
     action: <Button variant="primary">Add team member</Button>,
+  },
+};
+
+export const FirstUse: Story = {
+  args: {
+    icon: IconCalendar,
+    heading: "No events yet",
+    children: "Events you join appear here.",
+    action: <Button variant="primary">Find an event</Button>,
   },
 };
 

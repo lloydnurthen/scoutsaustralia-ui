@@ -18,6 +18,8 @@ export interface TopBarPage {
   href: string;
   /** In sentence case: "Approvals", "Annual check". */
   label: string;
+  /** How many things are waiting there, shown at the end of its row. Nothing shows for 0. */
+  count?: number;
 }
 
 export interface TopBarItem {
@@ -58,6 +60,12 @@ function DropDown({ item, current }: { item: TopBarItem; current?: string }) {
           <li key={page.key}>
             <a href={safeHref(page.href)} aria-current={page.key === current ? "page" : undefined}>
               {page.label}
+              {page.count ? (
+                <span className="sa-topbar__count">
+                  <span aria-hidden="true">{page.count}</span>
+                  <span className="sa-visually-hidden">{`, ${page.count} waiting`}</span>
+                </span>
+              ) : null}
             </a>
           </li>
         ))}
@@ -159,7 +167,7 @@ export interface TopBarNotifications {
  *       <details class="sa-topbar__drop sa-topbar__drop--current">
  *         <summary>Roles <span class="sa-visually-hidden">, you're here</span> <svg>...</svg></summary>
  *         <ul class="sa-topbar__panel">
- *           <li><a href="/approvals" aria-current="page">Approvals</a></li>
+ *           <li><a href="/approvals" aria-current="page">Approvals <span class="sa-topbar__count"><span aria-hidden="true">4</span><span class="sa-visually-hidden">, 4 waiting</span></span></a></li>
  *           <li><a href="/terms">Terms</a></li>
  *         </ul>
  *       </details>

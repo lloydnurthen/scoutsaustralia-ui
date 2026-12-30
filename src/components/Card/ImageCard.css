@@ -14,7 +14,7 @@
 /* The whole card is the target, but it's one link with one name. */
 .sa-image-card__name a::after, .sa-image-card__name label::after { content: ""; position: absolute; inset: 0; border-radius: var(--sa-radius); }
 .sa-image-card__name label { cursor: pointer; }
-.sa-image-card__facts { display: flex; align-items: center; gap: 5px; margin: var(--sa-space-1) 0 0; color: var(--sa-quiet); font-size: var(--sa-text-md); line-height: 20px; }
+.sa-image-card__facts { display: flex; align-items: center; gap: 5px; margin: var(--sa-space-1) 0 0; color: var(--sa-quiet); font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; }
 .sa-image-card__facts > svg { flex: none; }
 .sa-image-card__corner { position: absolute; top: var(--sa-space-3); right: var(--sa-space-3); z-index: 1; }
 .sa-image-card--link:hover { translate: 0 -4px; box-shadow: var(--sa-shadow-lift); }
