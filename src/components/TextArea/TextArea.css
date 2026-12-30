@@ -1,10 +1,4 @@
-/* TextArea: the TextField box, four lines tall, taller by dragging. */
-.sa-field__input.sa-textarea {
-  height: auto;
-  min-height: calc(var(--sa-control-height) * 2);
-  padding-top: var(--sa-space-3);
-  padding-bottom: var(--sa-space-3);
-  line-height: 1.5;
-  resize: vertical;
-}
-.sa-textarea__count { margin: var(--sa-space-1) 0 0; font-size: var(--sa-text-md); color: var(--sa-text); }
+/* TextArea: the TextField box, taller, and taller again by dragging. */
+.sa-field__input.sa-textarea { height: auto; min-height: 112px; padding-block: 14px; resize: vertical; field-sizing: content; }
+.sa-textarea__foot { display: flex; gap: 6px; }
+.sa-textarea__count { margin: 0 0 0 auto; font-size: var(--sa-text-md); line-height: 20px; white-space: nowrap; color: var(--sa-quiet); }

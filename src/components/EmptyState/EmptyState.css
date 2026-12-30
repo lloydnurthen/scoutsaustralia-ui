@@ -1,35 +1,8 @@
-/* Empty state and error page: an 88px icon tile, heading, one sentence and
-   one action, centred. Every value is a token. */
-.sa-empty {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: var(--sa-space-8) var(--sa-space-4);
-  font-family: var(--sa-font-sans);
-  color: var(--sa-text);
-}
-.sa-empty__tile {
-  display: grid;
-  place-items: center;
-  width: 88px;
-  height: 88px;
-  margin-bottom: var(--sa-space-5);
-  border-radius: var(--sa-radius);
-  background: var(--sa-info-bg);
-  color: var(--sa-navy);
-}
-.sa-empty__heading {
-  margin: 0 0 var(--sa-space-3);
-  color: var(--sa-navy);
-  font-size: var(--sa-text-2xl);
-  font-weight: 800;
-  line-height: 1.15;
-}
-.sa-empty__text { margin: 0; max-width: 36rem; font-size: var(--sa-text-base); line-height: 1.55; }
-.sa-empty__action { margin-top: var(--sa-space-6); }
-
-/* Error page: more room, and the big page heading. */
-.sa-empty--page { padding-block: var(--sa-space-12); }
-.sa-empty--page .sa-empty__heading { font-size: clamp(2.25rem, 6vw, 2.75rem); letter-spacing: -0.03em; }
+/* Empty state and error page: a 56px icon tile, why it's empty and what to do. */
+.sa-empty { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 40px var(--sa-space-6); text-align: center; font-family: var(--sa-font-sans); color: var(--sa-soft); }
+.sa-empty__tile { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 10px; border-radius: var(--sa-radius); background: var(--sa-tile); color: var(--sa-heading); }
+.sa-empty__heading { margin: 0; color: var(--sa-heading); font-size: var(--sa-text-xl); font-weight: 600; line-height: 28px; }
+.sa-empty__text { margin: 0; max-width: 400px; font-size: var(--sa-text-base); line-height: 26px; }
+.sa-empty__action { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sa-space-3); margin-top: 14px; }
+.sa-empty--page { padding-block: var(--sa-space-16); }
+.sa-empty--page .sa-empty__heading { font-size: 34px; font-weight: 300; line-height: 38px; letter-spacing: -0.03em; }

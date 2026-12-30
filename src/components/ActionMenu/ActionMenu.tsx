@@ -1,10 +1,13 @@
 import { useEffect, useId, useRef, useState } from "react";
-import type { KeyboardEvent, ReactNode } from "react";
+import type { ComponentType, KeyboardEvent, ReactNode } from "react";
 import { IconChevronDown, IconMore } from "../../icons/icons";
+import type { IconProps } from "../../icons/icons";
 
 export interface ActionMenuItem {
-  /** A verb in Title Case: "Edit Event", "Copy Link". */
+  /** A verb in sentence case: "Edit event", "Copy link". */
   label: string;
+  /** An icon before the words. Give every item one, or none. */
+  icon?: ComponentType<IconProps>;
   onSelect: () => void;
   /** Something that removes or can't be undone: shown in red. */
   danger?: boolean;
@@ -100,7 +103,7 @@ export function ActionMenu({ label, items, iconOnly, align = "start", context }:
       >
         {iconOnly ? (
           <>
-            <IconMore size={22} />
+            <IconMore size={20} />
             <span className="sa-visually-hidden">
               {label}
               {context ? <> {context}</> : null}
@@ -110,7 +113,7 @@ export function ActionMenu({ label, items, iconOnly, align = "start", context }:
           <>
             {label}
             {context ? <span className="sa-visually-hidden"> {context}</span> : null}
-            <IconChevronDown size={18} />
+            <IconChevronDown size={20} />
           </>
         )}
       </button>
@@ -128,6 +131,7 @@ export function ActionMenu({ label, items, iconOnly, align = "start", context }:
                   item.onSelect();
                 }}
               >
+                {item.icon ? <item.icon size={20} /> : null}
                 {item.label}
               </button>
             </li>

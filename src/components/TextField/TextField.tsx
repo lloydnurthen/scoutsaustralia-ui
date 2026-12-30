@@ -1,12 +1,17 @@
 import { forwardRef } from "react";
-import type { InputHTMLAttributes, ReactNode } from "react";
+import type { ComponentType, InputHTMLAttributes, ReactNode } from "react";
+import type { IconProps } from "../../icons/icons";
 import { FieldError, FieldHint, useFieldIds } from "../Field/Field";
 
 export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
   /** The question, in sentence case: "Preferred name". */
   label: ReactNode;
-  /** A short hint under the label: "What people call you at Scouts". */
+  /** Adds "Optional" after the label. */
+  optional?: boolean;
+  /** Help under the box: "What people call you at Scouts". */
   hint?: ReactNode;
+  /** An icon at the start of the box, such as a pin for a place. */
+  icon?: ComponentType<IconProps>;
   /**
    * What to fix, in plain words: "Enter a 10-digit Australian mobile number,
    * starting with 04." Turns the edge red and marks the box invalid.
@@ -15,12 +20,12 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
 }
 
 /**
- * A label, an optional hint, a 52px white text box and, when something is
- * wrong, a red line under the box that says how to fix it.
+ * A label above a 52px box, with help under it. When something is wrong, the
+ * error takes the help's place and says how to fix it.
  * States: rest, hover, focus, filled, error and disabled.
  */
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
-  { label, hint, error, id, className, type = "text", "aria-describedby": describedBy, ...rest },
+  { label, optional, icon: Icon, hint, error, id, className, type = "text", "aria-describedby": describedBy, ...rest },
   ref,
 ) {
   const { controlId: inputId, hintId, errorId, describedByIds } = useFieldIds(id, hint, error, describedBy);
@@ -29,9 +34,11 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
     <div className={["sa-field", error && "sa-field--error", className].filter(Boolean).join(" ")}>
       <label className="sa-field__label" htmlFor={inputId}>
         {label}
+        {optional ? <span className="sa-field__optional"> (optional)</span> : null}
       </label>
-      {hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
-      <input
+      <span className="sa-field__wrap">
+        {Icon ? <Icon className="sa-field__icon" size={20} /> : null}
+        <input
         ref={ref}
         id={inputId}
         type={type}
@@ -39,8 +46,9 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         aria-invalid={error ? true : undefined}
         aria-describedby={describedByIds}
         {...rest}
-      />
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+        />
+      </span>
+      {error ? <FieldError id={errorId}>{error}</FieldError> : hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
     </div>
   );
 });

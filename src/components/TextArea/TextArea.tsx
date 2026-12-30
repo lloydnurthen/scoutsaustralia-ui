@@ -5,7 +5,7 @@ import { FieldError, FieldHint, useFieldIds } from "../Field/Field";
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   /** The question, in sentence case: "Notes for the committee". */
   label: ReactNode;
-  /** A short hint under the label: "Anything people should know before they come". */
+  /** Help under the box: "Anything people should know before they come". */
   hint?: ReactNode;
   /** What to fix, in plain words. Turns the edge red and marks the box invalid. */
   error?: ReactNode;
@@ -44,7 +44,6 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
       <label className="sa-field__label" htmlFor={controlId}>
         {label}
       </label>
-      {hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
       <textarea
         ref={ref}
         id={controlId}
@@ -66,7 +65,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
           {left === 1 ? "1 character left" : `${left} characters left`}
         </p>
       ) : null}
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+      {error ? <FieldError id={errorId}>{error}</FieldError> : hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
     </div>
   );
 });

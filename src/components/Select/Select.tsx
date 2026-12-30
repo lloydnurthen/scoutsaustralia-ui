@@ -23,7 +23,7 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
 }
 
 /**
- * A drop-down that looks like a text box, with our own navy chevron set in
+ * A drop-down that looks like a text box, with our own chevron set in
  * from the edge so it looks the same in every browser. Use it for more than
  * six options; for two to six, use ChoiceGroup.
  */
@@ -40,7 +40,6 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       <label className="sa-field__label" htmlFor={controlId}>
         {label}
       </label>
-      {hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
       <span className="sa-select-wrap">
       <select
         ref={ref}
@@ -65,7 +64,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         ))}
       </select>
       </span>
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+      {error ? <FieldError id={errorId}>{error}</FieldError> : hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
     </div>
   );
 });

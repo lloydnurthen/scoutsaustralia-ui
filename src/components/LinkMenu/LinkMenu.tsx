@@ -15,7 +15,7 @@ export interface LinkMenuItem {
 }
 
 export interface LinkMenuProps {
-  /** The button's words, in Title Case: "Download". */
+  /** The button's words, in sentence case: "Download". */
   label: string;
   items: LinkMenuItem[];
   /** A 20px icon before the words. */

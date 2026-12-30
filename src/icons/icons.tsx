@@ -30,7 +30,7 @@ import GridViewIcon from "@hugeicons/core-free-icons/GridViewIcon";
 
 /**
  * Line icons from the Hugeicons free set (MIT licence), chosen by Lloyd on
- * 14 December 2026. Drawn as inline SVG at 2px strokes with round ends, in
+ * 14 December 2026. Drawn as inline SVG at 1.5px strokes with round ends, in
  * the colour of the text beside them (currentColor). No icon font and no
  * emoji. Only the icons below are bundled, so apps don't need Hugeicons.
  *
@@ -47,7 +47,7 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "children"> {
 /** Hugeicons' own format: a list of [tag, attributes] pairs. */
 type IconData = readonly (readonly [string, { readonly [key: string]: string | number }])[];
 
-const STROKE = 2;
+const STROKE = 1.5;
 
 /** Draws Hugeicons data with our stroke width, so every icon matches. */
 function draw(data: IconData): ReactNode {

@@ -6,9 +6,9 @@ import { IconError } from "../../icons/icons";
 export function useFieldIds(id: string | undefined, hint: ReactNode, error: ReactNode, describedBy?: string) {
   const autoId = useId();
   const controlId = id ?? `sa-field-${autoId.replace(/:/g, "")}`;
-  const hintId = hint ? `${controlId}-hint` : undefined;
+  // An error takes the hint's place under the box.
+  const hintId = hint && !error ? `${controlId}-hint` : undefined;
   const errorId = error ? `${controlId}-error` : undefined;
-  // The error comes first so screen readers say what to fix before the hint.
   const describedByIds = [errorId, hintId, describedBy].filter(Boolean).join(" ") || undefined;
   return { controlId, hintId, errorId, describedByIds };
 }
@@ -25,7 +25,7 @@ export function FieldHint({ id, children }: { id?: string; children: ReactNode }
 export function FieldError({ id, children }: { id?: string; children: ReactNode }) {
   return (
     <p className="sa-field__error" id={id}>
-      <IconError className="sa-field__error-icon" size={20} />
+      <IconError className="sa-field__error-icon" size={18} />
       <span>
         <span className="sa-visually-hidden">{"Error: "}</span>
         {children}

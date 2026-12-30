@@ -16,6 +16,39 @@
    centre line, 23px in from the right edge, so stacked fields line up. */
 :root { --sa-field-icon-centre: calc(var(--sa-space-4) + 7px); }
 
+/* One focus ring everywhere: 3px, set 2px off the control. Rows and menu
+   items inside a box draw it inside their edge instead. Fields use a halo. */
+:where([class^="sa-"], [class*=" sa-"], [class^="sa-"] :is(a, button, summary)):focus-visible {
+  outline: 3px solid var(--sa-focus);
+  outline-offset: 2px;
+}
+
+/* Text colours, for apps that lay out their own words. */
+.sa-type-title, .sa-type-title-phone, .sa-type-section, .sa-type-group, .sa-type-strong { color: var(--sa-heading); }
+.sa-type-subtitle { color: var(--sa-soft); }
+.sa-type-detail, .sa-type-help { color: var(--sa-quiet); }
+@media (max-width: 599.98px) { .sa-type-title { font-size: 34px; line-height: 38px; } }
+/* Earlier names for the type styles. */
+.sa-type-heading-1 { font: 300 34px/38px var(--sa-font-sans); letter-spacing: -0.03em; color: var(--sa-heading); }
+.sa-type-heading-1-phone { font: 300 34px/38px var(--sa-font-sans); letter-spacing: -0.03em; color: var(--sa-heading); }
+.sa-type-heading-2 { font: 600 24px/32px var(--sa-font-sans); color: var(--sa-heading); }
+.sa-type-heading-3 { font: 600 20px/28px var(--sa-font-sans); color: var(--sa-heading); }
+.sa-type-body-strong { font: 600 16px/26px var(--sa-font-sans); }
+.sa-type-small, .sa-type-hint { font: 400 14px/20px var(--sa-font-sans); }
+.sa-type-pill, .sa-type-eyebrow, .sa-type-table-head { font: 600 14px/20px var(--sa-font-sans); }
+@media (min-width: 600px) { .sa-type-heading-1 { font-size: 48px; line-height: 56px; } }
+
+/* A navy band on a light page. Everything inside uses its on-navy colours. */
+.sa-on-navy { background: var(--sa-ground); color: var(--sa-content); }
+
+/* Parts that arrive open from where they were asked for. */
+@keyframes sa-open { from { opacity: 0; scale: 0.94; translate: 0 -6px; } }
+@keyframes sa-rise { from { opacity: 0; scale: 0.98; translate: 0 24px; } }
+@keyframes sa-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  [class^="sa-"], [class*=" sa-"], [class^="sa-"]::before, [class^="sa-"]::after { animation: none !important; transition: none !important; }
+}
+
 /* Drop-down menus close on a tap outside with no page scripts: while one is
    open, its summary stretches an invisible layer over the page (below the
    panel), so a tap anywhere else lands on the summary and closes it. An
@@ -38,10 +71,9 @@
    top edge of the page into the status bar, and shows this colour when the
    page is pulled past its top or bottom. Navy here matches the TopBar above
    and the footer below, so no white shows through. The body keeps the page
-   colour, so content still sits on white. Dark mode swaps --sa-navy to white,
-   so it uses the page colour there instead (see theme-dark.css). */
-html { background: var(--sa-navy); }
-body { background: var(--sa-page); }
+   colour, so content still sits on white. It stays navy in dark mode. */
+html { background: var(--sa-brand-navy); }
+body { background: var(--sa-ground); }
 
 /* No bounce past the top or bottom. With the TopBar sticky, pulling the page
    down would open a white gap between the clock and the top bar. */

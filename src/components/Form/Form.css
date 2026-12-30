@@ -1,9 +1,12 @@
-/* Form layout: fields 20px apart; sections with a heading. Every value is a token. */
-.sa-form { display: flex; flex-direction: column; gap: var(--sa-space-5); max-width: 36rem; font-family: var(--sa-font-sans); }
+/* Form layout: fields 20px apart; sections with a heading. */
+.sa-form { display: flex; flex-direction: column; gap: 20px; max-width: 36rem; font-family: var(--sa-font-sans); }
 .sa-form .sa-button-row { margin-top: var(--sa-space-1); }
-.sa-form-section { margin: 0; padding: 0; border: 0; min-width: 0; }
-.sa-form-section + .sa-form-section { margin-top: var(--sa-space-3); }
-.sa-form-section__title { padding: 0; margin-bottom: var(--sa-space-3); color: var(--sa-navy); font-size: var(--sa-text-xl); font-weight: 800; line-height: 1.15; }
-.sa-form-section__description { margin: 0 0 var(--sa-space-4); color: var(--sa-text); font-size: var(--sa-text-base); line-height: 1.55; }
-.sa-form-section__fields { display: flex; flex-direction: column; gap: var(--sa-space-5); }
+.sa-form-section { min-width: 0; margin: 0; padding: 0; border: 0; }
+.sa-form-section + .sa-form-section { margin-top: 20px; }
+.sa-form-section__title { margin-bottom: var(--sa-space-3); padding: 0; color: var(--sa-heading); font-size: var(--sa-text-xl); font-weight: 600; line-height: 28px; }
+.sa-form-section__description { margin: 0 0 var(--sa-space-4); color: var(--sa-soft); font-size: var(--sa-text-base); line-height: 26px; }
+.sa-form-section__fields { display: flex; flex-direction: column; gap: 20px; }
+/* Two short fields side by side, once there's room. */
+.sa-form__pair { display: grid; gap: 20px; }
+@media (min-width: 480px) { .sa-form__pair { grid-template-columns: 1fr 1fr; } }
 .sa-error-summary { scroll-margin-top: var(--sa-space-6); }

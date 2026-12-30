@@ -1,27 +1,14 @@
-/* Skeleton: sa-neutral-bg shapes on the page, sa-surface shapes in a card. */
+/* Skeleton: the shape of what's coming, with a gentle pulse. */
 .sa-loading { font-family: var(--sa-font-sans); }
-.sa-skeleton {
-  display: block;
-  background: var(--sa-neutral-bg);
-  animation: sa-skeleton-pulse 1.6s ease-in-out infinite;
-}
-.sa-skeleton--text { width: 100%; height: 1rem; margin: 0.3rem 0; border-radius: var(--sa-radius-small); }
+.sa-skeleton { display: block; border-radius: var(--sa-radius-small); background: var(--sa-skeleton); animation: sa-skeleton-pulse 1.4s var(--sa-ease) infinite alternate; }
+.sa-skeleton--text { width: 100%; height: 14px; margin: 6px 0; }
 .sa-skeleton--block { width: 100%; height: 8rem; border-radius: var(--sa-radius-control); }
 .sa-skeleton--circle { flex: none; width: var(--sa-touch); height: var(--sa-touch); border-radius: 50%; }
-@keyframes sa-skeleton-pulse { 50% { opacity: 0.55; } }
+.sa-skeleton--button { width: 120px; height: var(--sa-touch); border-radius: var(--sa-radius-pill); }
+@keyframes sa-skeleton-pulse { to { opacity: 0.5; } }
 @media (prefers-reduced-motion: reduce) { .sa-skeleton { animation: none; } }
-
-.sa-skeleton-rows { display: flex; flex-direction: column; }
-.sa-skeleton-row { display: flex; align-items: center; gap: var(--sa-space-4); padding: var(--sa-space-4) 0; border-bottom: 1px solid var(--sa-border); }
+.sa-skeleton-rows { overflow: hidden; background: var(--sa-surface); border: 1px solid var(--sa-line-outline); border-radius: var(--sa-radius); }
+.sa-skeleton-row { box-sizing: border-box; display: flex; align-items: center; gap: 14px; min-height: 68px; padding: var(--sa-space-3) 20px; }
+.sa-skeleton-row + .sa-skeleton-row { border-top: 1px solid var(--sa-line-row); }
 .sa-skeleton-row__lines { flex: 1 1 auto; }
-.sa-skeleton-card {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sa-space-2);
-  padding: var(--sa-space-6);
-  background: var(--sa-panel);
-  border-radius: var(--sa-radius);
-}
-.sa-skeleton-card .sa-skeleton { background: var(--sa-surface); }
-@media (min-width: 768px) { .sa-skeleton-card { padding: var(--sa-space-8); } }
+.sa-skeleton-card { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--sa-space-2); padding: var(--sa-space-6); background: var(--sa-surface); border: 1px solid var(--sa-line-outline); border-radius: var(--sa-radius); }

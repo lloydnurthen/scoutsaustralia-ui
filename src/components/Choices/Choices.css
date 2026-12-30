@@ -1,36 +1,47 @@
-/* Choice boxes: radio buttons and tick boxes as white boxes you can tap
-   anywhere on. Every value is a token. */
-.sa-choices { box-sizing: border-box; margin: 0; padding: 0; border: 0; min-width: 0; font-family: var(--sa-font-sans); display: flex; flex-direction: column; gap: var(--sa-space-2); }
-.sa-choices__legend { padding: 0; margin-bottom: var(--sa-space-2); font-size: var(--sa-text-base); font-weight: 700; line-height: 1.55; color: var(--sa-navy); }
-.sa-choices__list { display: flex; flex-direction: column; gap: var(--sa-space-2); }
-
-.sa-choice {
+/* Tick boxes and radio buttons. The whole row is the target. */
+.sa-choices { box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; border: 0; font-family: var(--sa-font-sans); }
+.sa-choices > * + .sa-field__hint, .sa-choices > * + .sa-field__error { margin-top: var(--sa-space-1); }
+.sa-choices__legend { padding: 0; font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; color: var(--sa-content); }
+.sa-choices__list { display: flex; flex-direction: column; }
+.sa-choice { box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--sa-space-3); min-height: var(--sa-touch); padding: 10px 0; color: var(--sa-content); font-size: var(--sa-text-base); line-height: 24px; cursor: pointer; }
+.sa-choice__input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
   box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: var(--sa-space-3);
-  min-height: var(--sa-touch);
-  padding: var(--sa-space-2) var(--sa-space-3);
-  border: 1px solid var(--sa-control-border);
-  border-radius: var(--sa-radius-control);
-  background: var(--sa-input-bg);
-  color: var(--sa-input-text);
-  font-size: var(--sa-text-base);
-  line-height: 1.4;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  border: 1.5px solid var(--sa-line-field);
+  border-radius: 7px;
+  background: var(--sa-surface);
   cursor: pointer;
+  transition: background-color var(--sa-fast), border-color var(--sa-fast), box-shadow var(--sa-fast);
 }
-.sa-choice:hover:not(:has(.sa-choice__input:disabled)) { border-color: var(--sa-navy); }
-.sa-choice__input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--sa-blue); cursor: pointer; }
-.sa-choice__input:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+.sa-choice__input[type="radio"] { border-radius: 50%; }
+.sa-choice__input::after { content: ""; display: none; width: 16px; height: 16px; background: var(--sa-on-primary); }
+.sa-choice__input[type="checkbox"]::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 14l3.5 3.5L19 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 14l3.5 3.5L19 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.sa-choice__input[type="radio"]::after { width: 8px; height: 8px; border-radius: 50%; }
+.sa-choice__input:is(:checked, :indeterminate[type="checkbox"]) { background: var(--sa-primary); border-color: var(--sa-primary); animation: sa-tick var(--sa-base) var(--sa-settle); }
+.sa-choice__input:is(:checked, :indeterminate[type="checkbox"])::after { display: block; }
+.sa-choice__input[type="checkbox"]:indeterminate::after { width: 10px; height: 2px; -webkit-mask: none; mask: none; }
+@keyframes sa-tick { from { scale: 0.72; } }
+.sa-choice:hover .sa-choice__input:enabled { box-shadow: 0 0 0 5px var(--sa-tonal); }
 .sa-choice__text { display: flex; flex-direction: column; min-width: 0; }
-.sa-choice__hint { font-size: var(--sa-text-md); font-weight: 300; color: var(--sa-text); }
+.sa-choice__hint { font-size: var(--sa-text-md); line-height: 20px; color: var(--sa-quiet); }
+.sa-choices--error .sa-choice__input:not(:checked) { border-color: var(--sa-error-line); }
+.sa-choice:has(.sa-choice__input:disabled) { color: var(--sa-quiet); cursor: not-allowed; }
+.sa-choice__input:disabled { background: var(--sa-disabled); cursor: not-allowed; }
+.sa-choice__input:disabled:checked { background: var(--sa-off); border-color: transparent; }
 
-/* Chosen: blue edge and pale blue fill, plus the tick or dot itself. */
-.sa-choice:has(.sa-choice__input:checked) { border-color: var(--sa-blue); box-shadow: inset 0 0 0 1px var(--sa-blue); background: var(--sa-info-bg); }
-
-/* Error: red edges on every box. */
-.sa-choices--error .sa-choice { border-color: var(--sa-danger); }
-
-/* Disabled: solid grey, like a disabled button. */
-.sa-choice:has(.sa-choice__input:disabled) { background: var(--sa-neutral-bg); border-color: var(--sa-off); color: var(--sa-todo); cursor: not-allowed; }
-.sa-choice__input:disabled { cursor: not-allowed; }
+/* Boxes: for choices that need a line of explanation. */
+.sa-choices--boxed .sa-choices__list { gap: var(--sa-space-2); margin-top: var(--sa-space-2); }
+.sa-choices--boxed .sa-choice { padding: 12px var(--sa-space-4); border: 1px solid var(--sa-line-outline); border-radius: var(--sa-radius-menu); background: var(--sa-surface); }
+.sa-choices--boxed .sa-choice:has(:checked) { background: var(--sa-selected); border-color: var(--sa-selected-line); }
+.sa-choices--boxed .sa-choice:has(:checked) .sa-choice__hint { color: var(--sa-soft); }

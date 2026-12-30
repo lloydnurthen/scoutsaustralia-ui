@@ -1,21 +1,7 @@
-/* Pill: a word on a soft colour, fully rounded. */
-.sa-pill {
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
-  padding: 3px var(--sa-space-3);
-  border-radius: var(--sa-radius-pill);
-  font-family: var(--sa-font-sans);
-  font-size: var(--sa-text-sm);
-  font-weight: 700;
-  line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  vertical-align: middle;
-}
+/* Pill: a status label. The same look as Tag, with its own tone names. */
+.sa-pill { display: inline-flex; align-items: center; box-sizing: border-box; max-width: 100%; min-height: 26px; padding: 3px 10px; border-radius: var(--sa-radius-pill); font: 600 var(--sa-text-md)/20px var(--sa-font-sans); white-space: nowrap; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; }
 .sa-pill--success { background: var(--sa-success-bg); color: var(--sa-success-text); }
-.sa-pill--waiting { background: var(--sa-amber-bg); color: var(--sa-amber-text); }
-.sa-pill--neutral { background: var(--sa-neutral-bg); color: var(--sa-text); }
+.sa-pill--waiting { background: var(--sa-warning-bg); color: var(--sa-warning-text); }
+.sa-pill--neutral { background: var(--sa-neutral-bg); color: var(--sa-neutral-text); }
 .sa-pill--error { background: var(--sa-error-bg); color: var(--sa-error-text); }
-.sa-pill--info { background: var(--sa-info-bg); color: var(--sa-navy); }
+.sa-pill--info { background: var(--sa-info-bg); color: var(--sa-info); }

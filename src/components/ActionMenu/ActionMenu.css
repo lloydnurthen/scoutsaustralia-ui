@@ -1,6 +1,7 @@
-/* ActionMenu: a button and a white pop-up list of 48px actions. */
+/* ActionMenu: a button and a white pop-up list of actions. */
 .sa-actions { position: relative; display: inline-block; font-family: var(--sa-font-sans); }
-.sa-actions__button { gap: var(--sa-space-2); }
+.sa-actions__button > svg { transition: transform var(--sa-base) var(--sa-glide); }
+.sa-actions__button[aria-expanded="true"] > svg { transform: rotate(180deg); }
 .sa-actions__icon-button {
   display: inline-grid;
   place-items: center;
@@ -9,46 +10,49 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--sa-tonal);
-  color: var(--sa-navy);
+  background: none;
+  color: var(--sa-on-tonal);
   cursor: pointer;
 }
-.sa-actions__icon-button:hover { background: var(--sa-tonal-hover); }
-.sa-actions__icon-button[aria-expanded="true"] { background: var(--sa-calendar-hover); }
-.sa-actions__icon-button:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+.sa-actions__icon-button:hover { background: var(--sa-hover); }
+.sa-actions__icon-button[aria-expanded="true"] { background: var(--sa-selected); }
 .sa-actions__menu {
   box-sizing: border-box;
   position: absolute;
   top: calc(100% + var(--sa-space-2));
   z-index: 30;
-  min-width: 12rem;
-  max-width: min(20rem, calc(100vw - 2 * var(--sa-gutter)));
+  width: min(260px, calc(100vw - 2 * var(--sa-gutter)));
   margin: 0;
-  padding: var(--sa-space-2) 0;
+  padding: 6px;
   list-style: none;
-  background: var(--sa-surface);
-  border-radius: var(--sa-radius-control);
+  background: var(--sa-raised);
+  border-radius: var(--sa-radius-menu);
   box-shadow: var(--sa-shadow-pop);
+  animation: sa-open var(--sa-base) var(--sa-glide);
+  transform-origin: top left;
 }
 .sa-actions--start .sa-actions__menu { left: 0; }
-.sa-actions--end .sa-actions__menu { right: 0; }
+.sa-actions--end .sa-actions__menu { right: 0; transform-origin: top right; }
 .sa-actions__item {
   box-sizing: border-box;
   display: flex;
   align-items: center;
+  gap: var(--sa-space-3);
   width: 100%;
   min-height: var(--sa-touch);
-  padding: var(--sa-space-2) var(--sa-space-4);
+  padding: var(--sa-space-2) var(--sa-space-3);
   border: 0;
-  background: transparent;
-  color: var(--sa-navy);
-  font: inherit;
-  font-size: var(--sa-text-base);
-  font-weight: 700;
+  border-radius: var(--sa-radius-item);
+  background: none;
+  color: var(--sa-content);
+  font: 400 var(--sa-text-control)/20px var(--sa-font-sans);
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
-.sa-actions__item:hover,
-.sa-actions__item:focus { background: var(--sa-hover); outline: none; }
-.sa-actions__item:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; }
+.sa-actions__item:hover, .sa-actions__item:focus { background: var(--sa-hover); outline: none; }
+.sa-actions__item:focus-visible { outline: 3px solid var(--sa-focus); outline-offset: -3px; }
+/* Anything destructive comes last, after a line. */
 .sa-actions__item--danger { color: var(--sa-danger); }
+li:not(:has(.sa-actions__item--danger)) + li:has(> .sa-actions__item--danger) { margin-top: 9px; }
+li:not(:has(.sa-actions__item--danger)) + li:has(> .sa-actions__item--danger)::before { content: ""; display: block; margin: 0 var(--sa-space-3) var(--sa-space-1); border-top: 1px solid var(--sa-line); }

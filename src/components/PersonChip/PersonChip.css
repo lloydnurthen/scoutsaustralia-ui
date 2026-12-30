@@ -1,36 +1,42 @@
-/* PersonChip: 48px tall, fully rounded, white with a thin edge. */
+/* PersonChip: a chosen person or tag, 36px tall and fully rounded. */
 .sa-chips { display: flex; flex-wrap: wrap; gap: var(--sa-space-2); margin: 0; padding: 0; list-style: none; }
 .sa-chip {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: var(--sa-space-2);
+  gap: 6px;
   max-width: 100%;
-  min-height: var(--sa-touch);
-  padding: 0 var(--sa-space-4) 0 var(--sa-space-2);
-  border: 1px solid var(--sa-control-border);
+  height: var(--sa-control-small);
+  padding: 0 var(--sa-space-3);
+  border: 0;
   border-radius: var(--sa-radius-pill);
-  background: var(--sa-surface);
-  color: var(--sa-navy);
-  font-family: var(--sa-font-sans);
-  font-size: var(--sa-text-base);
-  font-weight: 700;
+  background: var(--sa-tonal);
+  color: var(--sa-heading);
+  font: 600 var(--sa-text-md)/20px var(--sa-font-sans);
 }
-.sa-chip--removable { padding-right: 0; }
+.sa-chip:has(.sa-avatar) { padding-left: 4px; }
+.sa-chip .sa-avatar:not([class*="s "]) { background: var(--sa-raised); }
 .sa-chip__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sa-chip__remove {
+  position: relative;
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: var(--sa-touch);
-  height: var(--sa-touch);
-  margin: -1px -1px -1px calc(var(--sa-space-1) * -1);
+  width: 24px;
+  height: 24px;
+  margin-right: -6px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: transparent;
-  color: var(--sa-navy);
+  background: none;
+  color: inherit;
   cursor: pointer;
 }
-.sa-chip__remove:hover { background: var(--sa-hover); }
-.sa-chip__remove:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; }
+/* 24px to look at, 44px to press. */
+.sa-chip__remove::after { content: ""; position: absolute; inset: -10px; }
+.sa-chip__remove:hover { background: var(--sa-tonal-press); }
+.sa-chip--add { border: 1.5px dashed var(--sa-line-field); background: none; color: var(--sa-on-tonal); cursor: pointer; position: relative; }
+.sa-chip--add::after { content: ""; position: absolute; inset: -5px 0; }
+.sa-chip--add:hover { background: var(--sa-hover); }
+/* Room between rows of chips for a thumb. */
+.sa-chips:has(.sa-chip__remove) { row-gap: var(--sa-space-3); }

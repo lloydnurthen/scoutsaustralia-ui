@@ -26,14 +26,15 @@ export interface ChoiceGroupProps {
   defaultValue?: string | string[];
   onChange?: (value: string | string[], event: ChangeEvent<HTMLInputElement>) => void;
   required?: boolean;
+  /** Draws each choice as a box, for choices that need a line of explanation. */
+  boxed?: boolean;
   className?: string;
 }
 
 const asArray = (v: string | string[] | undefined) => (v === undefined ? undefined : Array.isArray(v) ? v : [v]);
 
 /**
- * Radio buttons or tick boxes as white boxes you can tap anywhere on. The
- * chosen box turns blue with a pale blue fill. Use for two to six options;
+ * Radio buttons or tick boxes. The whole row is the target. Use for two to six options;
  * for more, use Select.
  */
 export function ChoiceGroup({
@@ -47,10 +48,11 @@ export function ChoiceGroup({
   defaultValue,
   onChange,
   required,
+  boxed,
   className,
 }: ChoiceGroupProps) {
   const base = `sa-choices-${useId().replace(/:/g, "")}`;
-  const hintId = hint ? `${base}-hint` : undefined;
+  const hintId = hint && !error ? `${base}-hint` : undefined;
   const errorId = error ? `${base}-error` : undefined;
   const describedBy = [errorId, hintId].filter(Boolean).join(" ") || undefined;
   const selected = asArray(value);
@@ -65,13 +67,11 @@ export function ChoiceGroup({
 
   return (
     <fieldset
-      className={["sa-choices", error && "sa-choices--error", className].filter(Boolean).join(" ")}
+      className={["sa-choices", error && "sa-choices--error", boxed && "sa-choices--boxed", className].filter(Boolean).join(" ")}
       aria-describedby={describedBy}
       aria-invalid={type === "radio" && error ? true : undefined}
     >
       <legend className="sa-choices__legend">{legend}</legend>
-      {hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
       <div className="sa-choices__list">
         {choices.map((c, i) => {
           const id = `${base}-${i}`;
@@ -102,6 +102,7 @@ export function ChoiceGroup({
           );
         })}
       </div>
+      {error ? <FieldError id={errorId}>{error}</FieldError> : hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
     </fieldset>
   );
 }
@@ -121,7 +122,6 @@ export function Checkbox({ label, hint, error, id, className, ...rest }: Checkbo
   const errorId = error ? `${inputId}-error` : undefined;
   return (
     <div className={["sa-choices", error && "sa-choices--error", className].filter(Boolean).join(" ")}>
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
       <label className="sa-choice" htmlFor={inputId}>
         <input
           id={inputId}
@@ -140,6 +140,7 @@ export function Checkbox({ label, hint, error, id, className, ...rest }: Checkbo
           ) : null}
         </span>
       </label>
+      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
     </div>
   );
 }

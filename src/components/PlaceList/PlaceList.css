@@ -1,52 +1,21 @@
-/* PlaceList: full-width rows of places, 64px tall, a line between each. */
+/* PlaceList: rows of places to go, in white outlined groups. */
 .sa-places { font-family: var(--sa-font-sans); }
-.sa-places__group + .sa-places__group { margin-top: var(--sa-space-6); }
-.sa-places__label {
-  margin: 0 0 var(--sa-space-2);
-  font-size: var(--sa-text-md);
-  font-weight: 800;
-  color: var(--sa-text);
-}
-.sa-places ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--sa-border); }
-.sa-places li { border-bottom: 1px solid var(--sa-border); }
-.sa-places a {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: var(--sa-space-3);
-  min-height: 64px;
-  padding: var(--sa-space-2) var(--sa-space-3);
-  color: var(--sa-navy);
-  text-decoration: none;
-}
+.sa-places__group + .sa-places__group { margin-top: 20px; }
+.sa-places__label { margin: 0 0 var(--sa-space-2); font-size: var(--sa-text-md); font-weight: 600; line-height: 20px; color: var(--sa-quiet); }
+.sa-places ul { margin: 0; padding: 0; list-style: none; overflow: hidden; background: var(--sa-surface); border: 1px solid var(--sa-line-outline); border-radius: var(--sa-radius); }
+.sa-places li + li { border-top: 1px solid var(--sa-line-row); }
+.sa-places a { box-sizing: border-box; display: flex; align-items: center; gap: 14px; min-height: 68px; padding: var(--sa-space-3) 20px; color: var(--sa-content); text-decoration: none; }
+@media (max-width: 599.98px) { .sa-places a { padding-inline: var(--sa-space-4); } }
 .sa-places a:hover { background: var(--sa-hover); }
-.sa-places a[aria-current="page"] { background: var(--sa-selected); box-shadow: inset 4px 0 0 var(--sa-yellow); }
-.sa-places a:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: -3px; }
-.sa-places__text { display: flex; flex: 1 1 auto; flex-direction: column; gap: 2px; min-width: 0; }
-.sa-places__title { font-size: var(--sa-text-base); font-weight: 800; overflow-wrap: anywhere; }
-.sa-places__detail { font-size: var(--sa-text-md); color: var(--sa-text); }
-.sa-places__count {
-  flex: none;
-  min-width: 24px;
-  padding: 2px var(--sa-space-2);
-  box-sizing: border-box;
-  border-radius: var(--sa-radius-pill);
-  background: var(--sa-danger);
-  color: var(--sa-on-navy);
-  font-size: var(--sa-text-sm);
-  font-weight: 900;
-  text-align: center;
-}
-.sa-places__chevron { flex: none; }
-.sa-places__icon {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--sa-radius-pill);
-  background: var(--sa-tonal);
-  color: var(--sa-navy);
-}
-.sa-places__value { flex: 0 1 auto; min-width: 0; font-size: var(--sa-text-md); color: var(--sa-text); text-align: right; overflow-wrap: anywhere; }
+.sa-places a:active { background: var(--sa-press); }
+.sa-places a[aria-current="page"] { background: var(--sa-selected); }
+.sa-places a:focus-visible { outline-offset: -3px; border-radius: var(--sa-radius); }
+.sa-places__text { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
+.sa-places__title { font-size: var(--sa-text-base); font-weight: 600; line-height: 26px; color: var(--sa-heading); overflow-wrap: anywhere; }
+.sa-places__detail { font-size: var(--sa-text-md); line-height: 20px; color: var(--sa-quiet); }
+.sa-places a:is(:active, [aria-current="page"]) :is(.sa-places__detail, .sa-places__value) { color: var(--sa-soft); }
+.sa-places__count { box-sizing: border-box; flex: none; min-width: 22px; padding: 0 6px; border-radius: var(--sa-radius-pill); background: var(--sa-selected); color: var(--sa-on-tonal); font-size: var(--sa-text-md); font-weight: 600; line-height: 22px; text-align: center; }
+.sa-places a[aria-current="page"] .sa-places__count { background: var(--sa-raised); }
+.sa-places__chevron { flex: none; color: var(--sa-line-field); }
+.sa-places__icon { display: grid; flex: none; place-items: center; width: var(--sa-touch); height: var(--sa-touch); border-radius: var(--sa-radius-control); background: var(--sa-tile); color: var(--sa-heading); }
+.sa-places__value { flex: 0 1 auto; min-width: 0; font-size: var(--sa-text-md); line-height: 20px; color: var(--sa-quiet); text-align: right; overflow-wrap: anywhere; }

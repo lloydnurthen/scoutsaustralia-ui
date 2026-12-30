@@ -1,80 +1,51 @@
-/* ProgressBar and StepList. Every value is a token. */
+/* ProgressBar: 6px, always with words. */
 .sa-progress { display: flex; flex-direction: column; gap: var(--sa-space-2); font-family: var(--sa-font-sans); }
-.sa-progress__words { display: flex; justify-content: space-between; gap: var(--sa-space-3); font-size: var(--sa-text-base); line-height: 1.4; }
-.sa-progress__label { font-weight: 700; color: var(--sa-navy); }
-.sa-progress__value { color: var(--sa-text); font-variant-numeric: tabular-nums; }
-.sa-progress__track {
-  box-sizing: border-box;
-  height: 12px;
-  overflow: hidden;
-  border: 1px solid var(--sa-control-border);
-  border-radius: var(--sa-radius-pill);
-  background: var(--sa-surface);
-}
-.sa-progress__fill { height: 100%; background: var(--sa-blue); border-radius: var(--sa-radius-pill); transition: width 200ms ease; }
-.sa-progress__track--unknown {
-  background: repeating-linear-gradient(-45deg, var(--sa-tonal) 0 8px, var(--sa-surface) 8px 16px);
-}
-@media (prefers-reduced-motion: reduce) { .sa-progress__fill { transition: none; } }
+.sa-progress__words { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sa-space-3); }
+.sa-progress__label { font-size: var(--sa-text-base); line-height: 26px; font-weight: 600; color: var(--sa-heading); }
+.sa-progress__value { font-size: var(--sa-text-md); line-height: 26px; font-weight: 600; color: var(--sa-quiet); font-variant-numeric: tabular-nums; }
+.sa-progress__track { height: 6px; overflow: hidden; border-radius: var(--sa-radius-pill); background: var(--sa-track); }
+.sa-progress__fill { height: 100%; border-radius: var(--sa-radius-pill); background: var(--sa-primary); transition: width var(--sa-slow) var(--sa-glide); }
+.sa-progress--done .sa-progress__fill { background: var(--sa-success-text); }
+.sa-progress--failed .sa-progress__fill { background: var(--sa-error-line); }
+.sa-progress__track--unknown::before { content: ""; display: block; width: 36%; height: 100%; border-radius: var(--sa-radius-pill); background: var(--sa-primary); animation: sa-progress-go 1.4s var(--sa-ease) infinite alternate; }
+@keyframes sa-progress-go { to { transform: translateX(178%); } }
+@media (prefers-reduced-motion: reduce) { .sa-progress__fill { transition: none; } .sa-progress__track--unknown::before { animation: none; } }
 
+/* StepList: where you are in a longer task. */
 .sa-steps { font-family: var(--sa-font-sans); }
-.sa-steps__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--sa-space-1); }
-.sa-steps__link {
-  box-sizing: border-box;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sa-space-3);
-  min-height: var(--sa-touch);
-  padding: var(--sa-space-3) var(--sa-space-3);
-  border-radius: var(--sa-radius-control);
-  color: var(--sa-navy);
-  font-size: var(--sa-text-base);
-  font-weight: 700;
-  line-height: 1.4;
-  text-decoration: none;
-}
+.sa-steps__list { display: flex; flex-direction: column; gap: var(--sa-space-1); margin: 0; padding: 0; list-style: none; }
+.sa-steps__link { box-sizing: border-box; display: flex; align-items: center; gap: var(--sa-space-3); min-height: 48px; padding: var(--sa-space-2) var(--sa-space-3); border-radius: var(--sa-radius-control); color: var(--sa-soft); font-size: var(--sa-text-base); line-height: 24px; text-decoration: none; }
 .sa-steps__link:hover { background: var(--sa-hover); }
-.sa-steps__link--current { background: var(--sa-selected); font-weight: 900; }
-.sa-steps__link:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
-.sa-steps__dot {
-  box-sizing: border-box;
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  font-size: var(--sa-text-sm);
-  font-weight: 900;
-}
-.sa-steps__dot--done { background: var(--sa-done); color: var(--sa-on-navy); }
-.sa-steps__dot--started { background: var(--sa-yellow); color: var(--sa-navy); }
-.sa-steps__dot--todo { border: 2px solid var(--sa-todo); color: var(--sa-todo); }
-.sa-steps__text { display: flex; flex-direction: column; gap: 2px; padding-top: 1px; }
-.sa-steps__note { font-size: var(--sa-text-md); font-weight: 700; color: var(--sa-amber-note); }
+.sa-steps__link--current { background: var(--sa-selected); color: var(--sa-heading); font-weight: 600; }
+.sa-steps__link:focus-visible { outline-offset: -3px; }
+.sa-steps__dot { box-sizing: border-box; display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; font-size: var(--sa-text-md); line-height: 1; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--sa-line-field); color: var(--sa-quiet); }
+.sa-steps__link--current .sa-steps__dot { box-shadow: inset 0 0 0 1.5px var(--sa-heading); color: var(--sa-heading); }
+.sa-steps__link .sa-steps__dot--done { background: var(--sa-done); color: var(--sa-on-done); box-shadow: none; }
+.sa-steps__link .sa-steps__dot--problem { background: var(--sa-error-line); color: var(--sa-surface); box-shadow: none; }
+.sa-steps__text { display: flex; flex-direction: column; min-width: 0; }
+.sa-steps__note { font-size: var(--sa-text-md); line-height: 20px; font-weight: 400; color: var(--sa-quiet); }
+.sa-steps__link--current .sa-steps__note { color: var(--sa-soft); }
 
-/* Phone: one line, "Step 2 of 4: Medical", that opens to the full list. */
-.sa-steps__phone summary {
-  display: flex;
-  align-items: center;
-  gap: var(--sa-space-1);
-  min-height: var(--sa-touch);
-  padding: 0 var(--sa-space-4);
-  border-radius: var(--sa-radius-control);
-  background: var(--sa-panel);
-  color: var(--sa-navy);
-  font-size: var(--sa-text-base);
-  cursor: pointer;
-}
-.sa-steps__phone summary:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+/* Phone: "Step 2 of 4", a bar for each step, and the full list a tap away. */
+.sa-steps__phone summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 var(--sa-space-2); min-height: var(--sa-touch); list-style: none; cursor: pointer; border-radius: var(--sa-radius-small); color: var(--sa-heading); }
 .sa-steps__phone summary::-webkit-details-marker { display: none; }
-.sa-steps__phone summary { list-style: none; justify-content: space-between; }
-.sa-steps__arrow { flex: none; transition: transform 150ms ease; }
+.sa-steps__where { font-size: var(--sa-text-md); line-height: 20px; font-weight: 600; color: var(--sa-quiet); }
+.sa-steps__where strong { font-weight: 600; color: var(--sa-heading); }
+.sa-steps__arrow { flex: none; transition: transform var(--sa-base) var(--sa-glide); }
 .sa-steps__phone[open] .sa-steps__arrow { transform: rotate(180deg); }
-.sa-steps__phone[open] summary { margin-bottom: var(--sa-space-2); }
+.sa-steps__bars { grid-column: 1 / -1; display: flex; gap: var(--sa-space-2); margin-top: var(--sa-space-2); }
+.sa-steps__bars i { flex: 1; height: 4px; border-radius: 4px; background: var(--sa-track); }
+.sa-steps__bars i[data-on] { background: var(--sa-heading); }
+.sa-steps__phone[open] summary { margin-bottom: var(--sa-space-3); }
 @media (prefers-reduced-motion: reduce) { .sa-steps__arrow { transition: none; } }
 .sa-steps__full { display: none; }
-@media (min-width: 768px) {
-  .sa-steps__phone { display: none; }
-  .sa-steps__full { display: block; }
-}
+@media (min-width: 768px) { .sa-steps__phone { display: none; } .sa-steps__full { display: block; max-width: 320px; } }
+
+/* Steps across the top of a page. */
+.sa-steps--across .sa-steps__list { flex-direction: row; gap: var(--sa-space-2); }
+.sa-steps--across li { flex: 1 1 0; min-width: 0; }
+.sa-steps--across .sa-steps__link { display: block; min-height: var(--sa-touch); padding: 0 0 var(--sa-space-2); border-radius: 4px; background: none; font-size: var(--sa-text-md); line-height: 20px; font-weight: 600; color: var(--sa-quiet); }
+.sa-steps--across .sa-steps__link::before { content: ""; display: block; height: 4px; margin-bottom: 10px; border-radius: 4px; background: var(--sa-track); }
+.sa-steps--across .sa-steps__link:is([data-state="done"], [aria-current])::before { background: var(--sa-heading); }
+.sa-steps--across .sa-steps__link:is(:hover, [aria-current]) { color: var(--sa-heading); }
+.sa-steps--across .sa-steps__dot { display: none; }
