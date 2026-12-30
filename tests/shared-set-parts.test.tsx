@@ -63,6 +63,40 @@ describe("phone numbers", () => {
   it("says what to fix, in plain words", () => {
     expect(phoneProblem("0400 000 000")).toBe("");
     expect(phoneProblem("0400 000")).toMatch(/10 digits/);
+    expect(phoneProblem("1800 000")).toMatch(/1800 numbers have 10 digits/);
+    expect(phoneProblem("13 90 0")).toMatch(/6 digits/);
+    expect(phoneProblem("1234")).toMatch(/^Start with 04/);
+  });
+  it.each([
+    ["1800 000 000", "+611800000000"],
+    ["1300 000 000", "+611300000000"],
+    ["13 90 00", "+61139000"],
+    ["+61 1800 000 000", "+611800000000"],
+    ["02 5550 0000", "+61255500000"],
+  ])("takes the Australian number %s", (typed, stored) => {
+    expect(phoneProblem(typed)).toBe("");
+    expect(wholePhoneNumber(typed)).toBe(stored);
+  });
+  // With no page scripts nothing tidies the number, so the server gets just what was typed.
+  it.each([["+61 400 000 000"], ["+61400000000"], ["+61 (0)400 000 000"], ["(+61) 400 000 000"], ["0011 61 400 000 000"]])(
+    "takes %s on the server, as it was typed",
+    (typed) => {
+      expect(phoneProblem(typed, "AU")).toBe("");
+      expect(phoneProblem(typed, "NZ")).toBe("");
+      expect(wholePhoneNumber(typed, "AU")).toBe("+61400000000");
+    },
+  );
+  it("still finds what's wrong with a whole number", () => {
+    expect(phoneProblem("+61 400 000", "AU")).toMatch(/10 digits/);
+    expect(wholePhoneNumber("+61 400 000", "AU")).toBe("");
+  });
+  it("spaces a free call number when the person leaves the box, with no error", () => {
+    render(<PhoneField label="Work phone" name="work" />);
+    const box = screen.getByRole("textbox", { name: "Work phone" });
+    fireEvent.change(box, { target: { value: "1800000000" } });
+    fireEvent.blur(box);
+    expect(box).toHaveValue("1800 000 000");
+    expect(box).not.toHaveAttribute("aria-invalid");
   });
   it("sets the country when someone pastes a whole number", () => {
     const { container } = render(<PhoneField label="Mobile number" name="mobile" />);

@@ -2,6 +2,7 @@
 // computer widths, and fails if any of these is wrong:
 //   - axe finds a WCAG 2.2 AA problem (including colour contrast)
 //   - the page scrolls sideways
+//   - something you press has less than 44 by 44px to press
 //   - (with --dark, all of the above in dark mode)
 //   - Nunito Sans did not load
 //   - a story logs an error, or its own steps fail
@@ -109,6 +110,33 @@ async function work() {
             if (parseFloat(cs.paddingRight) < 28) out.push(`${name} has too little room for its arrow`);
             return out;
           }),
+          // Presses out from the middle of each control, so an area made
+          // bigger with ::after counts and one covered by a neighbour doesn't.
+          small: [...document.querySelectorAll("#storybook-root :is(a[href], button, input, select, textarea, summary, [role=button])")].flatMap((el) => {
+            if (el.disabled || el.ariaDisabled === "true" || !el.checkVisibility({ visibilityProperty: true }) || el.closest(".sa-skip-link")) return [];
+            // While a row is being dragged, nothing else can be pressed.
+            if (el.closest(".sa-reorder--moving")) return [];
+            // A tick box is pressed through its label.
+            const target = (/^(checkbox|radio|file)$/.test(el.type) && (el.closest("label") ?? el.labels?.[0])) || el;
+            // Words inside a sentence are as tall as the sentence.
+            if (getComputedStyle(target).display.startsWith("inline") && [...target.parentElement.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) return [];
+            target.scrollIntoView({ block: "center", inline: "center" });
+            const box = target.getBoundingClientRect();
+            const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
+            const hits = (dx, dy) => {
+              const at = document.elementFromPoint(x + dx, y + dy);
+              return !!at && (target.contains(at) || at.closest("label")?.control === el);
+            };
+            if (box.width < 2 || !hits(0, 0)) return []; // Hidden, or under something that's open.
+            const reach = (dx, dy) => {
+              let n = 0;
+              while (n < 44 && hits(dx * (n + 1), dy * (n + 1))) n++;
+              return n;
+            };
+            const [w, h] = [reach(-1, 0) + reach(1, 0) + 1, reach(0, -1) + reach(0, 1) + 1];
+            const name = (el.getAttribute("aria-label") || target.textContent.trim() || el.name || el.id).slice(0, 40);
+            return w < 43 || h < 43 ? [`"${name}" has ${w} by ${h}px to press, not 44`] : [];
+          }),
           // Icons at the end of 52px boxes share one centre line, 23px in from the right.
           icons: [
             ...[...document.querySelectorAll("#storybook-root .sa-select-wrap")].filter((w) => w.getClientRects().length).map((w) => {
@@ -126,7 +154,7 @@ async function work() {
     );
     const where = `${story.id} at ${width}px`;
     for (const v of result.violations) problems.push(`${where}: ${v}`);
-    for (const v of [...result.selects, ...result.icons]) problems.push(`${where}: ${v}`);
+    for (const v of [...result.selects, ...new Set(result.small), ...result.icons]) problems.push(`${where}: ${v}`);
     if (threw) problems.push(`${where}: the story logged an error: ${threw}`);
     if (result.sideways) problems.push(`${where}: the page scrolls sideways`);
     if (!result.font) problems.push(`${where}: Nunito Sans did not load`);

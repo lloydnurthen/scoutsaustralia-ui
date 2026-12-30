@@ -5,6 +5,7 @@
 .sa-crumbs__trail li { display: inline-flex; align-items: center; gap: var(--sa-space-2); min-width: 0; }
 .sa-crumbs__sep { flex: none; color: var(--sa-quiet); }
 .sa-crumbs a {
+  position: relative; /* so a heading straight after it doesn't cover its edge */
   display: inline-flex;
   align-items: center;
   gap: var(--sa-space-1);

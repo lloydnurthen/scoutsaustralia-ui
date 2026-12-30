@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Starts on Australia, or on the country we already have for the person. Anyone else can choose their country, or paste the whole number and the country is set for them. Try pasting +64 21 555 0100. With no page scripts, the country is a plain select. The form sends the number as typed and the country's two letters; on the server, `wholePhoneNumber(number, country)` turns them into one number such as +61400000000, and `phoneProblem` says what to fix.",
+          "Starts on Australia, or on the country we already have for the person. Anyone else can choose their country, or paste the whole number and the country is set for them. Try pasting +64 21 555 0100. Australian numbers can be a mobile, a landline, or a 13, 1300 or 1800 number. With no page scripts, the country is a plain select. The form sends the number as typed and the country's two letters; on the server, `wholePhoneNumber(number, country)` turns them into one number such as +61400000000, and `phoneProblem(number, country)` says what to fix. Both also take a whole number, such as +61 400 000 000, in case that's what was typed.",
       },
     },
   },
@@ -31,6 +31,8 @@ const phone = { viewport: { value: "phone" } };
 
 export const Empty: Story = { args: { hint: "We'll only call in an emergency" } };
 export const Filled: Story = { args: { defaultNumber: "0400 000 000" } };
+/** A 13, 1300 or 1800 number is fine too. */
+export const FreeCallNumber: Story = { args: { label: "Work phone", name: "work", defaultNumber: "1800 000 000" } };
 export const FromOverseas: Story = { args: { defaultNumber: "21 555 0100", defaultCountry: "NZ" } };
 export const LongCode: Story = { args: { defaultNumber: "555 0100", defaultCountry: "AG" } };
 export const Optional: Story = { args: { optional: true } };

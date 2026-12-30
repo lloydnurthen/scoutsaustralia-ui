@@ -32,7 +32,7 @@
 .sa-picker__panel--up { top: auto; bottom: calc(100% + var(--sa-space-2)); transform-origin: bottom left; }
 .sa-picker__find { flex: none; min-height: 44px; padding: 0 var(--sa-space-3); border-radius: var(--sa-radius-item); }
 .sa-picker__find > svg { flex: none; color: var(--sa-quiet); }
-.sa-picker__find .sa-box__input { height: 42px; }
+.sa-picker__find .sa-box__input { height: var(--sa-touch); margin-block: -1px; }
 .sa-picker__list { min-height: 0; margin: 6px 0 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
 .sa-picker__option { display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 44px; padding: 10px var(--sa-space-3); border-radius: var(--sa-radius-item); font: 400 var(--sa-text-control)/20px var(--sa-font-sans); cursor: pointer; }
 .sa-picker__option--at { background: var(--sa-hover); }

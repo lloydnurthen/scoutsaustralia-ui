@@ -50,7 +50,7 @@ Run, and make sure every one passes:
 ```sh
 npm run check            # tokens, types, tests, package build, security scan
 npm run build-storybook
-npm run a11y             # axe on every story at 360px and 1280px
+npm run a11y             # axe and 44px targets on every story, at 360px and 1280px
 npm run a11y:dark
 npm run no-js
 ```

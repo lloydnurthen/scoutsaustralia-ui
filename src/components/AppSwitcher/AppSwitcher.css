@@ -35,15 +35,16 @@
 .sa-switcher__chevron { flex: none; opacity: 0.8; transition: transform var(--sa-base) var(--sa-glide); }
 .sa-switcher[open] > .sa-switcher__button .sa-switcher__chevron { transform: rotate(180deg); }
 .sa-switcher--name .sa-switcher__panel { right: auto; left: -8px; width: 224px; padding: 6px; border-radius: var(--sa-radius-control); transform-origin: top left; }
-.sa-switcher--name .sa-switcher__line { margin: 6px 10px; }
-.sa-switcher--name .sa-switcher__label { padding: 6px 10px 2px; font-size: var(--sa-text-caption); line-height: 18px; }
-.sa-switcher__list { margin: 0 0 var(--sa-space-1); padding: 0; list-style: none; }
+.sa-switcher--name .sa-switcher__line { margin: 2px 10px; }
+.sa-switcher--name .sa-switcher__label { padding: 6px 10px 0; font-size: var(--sa-text-caption); line-height: 18px; }
+.sa-switcher__list { margin: 0; padding: 0; list-style: none; }
 .sa-switcher__list .sa-switcher__app { flex-direction: row; gap: var(--sa-space-3); padding: var(--sa-space-1) 10px; border-radius: var(--sa-radius-small); font-size: var(--sa-text-control); line-height: 20px; text-align: left; }
 .sa-switcher--name .sa-switcher__tick { flex: none; margin-left: auto; }
 .sa-switcher--name .sa-switcher__note { padding: var(--sa-space-1) 10px var(--sa-space-2); }
 .sa-switcher--name .sa-switcher__all { padding: 0 10px; border-radius: var(--sa-radius-small); }
 @media (min-width: 768px) { .sa-switcher--name > .sa-switcher__button { padding: 0 6px 0 10px; margin-left: -10px; } }
-@media (min-width: 768px) and (pointer: fine) { .sa-switcher--name :is(.sa-switcher__list .sa-switcher__app, .sa-switcher__all) { min-height: 34px; } }
+/* Each row is 44px to press. Its highlight is 36px, so the list still looks small. */
+.sa-switcher--name :is(.sa-switcher__list .sa-switcher__app, .sa-switcher__all) { padding-block: 0; border-block: 4px solid transparent; border-radius: 12px; background-clip: padding-box; }
 @media (max-width: 767.98px) { .sa-switcher--name .sa-switcher__panel { right: auto; left: max(var(--sa-space-2), calc(100vw - 232px - 25%)); width: 232px; } }
 @media (prefers-reduced-motion: reduce) { .sa-switcher__chevron { transition: none; } }
 @media print { .sa-switcher__panel { display: none; } }

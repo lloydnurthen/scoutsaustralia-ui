@@ -15,6 +15,7 @@
 .sa-filter-pill[open] .sa-filter-pill__chevron { transform: rotate(180deg); }
 .sa-filter-pill__panel { box-sizing: border-box; position: absolute; top: calc(100% + 12px); left: 0; z-index: 40; width: 280px; max-width: calc(100vw - 2 * var(--sa-gutter)); padding: var(--sa-space-2) 14px; border-radius: var(--sa-radius-menu); background: var(--sa-raised); box-shadow: var(--sa-shadow-pop); animation: sa-open var(--sa-base) var(--sa-glide); transform-origin: top left; }
 .sa-filter-pill__panel .sa-choice__label { font-size: var(--sa-text-control); }
+.sa-filter-pill__panel .sa-search--compact { margin-bottom: var(--sa-space-1); }
 .sa-filter-pill__end { display: flex; gap: var(--sa-space-2); padding: var(--sa-space-2) 0; }
 .sa-filter-pills__search { width: 280px; max-width: 100%; }
 @media (min-width: 768px) { .sa-filter-pills__search { margin-left: auto; } }

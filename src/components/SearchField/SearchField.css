@@ -6,9 +6,15 @@
 .sa-search__icon { position: absolute; top: 50%; left: var(--sa-space-4); transform: translateY(-50%); color: var(--sa-quiet); pointer-events: none; }
 
 /* Compact: 36px, or 44px on a touch screen, to match filter pills. */
-.sa-search--compact .sa-search__input { height: var(--sa-control-small); padding: 0 14px 0 38px; border-color: var(--sa-line-outline); border-radius: var(--sa-radius-pill); font-size: var(--sa-text-md); }
-.sa-search--compact .sa-search__input:hover:not(:disabled) { border-color: var(--sa-soft); }
-.sa-search--compact .sa-search__input:focus { border-color: var(--sa-focus); }
+/* The pill is drawn behind the input, so it can look 36px and be 44px to press. */
+.sa-search--compact { isolation: isolate; height: var(--sa-control-small); }
+.sa-search--compact::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 1px solid var(--sa-line-outline); border-radius: var(--sa-radius-pill); background: var(--sa-surface); transition: border-color var(--sa-fast) var(--sa-ease); }
+.sa-search--compact .sa-search__input { height: var(--sa-touch); margin-block: calc((var(--sa-control-small) - var(--sa-touch)) / 2); padding: 0 14px 0 38px; border: 0; border-radius: var(--sa-radius-pill); background: none; font-size: var(--sa-text-md); }
+.sa-search--compact .sa-search__input:is(:focus, :focus-visible) { outline: none; }
+.sa-search--compact:has(.sa-search__input:hover)::before { border-color: var(--sa-soft); }
+.sa-search--compact:has(.sa-search__input:focus)::before { border-color: var(--sa-focus); outline: 3px solid var(--sa-halo); }
+.sa-search--compact:has(.sa-search__input[aria-invalid="true"])::before { border-color: var(--sa-error-line); }
+.sa-search--compact:has(.sa-search__input:disabled)::before { border-color: var(--sa-line-off); background: var(--sa-disabled); }
 .sa-search--compact .sa-search__icon { left: 14px; width: 16px; height: 16px; }
 .sa-search--compact:has(.sa-search__end) .sa-search__input { padding-right: 40px; }
 /* 28px to look at. The area you press is the full height of the box and 44px wide. */
@@ -16,4 +22,4 @@
 .sa-search__end::after { content: ""; position: absolute; inset: -8px; }
 .sa-search__end:hover { background: var(--sa-hover); }
 .sa-search__end:active { background: var(--sa-press); }
-@media (pointer: coarse), (max-width: 599.98px) { .sa-search--compact .sa-search__input { height: var(--sa-touch); font-size: var(--sa-text-base); } }
+@media (pointer: coarse), (max-width: 599.98px) { .sa-search--compact { height: var(--sa-touch); } .sa-search--compact .sa-search__input { margin-block: 0; font-size: var(--sa-text-base); } }

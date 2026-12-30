@@ -11,7 +11,7 @@ The whole library now follows the [Shared component set](https://claude.ai/artif
 ### Added
 
 - **Dates:** EventList, EventTime and TimeZoneField. YearGrid shows teams under teams, and each block can close.
-- **Forms:** PhoneField, NumberField, PasswordField, TagPicker, SearchBar, FileRow and ChosenImage. TextField can count characters, checkboxes can be part ticked, and Select can group its choices.
+- **Forms:** PhoneField (mobiles, landlines, 13, 1300 and 1800 numbers, and numbers from overseas), NumberField, PasswordField, TagPicker, SearchBar, FileRow and ChosenImage. TextField can count characters, checkboxes can be part ticked, and Select can group its choices.
 - **Lists:** ImageCard, FilterPills, ReorderList, ExpandableRow, History, Key, SelectionBar and ShowMore. Table columns can hold numbers and sort, and a table can be loading or empty.
 - **Pages:** PageFrame, PageSection, SectionLinks, SkipLink, FeatureBanner and AnnouncementBar.
 - **Small parts:** TextLink, Popover, GlossaryTerm, Tooltip, AvatarGroup and AddChip, and 20 more icons. ActionMenu can group its items, tick the chosen one and turn one off. Tabs, filter pills and segmented switches can be turned off too.
@@ -23,12 +23,33 @@ The whole library now follows the [Shared component set](https://claude.ai/artif
 1. **Button words are sentence case now.** Change "Save Changes" to "Save changes".
 2. **Fonts are one file.** `NunitoSans-Variable.woff2` replaces the five `.ttf` files. If an app copies or preloads the old files by name, change those lines.
 3. **Logos are SVG and built in.** Leave out `logoSrc` on TopBar and Footer unless the app has its own logo.
-4. **If the app copies our HTML, copy it again** from each docs page's Markup section. These parts changed the most: TopBar, AccountMenu, AppSwitcher, Footer, YearGrid, NotificationList, NotificationSettings, FileUpload and MemberCard. These class names are gone: `sa-account-menu__title`, `sa-avatar--account`, `sa-appearance__title`, `sa-filters__count`, `sa-footer__text`, `sa-link-menu__title`, `sa-upload__box`, `sa-upload__button`, `sa-year__cards` and `sa-year__entry`.
-5. **Section colours** are `--sa-joey`, `--sa-cub`, `--sa-scout`, `--sa-venturer` and `--sa-rover`, in place of `--sa-section-joeys` and the others.
+4. **If the app copies our HTML, copy it again** from each docs page's Markup section. These parts changed the most: TopBar, AccountMenu, AppSwitcher, Footer, YearGrid, NotificationList, NotificationSettings, FileUpload and MemberCard. If the app names our classes in its own HTML, CSS or tests, look for the ones under [Class names that are gone](#class-names-that-are-gone-in-070).
+5. **Section colours** are `--sa-joey`, `--sa-cub`, `--sa-scout`, `--sa-venturer` and `--sa-rover`. They replace `--sa-section-joeys`, `--sa-section-cubs`, `--sa-section-scouts`, `--sa-section-venturers` and `--sa-section-rovers`. The five `--sa-on-section-` colours are gone too, because words no longer sit on a Section's colour.
 6. **YearGrid** takes teams under a team as `rows` inside a row.
 7. **Toggle has no On and Off words beside it.** Take out `onLabel` and `offLabel`.
 8. **Pagination shows "Page 3 of 12" between Previous and Next.** Add `numbers` to keep a link for each page. For browsing a long list, use ShowMore.
 9. **An information Toast is words only,** with no icon or close button. Use the success, warning or error tone for the others.
+
+### Class names that are gone in 0.7.0
+
+These are no longer in our HTML or our styles:
+
+| Part | Gone | Use now |
+| --- | --- | --- |
+| AccountMenu, AppearanceChoice | `sa-avatar--account` | `sa-avatar--36` |
+| AccountMenu, AppearanceChoice | `sa-appearance__title`, `sa-appearance__text`, `sa-appearance__detail` | Nothing. The words sit straight in the choice |
+| FileUpload | `sa-upload__button`, `sa-upload__status` | `sa-upload__zone`, with the words in `sa-upload__words` |
+| Footer | `sa-footer__text` | `sa-footer__words` |
+| MemberCard | `sa-member__status` | Nothing. The status sits beside the Section |
+| NotificationList | `sa-inbox__empty` | EmptyState |
+| TextArea | `sa-textarea__count` | `sa-field__count`, inside `sa-field__foot` |
+| Toggle | `sa-toggle__word` | Nothing. The words On and Off have gone |
+| YearGrid | `sa-year__cards`, `sa-year__card`, `sa-year__card-group`, `sa-year__card-title` | `sa-year__list`, `sa-year__team`, `sa-year__list-group`, `sa-year__team-name` |
+| YearGrid | `sa-year__entry`, `sa-year__entry--struck` | `sa-year__day`, `sa-year__day--struck` |
+| YearGrid | `sa-year__group`, `sa-year__group-title` | `sa-year__heading`, and `sa-year__list-heading` on a phone |
+| YearGrid | `sa-year__mon`, `sa-year__months`, `sa-year__month--none` | Nothing. The month is part of each date on a phone |
+
+These are still in our HTML, but have no style of their own: `sa-account-menu__title`, `sa-chip--removable`, `sa-date__sel--month`, `sa-filters__count`, `sa-link-menu__title`, `sa-steps__dot--started`, `sa-steps__dot--todo`, `sa-toast--info` and `sa-upload__box`.
 
 ## 0.5.0
 

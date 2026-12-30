@@ -57,6 +57,13 @@ const TEXT: [string, string, string, string][] = [
 const MARKS: [string, string, string][] = [
   ["the edge of a field", "line-field", "surface"],
   ["the edge of a field with an error", "error-line", "surface"],
+  ["an outline button's edge, from inside", "line-control", "surface"],
+  ["an outline button's edge, on the page", "line-control", "ground"],
+  ["an outline button's edge, on a blue panel", "line-control", "tile"],
+  ["a danger button's edge, from inside", "danger-line", "surface"],
+  ["a danger button's edge, on the page", "danger-line", "ground"],
+  ["a danger button's edge, on a blue panel", "danger-line", "tile"],
+  ["a field's edge, on the page", "line-field", "ground"],
   ["the focus ring on the page", "focus", "ground"],
   ["the focus ring on a card", "focus", "surface"],
   ["a ticked box or a switch that's on", "primary", "surface"],

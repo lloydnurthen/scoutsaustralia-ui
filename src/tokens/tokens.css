@@ -13,8 +13,8 @@
   --sa-line: #dfe5ec;
   --sa-line-row: #eceff3;
   --sa-line-outline: #dfe5ec;
-  --sa-line-control: #aebac6;
-  --sa-line-field: #8492a0;
+  --sa-line-control: #788796;
+  --sa-line-field: #788796;
   --sa-line-tab: #c6cfd9;
   --sa-line-off: #d5dce5;
   --sa-line-off-mark: #c6cfd9;
@@ -32,7 +32,7 @@
   --sa-selected: #e4ecf7;
   --sa-selected-line: #c3d4ec;
   --sa-danger: #b3261e;
-  --sa-danger-line: #e3a9a5;
+  --sa-danger-line: #d2655e;
   --sa-danger-hover: #fdf1f0;
   --sa-danger-press: #fbe0de;
   --sa-disabled: #eceff3;
@@ -94,7 +94,7 @@
   --sa-input-bg: #ffffff;
   --sa-input-text: #1d2b36;
   --sa-border: #dfe5ec;
-  --sa-control-border: #8492a0;
+  --sa-control-border: #788796;
   --sa-tip-bg: #ffefcc;
   --sa-tip-text: #7a4b00;
   --sa-lilac: #dce5f1;

@@ -17,6 +17,9 @@
 .sa-year__day--struck .sa-year__text { text-decoration: line-through; }
 .sa-year__text { white-space: nowrap; }
 .sa-year__note { font-size: var(--sa-text-xs); font-weight: 400; line-height: 16px; overflow-wrap: anywhere; }
+/* 32px to look at, 44px to press. */
+a.sa-year__day { position: relative; }
+a.sa-year__day::after { content: ""; position: absolute; inset: -6px 0; }
 a.sa-year__day:hover { box-shadow: inset 0 0 0 1px currentColor; }
 
 /* The grid. Cells are painted on the page's ground, so names stay solid while
@@ -53,10 +56,14 @@ a.sa-year__day:hover { box-shadow: inset 0 0 0 1px currentColor; }
 .sa-year__code { display: block; color: var(--sa-quiet); font-size: var(--sa-text-sm); font-weight: 400; line-height: 18px; }
 .sa-year__name a,
 .sa-year__team-name a { color: inherit; text-decoration: none; }
+.sa-year__name a,
+.sa-year__team-name a { position: relative; }
+.sa-year__name a::after,
+.sa-year__team-name a::after { content: ""; position: absolute; inset: -12px 0; }
 .sa-year__name a:hover,
 .sa-year__team-name a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .sa-year__grid .sa-year__day { padding: 0 var(--sa-space-1); }
-.sa-year__day + .sa-year__day { margin-top: 6px; }
+.sa-year__day + .sa-year__day { margin-top: var(--sa-space-3); }
 /* A heading over several blocks. */
 .sa-year__heading th { height: auto; padding: 20px 20px 0; background: var(--sa-ground); color: var(--sa-heading); font-size: var(--sa-text-lg); font-weight: 600; line-height: 28px; }
 .sa-year__heading + .sa-year__block::before { height: 10px; }
@@ -83,6 +90,7 @@ a.sa-year__day:hover { box-shadow: inset 0 0 0 1px currentColor; }
 .sa-year__team-name a { display: inline-flex; align-items: center; min-height: 24px; }
 .sa-year__days { display: flex; flex-wrap: wrap; gap: var(--sa-space-2); margin: 10px 0 0; padding: 0; list-style: none; }
 .sa-year__list .sa-year__day { min-height: var(--sa-touch); padding: 0 14px; }
+.sa-year__list a.sa-year__day::after { inset: 0; }
 .sa-year__empty,
 .sa-year__key { margin: 0; color: var(--sa-quiet); font-size: var(--sa-text-md); line-height: 20px; }
 .sa-year__key { margin-top: var(--sa-space-4); }

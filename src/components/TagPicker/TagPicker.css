@@ -1,6 +1,6 @@
 /* TagPicker: what's chosen sits in the field as chips, then the search. */
 .sa-box--tags { flex-wrap: wrap; gap: 6px; padding: 7px 8px; }
-.sa-box--tags .sa-box__input { width: 80px; min-width: 80px; height: 36px; padding-left: 6px; }
+.sa-box--tags .sa-box__input { width: 80px; min-width: 80px; height: var(--sa-touch); margin-block: -4px; padding-left: 6px; }
 .sa-box--tags.sa-box--disabled .sa-chip { background: var(--sa-track); color: var(--sa-soft); }
 .sa-tags__menu { box-sizing: border-box; position: absolute; top: calc(100% + var(--sa-space-2)); right: -1px; left: -1px; z-index: 40; max-height: 280px; margin: 0; padding: 6px; overflow-y: auto; list-style: none; border-radius: var(--sa-radius-menu); background: var(--sa-raised); box-shadow: var(--sa-shadow-pop); animation: sa-open var(--sa-base) var(--sa-glide); transform-origin: top left; }
 .sa-tags__none { padding: var(--sa-space-3); color: var(--sa-soft); font-size: var(--sa-text-control); line-height: 20px; }
