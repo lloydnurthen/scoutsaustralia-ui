@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { IconProps } from "../../icons/icons";
 import { IconMore } from "../../icons/icons";
+import { safeHref } from "../../hooks/safeUrl";
 
 export interface PhoneTab {
   /** A short id for the place, matched against `current` and `badge`: "events". */
@@ -8,7 +9,7 @@ export interface PhoneTab {
   href: string;
   /** One short word, always shown: "Events". */
   label: string;
-  /** An optional 24px line icon above the word. */
+  /** A line icon above the word. */
   icon?: ComponentType<IconProps>;
   /**
    * The pages a TopBar drop-down holds. On a phone the drop-down is this one
@@ -32,7 +33,7 @@ export interface PhoneTabsProps {
 /**
  * On a phone, places to go become tabs fixed to the bottom of the screen.
  * Tabs are places, never you: My profile lives behind the photo in the
- * TopBar. The current tab sits on a soft blue pill.
+ * TopBar. The current tab is a soft blue block.
  * Plain links in a nav, so they work with no page scripts. Hidden from
  * 768px, where the TopBar shows the same places as words.
  *
@@ -67,9 +68,9 @@ export function PhoneTabs({ items, current, badge = {}, moreHref = "/more" }: Ph
           const count = isMore ? moreCount : countOf(tab);
           return (
             <li key={key}>
-              <a href={href} aria-current={isCurrent ? "page" : undefined}>
+              <a href={safeHref(href)} aria-current={isCurrent ? "page" : undefined}>
                 <span className="sa-phonetabs__icon" aria-hidden="true">
-                  {Icon ? <Icon size={24} /> : null}
+                  {Icon ? <Icon size={22} /> : null}
                   {count > 0 ? <span className="sa-phonetabs__badge">{count > 99 ? "99+" : count}</span> : null}
                 </span>
                 <span className="sa-phonetabs__label">{label}</span>

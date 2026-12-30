@@ -19,7 +19,7 @@ export interface EmptyStateProps {
 }
 
 /**
- * Shown when a list or search has nothing in it: an 88px icon tile, a
+ * Shown when a list or search has nothing in it: an icon tile, a
  * heading, one sentence and one action.
  */
 export function EmptyState({ icon: Icon = IconDocument, heading, headingLevel = 2, children, action, className }: EmptyStateProps) {
@@ -27,7 +27,7 @@ export function EmptyState({ icon: Icon = IconDocument, heading, headingLevel = 
   return (
     <div className={["sa-empty", className].filter(Boolean).join(" ")}>
       <div className="sa-empty__tile">
-        <Icon size={40} />
+        <Icon size={24} />
       </div>
       <Heading className="sa-empty__heading">{heading}</Heading>
       {children ? <p className="sa-empty__text">{children}</p> : null}
@@ -43,7 +43,7 @@ export interface ErrorPageProps {
   children?: ReactNode;
   /** True when the device has no connection. Changes the icon and words. */
   offline?: boolean;
-  /** The Try Again button, or another action. */
+  /** The Try again button, or another action. */
   action?: ReactNode;
   className?: string;
 }

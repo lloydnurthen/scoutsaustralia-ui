@@ -15,7 +15,7 @@
   font: 600 var(--sa-text-md)/20px var(--sa-font-sans);
 }
 .sa-chip:has(.sa-avatar) { padding-left: 4px; }
-.sa-chip .sa-avatar:not([class*="s "]) { background: var(--sa-raised); }
+.sa-chip .sa-avatar:not(.sa-avatar--tinted) { background: var(--sa-raised); }
 .sa-chip__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sa-chip__remove {
   position: relative;

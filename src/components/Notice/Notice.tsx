@@ -78,7 +78,7 @@ export const Notice = forwardRef<HTMLDivElement, NoticeProps>(function Notice(
       tabIndex={tabIndex ?? (focusOnMount ? -1 : undefined)}
       {...rest}
     >
-      <Icon className="sa-notice__icon" size={24} />
+      <Icon className="sa-notice__icon" size={22} />
       <div className="sa-notice__content">
         {title ? (
           <p className="sa-notice__title">

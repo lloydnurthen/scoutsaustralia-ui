@@ -15,7 +15,7 @@ export interface DetailsListProps {
 
 /**
  * Labels and values for one thing, such as a meeting's When, How and Where,
- * or a member's details. Labels are bold navy; a value can hold words, Tags
+ * or a member's details. Labels are quiet; a value can hold words, Tags
  * or links. On narrow phones each label sits above its value; from 480px
  * they sit side by side. A description list, so screen readers pair each
  * label with its value. No scripts.

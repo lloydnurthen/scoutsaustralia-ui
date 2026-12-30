@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 
 export interface SkeletonProps {
-  /** "text" is one line of text; "block" a box such as a card or picture; "circle" an avatar. */
-  shape?: "text" | "block" | "circle";
+  /** "text" is one line of text; "block" a box such as a card or picture; "circle" an avatar; "button" a button. */
+  shape?: "text" | "block" | "circle" | "button";
   /** Any CSS width. Text lines default to 100%. */
   width?: CSSProperties["width"];
   /** Any CSS height. Defaults by shape. */
@@ -60,7 +60,7 @@ export function SkeletonCard() {
       <Skeleton />
       <Skeleton />
       <Skeleton width="70%" />
-      <Skeleton shape="block" width="10rem" height="48px" />
+      <Skeleton shape="button" />
     </div>
   );
 }

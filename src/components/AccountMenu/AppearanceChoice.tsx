@@ -15,14 +15,15 @@ export interface AppearanceChoiceProps {
   className?: string;
 }
 
-const CHOICES: { value: ThemeChoice; title: string; detail?: string }[] = [
-  { value: "auto", title: "Automatic", detail: "Matches your device" },
+const CHOICES: { value: ThemeChoice; title: string }[] = [
+  { value: "auto", title: "Automatic" },
   { value: "light", title: "Light" },
   { value: "dark", title: "Dark" },
 ];
 
 /**
- * Automatic, Light or Dark, as three radio buttons. It lives in the account
+ * Automatic, Light or Dark, as three radio buttons drawn as
+ * one switch. It lives in the account
  * menu, behind the photo. The choice is kept on this device only and applied
  * with data-theme on the html element.
  *
@@ -62,6 +63,7 @@ export function AppearanceChoice({ legend = "Appearance", className }: Appearanc
   return (
     <fieldset className={["sa-appearance", className].filter(Boolean).join(" ")}>
       <legend className="sa-appearance__legend">{legend}</legend>
+      <div className="sa-appearance__choices">
       {CHOICES.map((c) => {
         const id = `${name}-${c.value}`;
         return (
@@ -79,13 +81,11 @@ export function AppearanceChoice({ legend = "Appearance", className }: Appearanc
                 setThemeChoice(c.value);
               }}
             />
-            <span className="sa-appearance__text">
-              <span className="sa-appearance__title">{c.title}</span>
-              {c.detail ? <span className="sa-appearance__detail">{c.detail}</span> : null}
-            </span>
+            <span>{c.title}</span>
           </label>
         );
       })}
+      </div>
     </fieldset>
   );
 }

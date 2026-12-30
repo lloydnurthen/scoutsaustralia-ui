@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import { IconAddSquare, IconMoreVertical, IconShareApple } from "../../icons/icons";
+import { IconAddSquare, IconMoreVertical, IconPhone, IconShareApple } from "../../icons/icons";
 import { safeAction } from "../../hooks/safeUrl";
 
 export interface HomeScreenCardProps {
@@ -8,11 +8,11 @@ export interface HomeScreenCardProps {
   /** The app's home screen icon, at least 96px square. Decorative. */
   iconSrc?: string;
   /**
-   * Not Now posts a form here, so the server can remember it (a cookie) and
-   * stop showing the card, with no page scripts. Leave out to hide Not Now.
+   * Not now posts a form here, so the server can remember it (a cookie) and
+   * stop showing the card, with no page scripts. Leave out to hide Not now.
    */
   dismissAction?: string;
-  /** With React, called instead of posting the form when Not Now is pressed. */
+  /** With React, called instead of posting the form when Not now is pressed. */
   onDismiss?: () => void;
   /** Add the line about notifications on iPhone, for apps that send push notifications. */
   mentionsNotifications?: boolean;
@@ -37,13 +37,13 @@ interface InstallPromptEvent extends Event {
  * A card that suggests putting the app on the home screen, where it opens
  * full screen like an app. Show it on phones, near the top of the home page.
  *
- * Show Me How opens the steps (a details disclosure, so it works with no
+ * Show me how opens the steps (a details disclosure, so it works with no
  * page scripts): Share then Add to Home Screen on iPhone; the menu then Add
- * to Home Screen or Install App on Android. The card hides itself when the
+ * to Home Screen or Install app on Android. The card hides itself when the
  * app is already opened from the home screen, and on computers.
  *
  * With React it shows only the person's own phone's steps, and on Android,
- * when Chrome allows it, Show Me How becomes a one-tap Install App button.
+ * when Chrome allows it, Show me how becomes a one-tap Install app button.
  *
  * ```html
  * <section class="sa-homescreen" aria-labelledby="hs-title">
@@ -53,10 +53,10 @@ interface InstallPromptEvent extends Event {
  *     <p class="sa-homescreen__lead">Opens full screen, like an app.</p></div>
  *   </div>
  *   <details class="sa-homescreen__how">
- *     <summary class="sa-button sa-button--primary">Show Me How</summary>
+ *     <summary class="sa-button sa-button--primary">Show me how</summary>
  *     <div class="sa-homescreen__steps">...</div>
  *   </details>
- *   <form method="post" action="/home-screen/not-now"><button class="sa-button sa-button--outline">Not Now</button></form>
+ *   <form method="post" action="/home-screen/not-now"><button class="sa-button sa-button--secondary">Not now</button></form>
  * </section>
  * ```
  */
@@ -103,7 +103,11 @@ export function HomeScreenCard({
   return (
     <section className={alsoOnComputers ? "sa-homescreen sa-homescreen--everywhere" : "sa-homescreen"} aria-labelledby={titleId}>
       <div className="sa-homescreen__head">
-        {iconSrc ? <img className="sa-homescreen__icon" src={iconSrc} alt="" width={56} height={56} /> : null}
+        {iconSrc ? <img className="sa-homescreen__icon" src={iconSrc} alt="" width={44} height={44} /> : (
+          <span className="sa-homescreen__icon">
+            <IconPhone size={20} />
+          </span>
+        )}
         <div>
           <h2 id={titleId} className="sa-homescreen__title">
             Put {appName} on your home screen
@@ -127,13 +131,13 @@ export function HomeScreenCard({
               setInstall(null);
             }}
           >
-            Install App
+            Install app
           </button>
         </div>
       ) : (
         <div className="sa-homescreen__actions">
         <details className="sa-homescreen__how" open={defaultOpen || undefined}>
-          <summary className="sa-button sa-button--primary">Show Me How</summary>
+          <summary className="sa-button sa-button--primary">Show me how</summary>
           <div className="sa-homescreen__steps">
             {showIos ? (
               <div>
@@ -183,20 +187,20 @@ function NotNow({ action, onDismiss, onHide }: { action?: string; onDismiss?: ()
     return (
       <button
         type="button"
-        className="sa-button sa-button--outline"
+        className="sa-button sa-button--secondary"
         onClick={() => {
           onDismiss();
           onHide();
         }}
       >
-        Not Now
+        Not now
       </button>
     );
   }
   return (
     <form method="post" action={safeAction(action)}>
-      <button type="submit" className="sa-button sa-button--outline">
-        Not Now
+      <button type="submit" className="sa-button sa-button--secondary">
+        Not now
       </button>
     </form>
   );

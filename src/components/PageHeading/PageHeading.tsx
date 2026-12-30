@@ -11,7 +11,7 @@ export interface PageHeadingProps {
   eyebrow?: ReactNode;
   /** Where this page sits. On a phone they become one back link. */
   crumbs?: Crumb[];
-  /** One or two buttons for the whole page, such as Add Meeting. They sit on the right on a computer and under the intro on a phone. */
+  /** One or two buttons for the whole page, such as Add meeting. They sit on the right on a computer and under the intro on a phone. */
   actions?: ReactNode;
 }
 
@@ -29,7 +29,7 @@ export interface PageHeadingProps {
  *       <h1 class="sa-page-heading__title">National Operations Committee</h1>
  *       <p class="sa-page-heading__intro">Saturday 14 March 2027</p>
  *     </div>
- *     <div class="sa-page-heading__actions"><a class="sa-button sa-button--primary" href="/meetings/new">Add Meeting</a></div>
+ *     <div class="sa-page-heading__actions"><a class="sa-button sa-button--primary" href="/meetings/new">Add meeting</a></div>
  *   </div>
  * </header>
  * ```

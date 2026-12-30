@@ -40,7 +40,6 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(function T
       <label className="sa-field__label" htmlFor={controlId}>
         {label}
       </label>
-      {hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
       <span className="sa-time__box">
         <input
           ref={ref}
@@ -53,7 +52,7 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(function T
         />
         <IconClock className="sa-time__icon" size={20} />
       </span>
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+      {error ? <FieldError id={errorId}>{error}</FieldError> : hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
     </div>
   );
 });
