@@ -20,6 +20,7 @@
 .sa-picker__quiet { color: var(--sa-quiet); }
 .sa-picker__button:hover:not(:disabled) { background: var(--sa-hover); }
 .sa-picker__button[aria-expanded="true"] { background: var(--sa-selected); }
+.sa-picker__button[aria-expanded="true"] .sa-picker__quiet { color: inherit; }
 .sa-picker__button[aria-expanded="true"] > svg { transform: rotate(180deg); }
 .sa-picker__button:focus-visible { outline-offset: -1px; }
 .sa-picker__button:disabled { color: var(--sa-soft); cursor: default; padding-right: 10px; }

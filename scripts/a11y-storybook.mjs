@@ -61,7 +61,7 @@ async function work() {
     threw = "";
     if (process.env.A11Y_PROGRESS) console.log(`${Math.round((Date.now() - started) / 1000)}s ${story.id} ${width}`);
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(`${base}/iframe.html?id=${story.id}&viewMode=story`);
+    await page.goto(`${base}/iframe.html?id=${story.id}&viewMode=story&globals=a11y.manual:!true`); // This script runs axe, so the a11y panel needn't.
     await page.waitForSelector("#storybook-root > *", { timeout: 15000, state: "attached" });
     // Let a story's own steps finish, such as opening a list.
     await page.waitForFunction(() => /^(completed|finished|errored|aborted)$/.test(window.__STORYBOOK_PREVIEW__?.currentRender?.phase ?? ""), null, { timeout: 15000 });

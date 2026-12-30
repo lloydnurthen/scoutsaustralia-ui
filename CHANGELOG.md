@@ -4,6 +4,29 @@ What changed in each release of `@scoutsaustralia/ui`. Releases are also tagged 
 
 While the version starts with `0.`, a change to the middle number (`0.4.5` to `0.5.0`) can need small changes in the app, so read its entry first. A change to the last number is a fix and is always safe to take.
 
+## 0.7.0
+
+The whole library now follows the [Shared component set](https://claude.ai/artifact/GMAWrjQVrjH7pvrdCBtQcW). Every part has a new look, 27 parts are new, and nothing an app imports was taken away. Apps stay on their current version until they're moved.
+
+### Added
+
+- **Dates:** EventList, EventTime and TimeZoneField. YearGrid shows teams under teams, and each block can close.
+- **Forms:** PhoneField, NumberField, PasswordField, TagPicker and SearchBar.
+- **Lists:** ImageCard, FilterPills, ReorderList, ExpandableRow, History, Key and SelectionBar. Table columns can hold numbers and sort.
+- **Pages:** PageFrame, PageSection, SectionLinks, SkipLink, FeatureBanner and AnnouncementBar.
+- **Small parts:** TextLink, Popover, GlossaryTerm, Tooltip, AvatarGroup and AddChip, and 20 more icons.
+- **TopBar:** `tone="white"`, `placesSide`, and an app switcher that opens from the app's name.
+- **Colours:** each has a light value and a dark one in `tokens/tokens.json`, named for what it does, such as `--sa-surface` and `--sa-heading`. The older names still work.
+
+### What apps need to do
+
+1. **Button words are sentence case now.** Change "Save Changes" to "Save changes".
+2. **Fonts are one file.** `NunitoSans-Variable.woff2` replaces the five `.ttf` files. If an app copies or preloads the old files by name, change those lines.
+3. **Logos are SVG and built in.** Leave out `logoSrc` on TopBar and Footer unless the app has its own logo.
+4. **If the app copies our HTML, copy it again** from each docs page's Markup section. These parts changed the most: TopBar, AccountMenu, AppSwitcher, Footer, YearGrid, NotificationList, NotificationSettings, FileUpload and MemberCard. These class names are gone: `sa-account-menu__title`, `sa-avatar--account`, `sa-appearance__title`, `sa-filters__count`, `sa-footer__text`, `sa-link-menu__title`, `sa-upload__box`, `sa-upload__button`, `sa-year__cards` and `sa-year__entry`.
+5. **Section colours** are `--sa-joey`, `--sa-cub`, `--sa-scout`, `--sa-venturer` and `--sa-rover`, in place of `--sa-section-joeys` and the others.
+6. **YearGrid** takes teams under a team as `rows` inside a row.
+
 ## 0.5.0
 
 ### Added
